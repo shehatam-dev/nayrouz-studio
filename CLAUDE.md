@@ -46,10 +46,10 @@ the domain root and under `/nayrouz-studio/` on github.io. The 404 page is the e
 - **The captions card describes a pilot.** Don't link the live captions page from here. It is one parish's
   service, and the card only invites churches to write in. Never link or name the studio's private hosts.
 - Contact is the shop's public address already used on the Etsy shop and the policy pages.
-- **The legal entity's name never appears on the hub or anything indexable.** The owner keeps it out of
-  search for privacy. Only the Meta app's `privacy.html`/`terms.html` name it, and they carry
-  `noindex`, stay out of `sitemap.xml`, and are not linked from the hub. They only have to be reachable
-  at their URLs for Meta.
+- **The legal entity's name appears nowhere in this repo**, policies included. The owner keeps it out of
+  public view for privacy, and the studio is "Nayrouz Studio" everywhere. The Meta app's
+  `privacy.html`/`terms.html` also carry `noindex`, stay out of `sitemap.xml` and aren't linked from the
+  hub. They only have to be reachable at their URLs for Meta.
 - **Custom domain:** nayrouzstudio.com is verified on the GitHub account (a `_github-pages-challenge-…` TXT
   record, kept in DNS for good), which is what stops anyone else claiming it. It is attached to Pages (the
   `CNAME` file) only once Cloudflare's records for it resolve. Attaching it earlier makes github.io redirect
