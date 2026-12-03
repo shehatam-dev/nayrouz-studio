@@ -10,6 +10,8 @@
 - the only nayrouzstudio.com hosts named anywhere are the public ones in PUBLIC_HOSTS (the studio has private
   hosts that are never linked or named from this public repo)
 - the short-link pages match scripts/links.py
+- the feasts-and-fasts page and the hub's season strip match scripts/church_year.py, whose dates all check out
+- every page that links assets/site.css asks for the same ?v=, so one bump reaches them all
 """
 
 import re
@@ -134,6 +136,13 @@ def main() -> int:
 
     if subprocess.run([sys.executable, str(SITE / "scripts" / "links.py"), "--check"]).returncode:
         errors.append("short-link pages differ from scripts/links.py")
+    if subprocess.run([sys.executable, str(SITE / "scripts" / "church_year.py"), "--check"]).returncode:
+        errors.append("the church year is wrong or differs from scripts/church_year.py")
+
+    versions = {page.relative_to(SITE): set(re.findall(r'site\.css\?v=(\d+)', page.read_text())) for page in html_files()}
+    if len(set().union(*versions.values())) > 1:
+        errors.append("pages ask for different site.css versions: " + ", ".join(
+            f"{rel} v{'/'.join(sorted(v))}" for rel, v in versions.items() if v))
 
     for e in errors:
         print("FAIL", e)

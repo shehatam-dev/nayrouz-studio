@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Bump ?v= after changing site.css: GitHub Pages lets browsers cache it for 10 minutes. -->
-<link rel="stylesheet" href="assets/site.css?v=1">
+<link rel="stylesheet" href="assets/site.css?v=2">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -50,11 +50,122 @@
     <nav aria-label="On this page">
       <ul class="jump">
         <li><a href="#shop">The shop</a></li>
+        <li><a href="#season">Feasts &amp; fasts</a></li>
         <li><a href="#transliterator">Coptic Transliterator</a></li>
         <li><a href="#captions">Live captions</a></li>
       </ul>
     </nav>
   </header>
+
+  <!-- church-year: written by scripts/church_year.py from its table; edit there and run it. The strip shows the
+       Church's season now, or the next one if it's near (the script at the foot of this page picks it). Without
+       script, or between seasons, it stays as written here: a link to the year's calendar. -->
+  <section id="season" class="season" aria-labelledby="season-title">
+    <div class="card">
+      <p class="kicker" id="season-kicker">The Church's year</p>
+      <h2 id="season-title">Coptic feasts and fasts 2027</h2>
+      <p id="season-line">The major feasts and fasts of 2027, with their Coptic dates.</p>
+      <div class="actions">
+        <a class="btn btn-gold" id="season-shop" href="https://nayrouzstudio.etsy.com/?section_id=61491922" hidden>Shop the season</a>
+        <a class="btn btn-line" href="coptic-calendar/">See the whole year</a>
+      </div>
+    </div>
+    <script type="application/json" id="seasons">
+{
+ "lookahead": 30,
+ "seasons": [
+  {
+   "start": "2026-11-25",
+   "end": "2027-01-06",
+   "name": "The Nativity Fast",
+   "when": "November 25 to January 6",
+   "line": "Forty-three days, to January 6; the Nativity follows on January 7. Kiahk, the month of the midnight praises, runs from December 10.",
+   "shop": {
+    "label": "Shop Kiahk and the Nativity",
+    "href": "https://nayrouzstudio.etsy.com/?section_id=61491922"
+   }
+  },
+  {
+   "start": "2027-01-07",
+   "end": "2027-01-21",
+   "name": "The Nativity and Theophany",
+   "when": "January 7 to 21",
+   "line": "The Nativity on January 7, the Circumcision on January 14, Theophany on January 19 and the Wedding at Cana on January 21.",
+   "shop": {
+    "label": "Shop the feasts",
+    "href": "https://nayrouzstudio.etsy.com/?section_id=61491922"
+   }
+  },
+  {
+   "start": "2027-02-22",
+   "end": "2027-02-25",
+   "name": "Jonah's Fast",
+   "when": "February 22 to 25",
+   "line": "Three days, to February 24, for the repentance of Nineveh; Jonah's Pascha follows on February 25. Great Lent begins on March 8."
+  },
+  {
+   "start": "2027-03-08",
+   "end": "2027-05-01",
+   "name": "Great Lent and Holy Week",
+   "when": "March 8 to May 1",
+   "line": "Fifty-five days, to May 1: the Holy Forty Days, then Palm Sunday on April 25 and Holy Week.",
+   "shop": {
+    "label": "Shop scripture and prayer",
+    "href": "https://nayrouzstudio.etsy.com/?section_id=61506307"
+   }
+  },
+  {
+   "start": "2027-05-02",
+   "end": "2027-06-20",
+   "name": "The Holy Fifty Days",
+   "when": "May 2 to June 20",
+   "line": "Christ is risen! Pascha on May 2, the Ascension on June 10 and Pentecost on June 20.",
+   "shop": {
+    "label": "Shop the Coptic cross",
+    "href": "https://nayrouzstudio.etsy.com/?section_id=61491928"
+   }
+  },
+  {
+   "start": "2027-06-21",
+   "end": "2027-07-12",
+   "name": "The Apostles' Fast",
+   "when": "June 21 to July 12",
+   "line": "Twenty-one days, to July 11, from the day after Pentecost; the Feast of the Apostles Peter and Paul follows on July 12."
+  },
+  {
+   "start": "2027-08-07",
+   "end": "2027-08-22",
+   "name": "The Fast of the Virgin Mary",
+   "when": "August 7 to 22",
+   "line": "Fifteen days, to August 21; the Feast of the Assumption follows on August 22. The Transfiguration falls on August 19."
+  },
+  {
+   "start": "2027-09-12",
+   "end": "2027-09-28",
+   "name": "Nayrouz",
+   "when": "September 12 to 28",
+   "line": "The Coptic New Year: the year 1744 of the Martyrs begins on September 12, and the Feast of the Cross follows on September 28.",
+   "shop": {
+    "label": "Shop Coptic heritage",
+    "href": "https://nayrouzstudio.etsy.com/?section_id=61491930"
+   }
+  },
+  {
+   "start": "2027-11-26",
+   "end": "2028-01-06",
+   "name": "The Nativity Fast",
+   "when": "November 26 to January 6",
+   "line": "Forty-two days, to January 6; the Nativity follows on January 7. Kiahk, the month of the midnight praises, runs from December 11.",
+   "shop": {
+    "label": "Shop Kiahk and the Nativity",
+    "href": "https://nayrouzstudio.etsy.com/?section_id=61491922"
+   }
+  }
+ ]
+}
+    </script>
+  </section>
+  <!-- /church-year -->
 
   <!-- Every Etsy link starts with the shop's own address (nayrouzstudio.etsy.com): Etsy's Share & Save only
        credits those, and they keep a ?section_id= through Etsy's redirect. scripts/check.py enforces it. -->
@@ -129,9 +240,37 @@
     <li><a href="https://nayrouzstudio.etsy.com/">Etsy shop</a></li>
     <li><a href="https://www.instagram.com/nayrouzstudio/">Instagram</a></li>
     <li><a href="https://coptic.nayrouzstudio.com/">Coptic Transliterator</a></li>
+    <li><a href="coptic-calendar/">Coptic feasts and fasts</a></li>
     <li><a href="mailto:shop.coptic@gmail.com">shop.coptic@gmail.com</a></li>
   </ul>
   <p>Why Nayrouz? It's the Coptic New Year, the feast in September that opens the Church's calendar.</p>
 </footer>
+<!-- Picks the strip's season (the church-year block above) by the visitor's own date. -->
+<script>
+(function () {
+  "use strict";
+  var data;
+  try { data = JSON.parse(document.getElementById("seasons").textContent); } catch (e) { return; }
+  function day(d) {   // the visitor's own calendar day, as YYYY-MM-DD
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  var now = new Date();
+  var today = day(now);
+  var soon = day(new Date(now.getFullYear(), now.getMonth(), now.getDate() + data.lookahead));
+  var pick = null, kicker = "";
+  data.seasons.forEach(function (s) {
+    if (!pick && s.start <= today && today <= s.end) { pick = s; kicker = "This season · " + s.when; }
+  });
+  data.seasons.forEach(function (s) {
+    if (!pick && today < s.start && s.start <= soon) { pick = s; kicker = "Coming up · " + s.when; }
+  });
+  if (!pick) return;
+  document.getElementById("season-kicker").textContent = kicker;
+  document.getElementById("season-title").textContent = pick.name;
+  document.getElementById("season-line").textContent = pick.line;
+  var shop = document.getElementById("season-shop");
+  if (pick.shop) { shop.href = pick.shop.href; shop.textContent = pick.shop.label; shop.hidden = false; }
+})();
+</script>
 </body>
 </html>
