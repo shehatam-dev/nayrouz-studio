@@ -33,7 +33,7 @@ CARD = [
     ("Great Lent begins", "Great Lent begins"),
     ("The Annunciation", "The Annunciation"),
     ("Palm Sunday", "Palm Sunday"),
-    ("Pascha, the Feast of the Resurrection", "Pascha"),
+    ("Pascha, the Feast of the Resurrection", "The Resurrection"),
     ("The Ascension", "The Ascension"),
     ("Pentecost", "Pentecost"),
     ("The Apostles' Fast begins", "The Apostles' Fast begins"),
