@@ -388,7 +388,7 @@ def page() -> str:
   <section id="weekly" aria-labelledby="weekly-title">
     <h2 id="weekly-title">Through the year</h2>
     <p>Wednesdays and Fridays are fast days all year, except in the Holy Fifty Days from Pascha to Pentecost and when a major feast falls on one. Your parish's own schedule comes first, and your father of confession can tell you how to keep each fast.</p>
-    <p class="note">Fixed feasts follow the Coptic calendar; Pascha and the days that hang on it follow the Church's reckoning of Pascha. We checked the dates against the <a href="https://www.copticchurch.net/calendar/feasts/{YEAR}">Coptic Orthodox Church Network's {YEAR} list</a>. If you find one that differs from your church's calendar, please <a href="mailto:shop.coptic@gmail.com?subject=Coptic%20calendar%20{YEAR}">tell us</a>.</p>
+    <p class="note">Fixed feasts follow the Coptic calendar; Pascha and the days that hang on it follow the Church's reckoning of Pascha. We checked the dates against the <a href="https://www.copticchurch.net/calendar/feasts/{YEAR}">Coptic Orthodox Church Network's {YEAR} list</a>. If you find one that differs from your church's calendar, please <a href="mailto:hello@nayrouzstudio.com?subject=Coptic%20calendar%20{YEAR}">tell us</a>.</p>
     <div class="actions">
       <a class="btn btn-gold" href="{FEASTS_AND_FASTS}">Shop feasts and fasts on Etsy</a>
       <a class="btn btn-line" href="../">Nayrouz Studio home</a>

@@ -52,7 +52,8 @@ the domain root and under `/nayrouz-studio/` on github.io. The 404 page is the e
   The collection links use the shop's section ids (nayrouz-studio-shop `sections.toml` / its Etsy backup).
 - **The captions card describes a pilot.** Don't link the live captions page from here. It is one parish's
   service, and the card only invites churches to write in. Never link or name the studio's private hosts.
-- Contact is the shop's public address already used on the Etsy shop and the policy pages.
+- **Contact is hello@nayrouzstudio.com** (Dec 3 2026): Cloudflare Email Routing forwards it to the owner's inbox, so
+  no personal address is published here. Never put the inbox it forwards to in this repo.
 - **The legal entity's name appears nowhere in this repo**, policies included. The owner keeps it out of
   public view for privacy, and the studio is "Nayrouz Studio" everywhere. The Meta app's
   `privacy.html`/`terms.html` also carry `noindex`, stay out of `sitemap.xml` and aren't linked from the
