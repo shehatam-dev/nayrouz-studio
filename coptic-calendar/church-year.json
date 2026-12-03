@@ -1,0 +1,283 @@
+{
+ "version": 1,
+ "about": "Coptic Orthodox feasts and fasts, from nayrouzstudio.com/coptic-calendar/ (scripts/church_year.py in nayrouz-studio-site). Dates are local calendar days, YYYY-MM-DD.",
+ "year": 2027,
+ "checked": "copticchurch.net's 2027 feast list",
+ "days": [
+  {
+   "date": "2027-01-06",
+   "name": "Paramoun of the Nativity",
+   "kind": "Fast",
+   "coptic": "Kiahk 28",
+   "note": "The last day of the Nativity Fast"
+  },
+  {
+   "date": "2027-01-07",
+   "name": "The Nativity of Christ",
+   "kind": "Major feast",
+   "coptic": "Kiahk 29",
+   "note": ""
+  },
+  {
+   "date": "2027-01-14",
+   "name": "The Circumcision",
+   "kind": "Minor feast",
+   "coptic": "Toba 6",
+   "note": ""
+  },
+  {
+   "date": "2027-01-18",
+   "name": "Paramoun of Theophany",
+   "kind": "Fast",
+   "coptic": "Toba 10",
+   "note": ""
+  },
+  {
+   "date": "2027-01-19",
+   "name": "Theophany",
+   "kind": "Major feast",
+   "coptic": "Toba 11",
+   "note": "The Baptism of Christ in the Jordan"
+  },
+  {
+   "date": "2027-01-21",
+   "name": "The Wedding at Cana",
+   "kind": "Minor feast",
+   "coptic": "Toba 13",
+   "note": ""
+  },
+  {
+   "date": "2027-02-15",
+   "name": "The Entrance of the Lord into the Temple",
+   "kind": "Minor feast",
+   "coptic": "Amshir 8",
+   "note": ""
+  },
+  {
+   "date": "2027-02-22",
+   "name": "Jonah's Fast begins",
+   "kind": "Fast",
+   "coptic": "Amshir 15",
+   "note": "Three days, to February 24"
+  },
+  {
+   "date": "2027-02-25",
+   "name": "Jonah's Pascha",
+   "kind": "Feast",
+   "coptic": "Amshir 18",
+   "note": ""
+  },
+  {
+   "date": "2027-03-08",
+   "name": "Great Lent begins",
+   "kind": "Fast",
+   "coptic": "Amshir 29",
+   "note": "Fifty-five days, to May 1, with Holy Week"
+  },
+  {
+   "date": "2027-04-07",
+   "name": "The Annunciation",
+   "kind": "Major feast",
+   "coptic": "Baramhat 29",
+   "note": ""
+  },
+  {
+   "date": "2027-04-24",
+   "name": "Lazarus Saturday",
+   "kind": "Holy Week",
+   "coptic": "Baramouda 16",
+   "note": ""
+  },
+  {
+   "date": "2027-04-25",
+   "name": "Palm Sunday",
+   "kind": "Major feast",
+   "coptic": "Baramouda 17",
+   "note": ""
+  },
+  {
+   "date": "2027-04-29",
+   "name": "Covenant Thursday",
+   "kind": "Minor feast",
+   "coptic": "Baramouda 21",
+   "note": ""
+  },
+  {
+   "date": "2027-04-30",
+   "name": "Good Friday",
+   "kind": "Holy Week",
+   "coptic": "Baramouda 22",
+   "note": ""
+  },
+  {
+   "date": "2027-05-01",
+   "name": "Joyous Saturday",
+   "kind": "Holy Week",
+   "coptic": "Baramouda 23",
+   "note": ""
+  },
+  {
+   "date": "2027-05-02",
+   "name": "Pascha, the Feast of the Resurrection",
+   "kind": "Major feast",
+   "coptic": "Baramouda 24",
+   "note": "The Holy Fifty Days begin: no fasting until Pentecost"
+  },
+  {
+   "date": "2027-05-09",
+   "name": "Thomas Sunday",
+   "kind": "Minor feast",
+   "coptic": "Bashans 1",
+   "note": ""
+  },
+  {
+   "date": "2027-06-01",
+   "name": "The Entry of the Lord into Egypt",
+   "kind": "Minor feast",
+   "coptic": "Bashans 24",
+   "note": ""
+  },
+  {
+   "date": "2027-06-10",
+   "name": "The Ascension",
+   "kind": "Major feast",
+   "coptic": "Paona 3",
+   "note": ""
+  },
+  {
+   "date": "2027-06-20",
+   "name": "Pentecost",
+   "kind": "Major feast",
+   "coptic": "Paona 13",
+   "note": ""
+  },
+  {
+   "date": "2027-06-21",
+   "name": "The Apostles' Fast begins",
+   "kind": "Fast",
+   "coptic": "Paona 14",
+   "note": "Twenty-one days, to July 11"
+  },
+  {
+   "date": "2027-07-12",
+   "name": "The Feast of the Apostles Peter and Paul",
+   "kind": "Feast",
+   "coptic": "Abib 5",
+   "note": ""
+  },
+  {
+   "date": "2027-08-07",
+   "name": "The Fast of the Virgin Mary begins",
+   "kind": "Fast",
+   "coptic": "Mesra 1",
+   "note": "Fifteen days, to August 21"
+  },
+  {
+   "date": "2027-08-19",
+   "name": "The Transfiguration",
+   "kind": "Minor feast",
+   "coptic": "Mesra 13",
+   "note": ""
+  },
+  {
+   "date": "2027-08-22",
+   "name": "The Assumption of the Virgin Mary",
+   "kind": "Feast",
+   "coptic": "Mesra 16",
+   "note": ""
+  },
+  {
+   "date": "2027-09-12",
+   "name": "Nayrouz, the Coptic New Year",
+   "kind": "Feast",
+   "coptic": "Tout 1",
+   "note": "The year 1744 of the Martyrs begins"
+  },
+  {
+   "date": "2027-09-28",
+   "name": "The Feast of the Cross",
+   "kind": "Feast",
+   "coptic": "Tout 17",
+   "note": ""
+  },
+  {
+   "date": "2027-11-26",
+   "name": "The Nativity Fast begins",
+   "kind": "Fast",
+   "coptic": "Hatour 16",
+   "note": "Forty-two days, to January 6; the Nativity is on January 7, 2028"
+  },
+  {
+   "date": "2027-12-11",
+   "name": "The month of Kiahk begins",
+   "kind": "Season",
+   "coptic": "Kiahk 1",
+   "note": "The month of the midnight praises"
+  }
+ ],
+ "seasons": [
+  {
+   "start": "2026-11-25",
+   "end": "2027-01-06",
+   "name": "The Nativity Fast",
+   "when": "November 25 to January 6",
+   "line": "Forty-three days, to January 6; the Nativity follows on January 7. Kiahk, the month of the midnight praises, runs from December 10."
+  },
+  {
+   "start": "2027-01-07",
+   "end": "2027-01-21",
+   "name": "The Nativity and Theophany",
+   "when": "January 7 to 21",
+   "line": "The Nativity on January 7, the Circumcision on January 14, Theophany on January 19 and the Wedding at Cana on January 21."
+  },
+  {
+   "start": "2027-02-22",
+   "end": "2027-02-25",
+   "name": "Jonah's Fast",
+   "when": "February 22 to 25",
+   "line": "Three days, to February 24, for the repentance of Nineveh; Jonah's Pascha follows on February 25. Great Lent begins on March 8."
+  },
+  {
+   "start": "2027-03-08",
+   "end": "2027-05-01",
+   "name": "Great Lent and Holy Week",
+   "when": "March 8 to May 1",
+   "line": "Fifty-five days, to May 1: the Holy Forty Days, then Palm Sunday on April 25 and Holy Week."
+  },
+  {
+   "start": "2027-05-02",
+   "end": "2027-06-20",
+   "name": "The Holy Fifty Days",
+   "when": "May 2 to June 20",
+   "line": "Christ is risen! Pascha on May 2, the Ascension on June 10 and Pentecost on June 20."
+  },
+  {
+   "start": "2027-06-21",
+   "end": "2027-07-12",
+   "name": "The Apostles' Fast",
+   "when": "June 21 to July 12",
+   "line": "Twenty-one days, to July 11, from the day after Pentecost; the Feast of the Apostles Peter and Paul follows on July 12."
+  },
+  {
+   "start": "2027-08-07",
+   "end": "2027-08-22",
+   "name": "The Fast of the Virgin Mary",
+   "when": "August 7 to 22",
+   "line": "Fifteen days, to August 21; the Feast of the Assumption follows on August 22. The Transfiguration falls on August 19."
+  },
+  {
+   "start": "2027-09-12",
+   "end": "2027-09-28",
+   "name": "Nayrouz",
+   "when": "September 12 to 28",
+   "line": "The Coptic New Year: the year 1744 of the Martyrs begins on September 12, and the Feast of the Cross follows on September 28."
+  },
+  {
+   "start": "2027-11-26",
+   "end": "2028-01-06",
+   "name": "The Nativity Fast",
+   "when": "November 26 to January 6",
+   "line": "Forty-two days, to January 6; the Nativity follows on January 7. Kiahk, the month of the midnight praises, runs from December 11."
+  }
+ ]
+}

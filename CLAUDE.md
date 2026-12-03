@@ -16,6 +16,9 @@ It serves four things at once, and none may break the others:
 3. **The Church's year**: `coptic-calendar/` (Coptic feasts and fasts, one table a month) and the hub's
    "this season" strip, both written by `scripts/church_year.py` from one table. Never hand-edit
    `coptic-calendar/index.html` or the `<!-- church-year -->` block in `index.html`; edit the table and run the script.
+   It also writes `coptic-calendar/church-year.json`, which the Coptic Transliterator app's Calendar tab copies
+   (that repo's `scripts/sync-church-year.mjs`): after changing the table, sync and deploy the app too. A change
+   to the JSON's shape bumps its `version`, with the app's `churchYear.ts` in step.
 4. **URLs other systems already depend on.** `privacy.html` and `terms.html` are the Meta app's required
    policy URLs. `posts/*` are the picture URLs Instagram fetches for posts, referenced from
    nayrouz-studio-shop's `posts/*.toml`. Never rename, move or replace these in place.

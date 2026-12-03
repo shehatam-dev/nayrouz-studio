@@ -1,6 +1,6 @@
 """The Church's year on the site: the feasts-and-fasts page and the hub's "this season" strip, from one table.
 
-    python3 scripts/church_year.py           # writes coptic-calendar/index.html and the strip in index.html
+    python3 scripts/church_year.py           # writes coptic-calendar/index.html, its church-year.json, and the strip in index.html
     python3 scripts/church_year.py --check   # fails if a date is wrong or either file differs from what this makes
 
 (Not calendar.py: that name would shadow Python's own calendar module for anything this script imports.)
@@ -21,6 +21,10 @@ Feast of the Cross on Sep 28, the Nativity Fast from Nov 26 (copticchurch.net). 
 the Nativity Jan 7), so that fast is 42 days, not 43; nayrouz-studio-shop's CLAUDE.md records the same rule.
 Add the next year before the last season ends (--check warns 60 days ahead), checked the same way.
 
+coptic-calendar/church-year.json is the same table as data (no shop links): the Coptic Transliterator app
+(coptic-transliterator-app) keeps a copy of it for its Calendar tab, refreshed with that repo's
+scripts/sync-church-year.mjs. Change its shape and the app's churchYear.ts with it; `version` says which shape.
+
 SEASONS feed the hub's strip: the season a visitor is in, or the next one if it starts within LOOKAHEAD days.
 Each season's start and end must be dates the table knows. A shop link uses a section id from
 nayrouz-studio-shop's sections.toml, through the shop's own address (Etsy's Share & Save credits only those).
@@ -38,6 +42,7 @@ from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
 PAGE = SITE / "coptic-calendar" / "index.html"
+DATA = SITE / "coptic-calendar" / "church-year.json"
 HUB = SITE / "index.html"
 YEAR = 2027
 LOOKAHEAD = 30
@@ -286,6 +291,22 @@ def css_version() -> str:
     return m.group(1)
 
 
+def data_json() -> str:
+    """The table for other programs (the app's Calendar tab): what the page shows, and no shop links."""
+    data = {
+        "version": 1,
+        "about": "Coptic Orthodox feasts and fasts, from nayrouzstudio.com/coptic-calendar/ (scripts/church_year.py "
+                 "in nayrouz-studio-site). Dates are local calendar days, YYYY-MM-DD.",
+        "year": YEAR,
+        "checked": f"copticchurch.net's {YEAR} feast list",
+        "days": [{"date": d.date, "name": d.name, "kind": d.kind, "coptic": coptic_label(d), "note": d.note}
+                 for d in DAYS],
+        "seasons": [{"start": s.start, "end": s.end, "name": s.name, "when": s.when, "line": s.line}
+                    for s in SEASONS],
+    }
+    return json.dumps(data, ensure_ascii=False, indent=1) + "\n"
+
+
 def strip_html() -> str:
     seasons = [{"start": s.start, "end": s.end, "name": s.name, "when": s.when, "line": s.line,
                 **({"shop": {"label": s.shop[0], "href": s.shop[1]}} if s.shop else {})} for s in SEASONS]
@@ -387,7 +408,7 @@ def page() -> str:
 
   <section id="weekly" aria-labelledby="weekly-title">
     <h2 id="weekly-title">Through the year</h2>
-    <p>Wednesdays and Fridays are fast days all year, except in the Holy Fifty Days from Pascha to Pentecost and when a major feast falls on one. Your parish's own schedule comes first, and your father of confession can tell you how to keep each fast.</p>
+    <p>Wednesdays and Fridays are fast days all year, except in the Holy Fifty Days from Pascha to Pentecost and when the Nativity or Theophany falls on one. Your parish's own schedule comes first, and your father of confession can tell you how to keep each fast.</p>
     <p class="note">Fixed feasts follow the Coptic calendar; Pascha and the days that hang on it follow the Church's reckoning of Pascha. We checked the dates against the <a href="https://www.copticchurch.net/calendar/feasts/{YEAR}">Coptic Orthodox Church Network's {YEAR} list</a>. If you find one that differs from your church's calendar, please <a href="mailto:hello@nayrouzstudio.com?subject=Coptic%20calendar%20{YEAR}">tell us</a>.</p>
     <div class="actions">
       <a class="btn btn-gold" href="{FEASTS_AND_FASTS}">Shop feasts and fasts on Etsy</a>
@@ -427,11 +448,12 @@ def main() -> int:
     if found:
         return 1
     check = "--check" in sys.argv
-    want_page = page()
+    want_page, want_data = page(), data_json()
     want_hub = hub(HUB.read_text(encoding="utf-8"))
     if check:
         stale = [str(p.relative_to(SITE)) for p, want in ((PAGE, want_page), (HUB, want_hub))
-                 if not p.exists() or p.read_text(encoding="utf-8") != want]
+                 if not p.exists() or p.read_text(encoding="utf-8") != want] + (
+                     [str(DATA.relative_to(SITE))] if not DATA.exists() or DATA.read_text(encoding="utf-8") != want_data else [])
         if stale:
             print(f"church year out of date: {', '.join(stale)} (run python3 scripts/church_year.py)")
             return 1
@@ -441,6 +463,7 @@ def main() -> int:
     else:
         PAGE.parent.mkdir(exist_ok=True)
         PAGE.write_text(want_page, encoding="utf-8")
+        DATA.write_text(want_data, encoding="utf-8")
         HUB.write_text(want_hub, encoding="utf-8")
     print(f"church year: {len(DAYS)} days, {len(SEASONS)} seasons", "ok" if check else "written")
     return 0
