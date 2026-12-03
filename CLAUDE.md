@@ -47,7 +47,9 @@ the domain root and under `/nayrouz-studio/` on github.io. The 404 page is the e
   `scripts/make-icons.py` makes the icons and `cross.svg`; copy them here after it changes them.
 - **Bump `site.css?v=`** in `index.html` after editing the stylesheet (Pages lets browsers cache it), then run
   `church_year.py`, which copies the number to the calendar page. `check.py` fails if two pages differ.
-- **Featured listings** are seven (Rabbena Mawgood added Dec 3 2026, the owner's pick: a top seller): the `FEATURED` table in `scripts/make-images.py` and the `.products` list in
+- **Featured listings** are eight (Dec 3 2026: Rabbena Mawgood and the Nativity Fast Countdown added, the owner's
+  picks), so the grid fills evenly at 2 across on a phone and 4 on a wide screen; a count that isn't a multiple of 4
+  leaves a short last row. A printable's tile comes from its built listing image (`dist/…` in `FEATURED`). Then: the `FEATURED` table in `scripts/make-images.py` and the `.products` list in
   `index.html` change together. A featured listing that sells out or is deactivated comes off the page.
   The collection links use the shop's section ids (nayrouz-studio-shop `sections.toml` / its Etsy backup).
 - **The captions card describes a pilot.** Don't link the live captions page from here. It is one parish's

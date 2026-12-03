@@ -67,9 +67,9 @@ section > p { color: var(--text-mid); max-width: 40em; margin: 0 0 20px; }
 .btn-line:hover { border-color: var(--gold); }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
 
-/* The shop's featured listings: 2 across on a phone, 3 on a wide screen. */
+/* The shop's featured listings (eight): 2 across on a phone, 4 on a wide screen, so both fill evenly. */
 .products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; list-style: none; padding: 0; margin: 0 0 22px; }
-@media (min-width: 720px) { .products { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; } }
+@media (min-width: 720px) { .products { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } }
 .products a { display: block; height: 100%; background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; overflow: hidden; color: var(--text); text-decoration: none; }
 .products a:hover { border-color: var(--gold-line); }
 .products img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: var(--bg-deep); }

@@ -28,7 +28,7 @@ NAVY = (21, 26, 44)  # #151a2c, the app's and the captions screen's background
 IVORY = (243, 238, 226)  # #f3eee2
 GOLD = (227, 182, 92)  # #e3b65c
 
-# slug -> photo under nayrouz-studio-shop/photos
+# slug -> photo under nayrouz-studio-shop/photos (or, for a printable, its built listing image under the shop's dist/)
 FEATURED = {
     "coptic-cross-tee": "coptic-cross-tee-worn-back.jpg",
     "kiahk-tasbeha-hoodie": "kiahk-hoodie-worn.jpg",
@@ -37,6 +37,7 @@ FEATURED = {
     "rabbena-mawgood": "rabbena-mawgood-hoodie-worn.jpg",
     "church-of-the-martyrs": "church-of-the-martyrs-crew-worn.jpg",
     "sunday-school-servant": "servant-closeup.jpg",
+    "nativity-fast-countdown": "dist/listing/Nativity-Fast-43-Days/01-hero.png",
 }
 TILE = 640
 
@@ -55,7 +56,7 @@ def square(img: Image.Image) -> Image.Image:
 def shop_tiles() -> None:
     (OUT / "shop").mkdir(parents=True, exist_ok=True)
     for slug, name in FEATURED.items():
-        img = Image.open(SHOP / "photos" / name).convert("RGB")
+        img = Image.open(SHOP / name if name.startswith("dist/") else SHOP / "photos" / name).convert("RGB")
         left, top, right, bottom = TRIM.get(slug, (0, 0, 0, 0))
         img = img.crop((left, top, img.width - right, img.height - bottom))
         img = square(img).resize((TILE, TILE), Image.LANCZOS)
