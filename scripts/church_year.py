@@ -50,6 +50,11 @@ FEASTS_AND_FASTS = SHOP + "?section_id=61491922"
 SCRIPTURE = SHOP + "?section_id=61506307"
 COPTIC_CROSS = SHOP + "?section_id=61491928"
 HERITAGE = SHOP + "?section_id=61491930"
+# The same snippet as the hub's <head>: change the two together.
+BEACON = """<!-- Cloudflare Web Analytics: counts visits with no cookies and nothing that identifies a visitor. Its token is
+     public (it only says which site a count belongs to). On the hub and the calendar only: the short links
+     move on at once, and the Meta policy pages aren't for visitors. -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8311ae0c378a459a92926266ef4914cb"}'></script>"""
 
 
 def pascha(year: int) -> dt.date:
@@ -363,6 +368,7 @@ def page() -> str:
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css?v={css_version()}">
+{BEACON}
 </head>
 <body>
 <a class="skip" href="#days">Skip to the dates</a>
@@ -398,6 +404,7 @@ def page() -> str:
     <li><a href="https://coptic.nayrouzstudio.com/">Coptic Transliterator</a></li>
   </ul>
   <p>Why Nayrouz? It's the Coptic New Year, the feast in September that opens the Church's calendar.</p>
+  <p>We count visits with Cloudflare Web Analytics, which uses no cookies and nothing that identifies you.</p>
 </footer>
 </body>
 </html>
