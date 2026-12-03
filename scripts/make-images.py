@@ -34,6 +34,7 @@ FEATURED = {
     "kiahk-tasbeha-hoodie": "kiahk-hoodie-worn.jpg",
     "coptic-name-ornament": "keepsakes/name-ornament/01-hanging.jpg",
     "god-is-with-us": "god-is-with-us-hoodie-closeup.jpg",
+    "rabbena-mawgood": "rabbena-mawgood-hoodie-worn.jpg",
     "church-of-the-martyrs": "church-of-the-martyrs-crew-worn.jpg",
     "sunday-school-servant": "servant-closeup.jpg",
 }
