@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Bump ?v= after changing site.css: GitHub Pages lets browsers cache it for 10 minutes. -->
-<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/site.css?v=4">
 <!-- Cloudflare Web Analytics: counts visits with no cookies and nothing that identifies a visitor. Its token is
      public (it only says which site a count belongs to). On the hub and the calendar only: the short links
      move on at once, and the Meta policy pages aren't for visitors. -->
@@ -37,6 +37,7 @@
   "sameAs": [
     "https://www.etsy.com/shop/NayrouzStudio",
     "https://www.instagram.com/nayrouzstudio/",
+    "https://www.facebook.com/people/Nayrouz-Studio/61596576921945/",
     "https://coptic.nayrouzstudio.com/"
   ]
 }
@@ -51,6 +52,9 @@
     <p class="tagline">Coptic faith &amp; Egyptian heritage</p>
     <hr class="rule">
     <p class="lede">We're a Coptic Egyptian family in New Jersey, making things for the Church's seasons: apparel, keepsakes and kids' printables in our shop, and tools for following the services.</p>
+    <!-- A sale: hidden as written, shown by the script at the foot of the page through its last day (data-last, by the
+         visitor's own date), so it takes itself down. Reuse it for the next sale: the words, the date. -->
+    <p class="sale" id="sale" data-last="2026-12-21" hidden><a href="https://nayrouzstudio.etsy.com/">Christmas sale in the shop: 15% off through December 21</a></p>
     <nav aria-label="On this page">
       <ul class="jump">
         <li><a href="#shop">The shop</a></li>
@@ -192,7 +196,7 @@
         <img src="assets/img/shop/god-is-with-us.jpg" width="640" height="640" loading="lazy" alt="A black hoodie up close: a gold Coptic cross above 'God is with us. All things work for good. This too shall pass.' and POPE SHENOUDA III.">
         <span class="name">God Is With Us</span><span class="what">Pope Shenouda III's words</span></a></li>
       <li><a href="https://nayrouzstudio.etsy.com/listing/4614128909">
-        <img src="assets/img/shop/rabbena-mawgood.jpg" width="640" height="640" loading="lazy" alt="A black hoodie, worn: a small gold Coptic cross above three lines in Arabic, rabbena mawgood, kollo lel-kheir, mesirha tentehi (God is with us, all is for good, this too shall pass), and POPE SHENOUDA III.">
+        <img src="assets/img/shop/rabbena-mawgood.jpg" width="640" height="640" loading="lazy" alt="An ivory tee, worn: a small Coptic cross above three lines in Arabic, rabbena mawgood, kollo lel-kheir, mesirha tentehi (God is with us, all is for good, this too shall pass), and POPE SHENOUDA III.">
         <span class="name">Rabbena Mawgood</span><span class="what"><bdi lang="ar" dir="rtl">ربنا موجود</bdi>, in Pope Shenouda's Arabic</span></a></li>
       <li><a href="https://nayrouzstudio.etsy.com/listing/4609023303">
         <img src="assets/img/shop/church-of-the-martyrs.jpg" width="640" height="640" loading="lazy" alt="A black sweatshirt, worn: CHURCH OF THE MARTYRS arched over a gold Coptic cross, then ANNO MARTYRUM, the era of the martyrs, from A.D. 284.">
@@ -214,6 +218,7 @@
       <li><a href="https://nayrouzstudio.etsy.com/?section_id=61506305">Pope Shenouda</a></li>
       <li><a href="https://nayrouzstudio.etsy.com/?section_id=61506307">Scripture and Prayer</a></li>
       <li><a href="https://nayrouzstudio.etsy.com/?section_id=61634295">Sunday School Servants</a></li>
+      <li><a href="https://nayrouzstudio.etsy.com/?section_id=61899853">Church Family Gifts</a></li>
       <li><a href="https://nayrouzstudio.etsy.com/?section_id=61724018">Coptic Name Keepsakes</a></li>
     </ul>
     <div class="actions"><a class="btn btn-gold" href="https://nayrouzstudio.etsy.com/">Visit the shop on Etsy</a></div>
@@ -249,6 +254,7 @@
   <ul>
     <li><a href="https://nayrouzstudio.etsy.com/">Etsy shop</a></li>
     <li><a href="https://www.instagram.com/nayrouzstudio/">Instagram</a></li>
+    <li><a href="https://www.facebook.com/people/Nayrouz-Studio/61596576921945/">Facebook</a></li>
     <li><a href="https://coptic.nayrouzstudio.com/">Coptic Transliterator</a></li>
     <li><a href="coptic-calendar/">Coptic feasts and fasts</a></li>
     <li><a href="mailto:hello@nayrouzstudio.com">hello@nayrouzstudio.com</a></li>
@@ -256,6 +262,16 @@
   <p>Why Nayrouz? It's the Coptic New Year, the feast in September that opens the Church's calendar.</p>
   <p>We count visits with Cloudflare Web Analytics, which uses no cookies and nothing that identifies you.</p>
 </footer>
+<!-- Shows the sale line through its last day, by the visitor's own date. -->
+<script>
+(function () {
+  "use strict";
+  var sale = document.getElementById("sale");
+  var now = new Date();
+  var today = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+  if (sale && today <= sale.getAttribute("data-last")) sale.hidden = false;
+})();
+</script>
 <!-- Picks the strip's season (the church-year block above) by the visitor's own date. -->
 <script>
 (function () {

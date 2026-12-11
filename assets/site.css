@@ -48,6 +48,9 @@ main, footer { max-width: 960px; margin: 0 auto; padding: 0 20px; }
 .tagline { font-family: var(--italic); font-style: italic; color: var(--gold); font-size: clamp(1.3rem, 3.6vw, 1.7rem); margin: 6px 0 0; }
 .rule { width: 120px; height: 0; border: 0; border-top: 2px solid var(--gold); opacity: 0.8; margin: 22px auto; }
 .lede { color: var(--text-mid); max-width: 36em; margin: 0 auto; }
+.sale { margin: 24px 0 0; }
+.sale a { display: inline-block; padding: 9px 20px; border: 1px solid var(--gold); border-radius: 999px; font-weight: 600; text-decoration: none; }
+.sale a:hover { background: var(--gold); color: var(--on-gold); }
 .jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; list-style: none; padding: 0; margin: 28px 0 0; }
 .jump a { display: inline-block; padding: 8px 16px; border: 1px solid var(--gold-line); border-radius: 999px; color: var(--text); text-decoration: none; font-size: 0.95rem; }
 .jump a:hover { border-color: var(--gold); }
