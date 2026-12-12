@@ -9,7 +9,8 @@
 <link rel="icon" type="image/png" href="../../assets/img/favicon.png">
 <!-- A sheet to print, not a page of the site: white paper, navy ink, four cards to cut apart. It sets its own 0.4 in
      page margin, and the sheet (at most 7.4 x 10 in) fits inside it on both Letter and A4, so it never spills onto a
-     second page; printed with wider margins it narrows instead of clipping. -->
+     second page. Printed with wider margins it shrinks to the page (100vh is the printed page's height); measured one
+     page up to 0.75 in margins on both papers, two at 1 in, where the cards' words no longer fit. -->
 <style>
 @font-face { font-family: "NS Cinzel"; src: url("../../assets/fonts/Cinzel.woff2") format("woff2"); font-weight: 400 900; font-display: block; }
 @font-face { font-family: "NS Cormorant"; src: url("../../assets/fonts/Cormorant-Italic.woff2") format("woff2"); font-weight: 300 700; font-style: italic; font-display: block; }
@@ -34,7 +35,7 @@ body { margin: 0; background: #e9e6df; color: var(--navy); font: 16px/1.5 -apple
 @media print {
   body { background: #fff; }
   .howto { display: none; }
-  .sheet { width: 100%; max-width: 7.4in; margin: 0 auto; box-shadow: none; }
+  .sheet { width: 100%; max-width: 7.4in; height: 100vh; max-height: 10in; margin: 0 auto; box-shadow: none; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 </style>

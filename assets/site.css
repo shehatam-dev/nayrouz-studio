@@ -151,7 +151,7 @@ code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospac
 .copy { margin-top: 10px; padding: 5px 14px; border: 1px solid var(--gold-line); border-radius: 999px; background: transparent; color: var(--text); font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
 .copy:hover { border-color: var(--gold); }
 .copy[hidden] { display: none; }
-.embed-preview { display: block; width: 100%; max-width: 480px; height: 270px; border: 0; margin: 4px 0 18px; }
+.embed-preview { display: block; width: 100%; max-width: 480px; height: 290px; border: 0; margin: 4px 0 18px; }
 
 /* Arabic pages. Cinzel and Cormorant have no Arabic letters, so titles fall back to the system's Arabic face, and
    letter-spacing (which pulls Arabic's joined letters apart) and capitals are switched off. */
