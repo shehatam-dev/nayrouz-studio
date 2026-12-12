@@ -441,9 +441,12 @@ def embed() -> str:
     It shows today's Coptic date, the season now (or the next one within LOOKAHEAD days), or else the next day in
     the table, all picked in the visitor's browser like the hub's strip. Without script it is a plain link to the
     calendar. Self-contained on purpose (its own styles, no site.css, no beacon): it lives inside someone else's
-    page, so it sets no color-scheme (a mismatch makes browsers paint the iframe opaque) and leaves the page
-    background clear so the card's rounded corners show. `?theme=light` gives a white card. noindex: it's a
-    fragment, and the calendar page is the one to find."""
+    page. The card is a div, and body and html have no background at all, so the corners outside its radius
+    show the host page (a background on body would spread to the whole canvas). It sets no color-scheme: a
+    host page that declares `color-scheme: dark` can still make Chromium paint a few light pixels at the
+    corners, which is accepted. `?theme=light` gives a white card. noindex and no canonical: it's a fragment.
+    The words a visitor sees without a match (past the table's end, or without script) name no year, so they
+    never go stale. The snippet on churches/ gives it 290 px: keep the longest season inside that at 300 px wide."""
     data = {"lookahead": LOOKAHEAD, "months": MONTHS,
             "days": [{"date": d.date, "name": d.name} for d in DAYS],
             "seasons": [{"start": s.start, "end": s.end, "name": s.name, "when": s.when, "line": s.line}
@@ -457,18 +460,16 @@ def embed() -> str:
 <meta name="robots" content="noindex">
 <!-- Written by scripts/church_year.py: edit the table there and run it, never this file. -->
 <title>The Coptic Church's year · Nayrouz Studio</title>
-<link rel="canonical" href="https://nayrouzstudio.com/coptic-calendar/">
 <script>if (/[?&]theme=light(&|$)/.test(location.search)) document.documentElement.className = "light";</script>
 <style>
 @font-face {{ font-family: "NS Cinzel"; src: url("../../assets/fonts/Cinzel.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }}
 @font-face {{ font-family: "NS Cormorant"; src: url("../../assets/fonts/Cormorant-Italic.woff2") format("woff2"); font-weight: 300 700; font-style: italic; font-display: swap; }}
 :root {{ --bg: #151a2c; --text: #f3eee2; --mid: #c4c6d2; --gold: #e3b65c; --line: rgba(227, 182, 92, 0.45); }}
 :root.light {{ --bg: #ffffff; --text: #151a2c; --mid: #3f4459; --gold: #7d5a12; --line: rgba(125, 90, 18, 0.45); }}
-html {{ background: transparent; height: 100%; }}
-body {{ margin: 0; min-height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px;
-  padding: 14px 18px; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 14px;
-  font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", sans-serif;
-  -webkit-text-size-adjust: 100%; }}
+html, body {{ margin: 0; height: 100%; background: none; }}
+body {{ font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", sans-serif; -webkit-text-size-adjust: 100%; }}
+.card {{ box-sizing: border-box; min-height: 100%; display: flex; flex-direction: column; gap: 4px; padding: 14px 18px;
+  background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 14px; }}
 p, h1 {{ margin: 0; }}
 .kicker {{ font-family: "NS Cormorant", Georgia, serif; font-style: italic; color: var(--gold); font-size: 1.15rem; }}
 .today {{ color: var(--mid); font-size: 0.9rem; }}
@@ -480,11 +481,13 @@ a {{ color: var(--gold); }}
 </style>
 </head>
 <body>
+<div class="card">
 <p class="kicker" id="kicker">The Coptic Church's year</p>
 <p class="today" id="today" hidden></p>
-<h1 id="name">Coptic feasts and fasts {YEAR}</h1>
-<p class="line" id="line">The major feasts and fasts of {YEAR}, with their Coptic dates.</p>
-<p class="foot"><a href="../" target="_blank" rel="noopener">Feasts and fasts {YEAR}</a> · <a href="../../" target="_blank" rel="noopener">Nayrouz Studio</a></p>
+<h1 id="name">Coptic feasts and fasts</h1>
+<p class="line" id="line">The Church's feasts and fasts, with their Coptic dates.</p>
+<p class="foot"><a href="../" target="_blank" rel="noopener">The whole year</a> · <a href="../../" target="_blank" rel="noopener">Nayrouz Studio</a></p>
+</div>
 <script type="application/json" id="data">{blob}</script>
 <script>
 (function () {{
@@ -507,21 +510,26 @@ a {{ color: var(--gold); }}
   var todayEl = document.getElementById("today");
   todayEl.textContent = "Today is " + data.months[Math.floor(n / 30)] + " " + (n % 30 + 1) + ", " + cy + " A.M.";
   todayEl.hidden = false;
+  // In order: the season we're in; a day in the table that is today; whichever comes first of the next day in the
+  // table and a season starting within the lookahead (the season when they're the same day, as a fast's first day is).
+  var months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+                "November", "December"];
+  function md(iso) {{ return months[Number(iso.slice(5, 7)) - 1] + " " + Number(iso.slice(8, 10)); }}
   var kicker = "", name = "", line = "";
   data.seasons.forEach(function (s) {{
     if (!name && s.start <= today && today <= s.end) {{ kicker = "This season · " + s.when; name = s.name; line = s.line; }}
   }});
-  data.seasons.forEach(function (s) {{
-    if (!name && today < s.start && s.start <= soon) {{ kicker = "Coming up · " + s.when; name = s.name; line = s.line; }}
-  }});
-  var months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
-                "November", "December"];
   data.days.forEach(function (day) {{
-    if (!name && today < day.date) {{
-      kicker = "Next · " + months[Number(day.date.slice(5, 7)) - 1] + " " + Number(day.date.slice(8, 10));
-      name = day.name;
-    }}
+    if (!name && day.date === today) {{ kicker = "Today · " + md(day.date); name = day.name; }}
   }});
+  var next = null, coming = null;
+  data.days.forEach(function (day) {{ if (!next && today < day.date) next = day; }});
+  data.seasons.forEach(function (s) {{ if (!coming && today < s.start && s.start <= soon) coming = s; }});
+  if (!name && coming && (!next || coming.start <= next.date)) {{
+    kicker = "Coming up · " + coming.when; name = coming.name; line = coming.line;
+  }} else if (!name && next) {{
+    kicker = "Next · " + md(next.date); name = next.name;
+  }}
   if (!name) return;
   document.getElementById("kicker").textContent = kicker;
   document.getElementById("name").textContent = name;

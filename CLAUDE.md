@@ -15,7 +15,8 @@ It serves five things at once, and none may break the others:
    points to something else.** Add a new name instead.
 3. **The Church's year**: `coptic-calendar/` (Coptic feasts and fasts, one table a month) and the hub's
    "this season" strip, both written by `scripts/church_year.py` from one table. Never hand-edit
-   `coptic-calendar/index.html` or the `<!-- church-year -->` block in `index.html`; edit the table and run the script.
+   `coptic-calendar/index.html`, `coptic-calendar/embed/index.html` or the `<!-- church-year -->` block in `index.html`;
+   edit the table and run the script.
    It also writes `coptic-calendar/church-year.json`, which the Coptic Transliterator app's Calendar tab copies
    (that repo's `scripts/sync-church-year.mjs`): after changing the table, sync and deploy the app too. A change
    to the JSON's shape bumps its `version`, with the app's `churchYear.ts` in step.
@@ -23,14 +24,16 @@ It serves five things at once, and none may break the others:
    policy URLs. `posts/*` are the picture URLs Instagram fetches for posts, referenced from
    nayrouz-studio-shop's `posts/*.toml`. Never rename, move or replace these in place.
    **`coptic-calendar/embed/`** is the calendar card other churches put on their own websites in an iframe
-   (snippet on `churches/`), so its address, its `?theme=light` and the 270 px height the snippet gives it are
-   promises: never move it, and keep every season fitting in 270 px at 300 px wide. **`churches/coptic-transliterator-qr.*`**
+   (snippet on `churches/`), so its address, its `?theme=light` and the 290 px height the snippet gives it are
+   promises: never move it, and keep every season fitting in 290 px at 300 px wide (the longest needed 259 px in
+   Dec 2026). **`churches/coptic-transliterator-qr.*`**
    end up printed in bulletins: they encode the short link nayrouzstudio.com/app/, and never anything else.
    `google8dad249e5de990fa.html` is Google Search Console's ownership file (Dec 12 2026); deleting it un-verifies the
    site. The Coptic Transliterator app serves the same file for its own property.
 5. **For churches** (`churches/`, Arabic at `churches/ar/`, the printable `churches/handout/`), Dec 12 2026: what a
    parish can use (the captions pilot, the app with a handout and bulletin text, the calendar card, the
-   printables' church licence, the servants' shirts). The English and Arabic pages say the same things: change
+   printables for more than one class, the servants' shirts). It offers no "church licence" as a product: the
+   listings say "Teaching more than one class? Message us", and the page says the same. The English and Arabic pages say the same things: change
    them together, and have an Arabic reader look at any new Arabic. The handout is a white print sheet, not a site
    page (its own styles, noindex), sized to print on one page of Letter or A4.
 

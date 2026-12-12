@@ -7,7 +7,7 @@ https://nayrouzstudio.com (since Dec 2, 2026; the old https://shehatam-dev.githu
   app, and the live-captions pilot.
 - `churches/`: For Churches, in English and Arabic (`churches/ar/`): the captions pilot, the app's printable
   handout (`churches/handout/`) and QR code, the calendar card for church websites (`coptic-calendar/embed/`),
-  and the printables' church licence.
+  and the printables for a whole Sunday school.
 - `coptic-calendar/`: the year's feasts and fasts, the card other churches embed, and the JSON the app copies, all
   from `scripts/church_year.py`.
 - `shop/`, `keepsakes/`, `app/`, `names/`, `instagram/`: short links (nayrouzstudio.com/shop and so on),

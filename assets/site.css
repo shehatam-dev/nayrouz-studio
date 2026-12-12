@@ -158,3 +158,4 @@ code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospac
 html[lang="ar"] body { font-size: 18px; line-height: 1.75; }
 html[lang="ar"] .wordmark, html[lang="ar"] h2, html[lang="ar"] .tagline, html[lang="ar"] .status { font-family: var(--sans); font-style: normal; letter-spacing: 0; text-transform: none; }
 html[lang="ar"] .wordmark { font-size: clamp(2rem, 7vw, 3rem); }
+.churches .card p.note { color: var(--text-dim); margin: 14px 0 0; }
