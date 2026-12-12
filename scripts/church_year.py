@@ -137,7 +137,6 @@ DAYS = [
 
 # Dates outside the page's year that a season or a line names, each checked against its Coptic date like DAYS.
 EDGES = {
-    "2026-09-11": (1, 1),    # Nayrouz 1743, on its usual September 11 (the Nayrouz page's "in most years")
     "2026-11-25": (3, 16),   # the 2026 Nativity Fast begins (Hatour 16, 1743)
     "2026-12-10": (4, 1),    # Kiahk 1, 1743
     "2028-01-06": (4, 27),   # the 2027 Nativity Fast's last day (Kiahk 27, 1744)
@@ -280,6 +279,10 @@ def problems() -> list[str]:
         out += words_problems(f"season {s.name}", start, s.line, known)
         if s.shop and not s.shop[1].startswith(SHOP):
             out.append(f"season {s.name}: shop link must start with {SHOP}")
+    names = {d.name for d in DAYS}
+    for name in PAGES:
+        if name not in names:
+            out.append(f"PAGES names {name!r}, which is not a day in DAYS")
     starts = [s.start for s in SEASONS]
     if starts != sorted(starts) or any(a.end >= b.start for a, b in zip(SEASONS, SEASONS[1:])):
         out.append("seasons overlap or are out of order")
@@ -425,7 +428,7 @@ def page() -> str:
   <section id="weekly" aria-labelledby="weekly-title">
     <h2 id="weekly-title">Through the year</h2>
     <p>Wednesdays and Fridays are fast days all year, except in the Holy Fifty Days from Pascha to Pentecost and when the Nativity or Theophany falls on one. Your parish's own schedule comes first, and your father of confession can tell you how to keep each fast.</p>
-    <p class="note">Fixed feasts follow the Coptic calendar; Pascha and the days that hang on it follow the Church's reckoning of Pascha. We checked the dates against the <a href="https://www.copticchurch.net/calendar/feasts/{YEAR}">Coptic Orthodox Church Network's {YEAR} list</a>. If you find one that differs from your church's calendar, please <a href="mailto:hello@nayrouzstudio.com?subject=Coptic%20calendar%20{YEAR}">tell us</a>.</p>
+    <p class="note">Fixed feasts follow the Coptic calendar; Pascha and the days that hang on it follow the Church's reckoning of Pascha. We checked the major and minor feasts and the fasts against the <a href="https://www.copticchurch.net/calendar/feasts/{YEAR}">Coptic Orthodox Church Network's {YEAR} list</a>; the other days, like the Paramoun and Nayrouz, are worked out from the Coptic calendar. If you find one that differs from your church's calendar, please <a href="mailto:hello@nayrouzstudio.com?subject=Coptic%20calendar%20{YEAR}">tell us</a>.</p>
     <p class="note">For your church's website: a <a href="../churches/#calendar">small calendar card</a> that shows the season and today's Coptic date, and changes by itself every day.</p>
     <div class="actions">
       <a class="btn btn-gold" href="{FEASTS_AND_FASTS}">Shop feasts and fasts on Etsy</a>

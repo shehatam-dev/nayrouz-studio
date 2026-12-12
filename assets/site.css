@@ -167,5 +167,5 @@ html[lang="ar"] .wordmark { font-size: clamp(2rem, 7vw, 3rem); }
 .feast .prose .actions { margin-top: 20px; }
 .feast .more { padding-top: 48px; }
 .feast .more h2 { font-size: 1.1rem; margin-bottom: 12px; }
-.days .day-name a { color: inherit; text-decoration-color: var(--gold-line); text-underline-offset: 3px; }
+.days .day-name a { color: inherit; text-decoration-color: rgba(227, 182, 92, 0.7); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 .days .day-name a:hover { text-decoration-color: currentColor; }

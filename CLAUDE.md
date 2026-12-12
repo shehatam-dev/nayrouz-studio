@@ -16,7 +16,10 @@ It serves five things at once, and none may break the others:
 3. **The Church's year**: `coptic-calendar/` (Coptic feasts and fasts, one table a month) and the hub's
    "this season" strip, both written by `scripts/church_year.py` from one table. Never hand-edit
    `coptic-calendar/index.html`, `coptic-calendar/embed/index.html` or the `<!-- church-year -->` block in `index.html`;
-   edit the table and run the script.
+   edit the table and run the script. **Six feasts and fasts have a page of their own**
+   (`coptic-calendar/{coptic-christmas,theophany,jonahs-fast,great-lent,coptic-easter,nayrouz}/`, Dec 12 2026), written by
+   `scripts/feast_pages.py` from the same table, never by hand: run it after `church_year.py`. The calendar links
+   each from its day (`church_year.PAGES`, which must name the same six slugs; both checks say so if not).
    It also writes `coptic-calendar/church-year.json`, which the Coptic Transliterator app's Calendar tab copies
    (that repo's `scripts/sync-church-year.mjs`): after changing the table, sync and deploy the app too. A change
    to the JSON's shape bumps its `version`, with the app's `churchYear.ts` in step.
@@ -28,6 +31,8 @@ It serves five things at once, and none may break the others:
    promises: never move it, and keep every season fitting in 290 px at 300 px wide (the longest needed 259 px in
    Dec 2026). **`churches/coptic-transliterator-qr.*`**
    end up printed in bulletins: they encode the short link nayrouzstudio.com/app/, and never anything else.
+   **The six feast-page slugs** are permanent addresses too: the year goes in the title, never the address, so each
+   year's page replaces the last one where search engines and other sites already point. `embed` is not a slug.
    `google8dad249e5de990fa.html` is Google Search Console's ownership file (Dec 12 2026); deleting it un-verifies the
    site. The Coptic Transliterator app serves the same file for its own property.
 5. **For churches** (`churches/`, Arabic at `churches/ar/`, the printable `churches/handout/`), Dec 12 2026: what a
@@ -49,7 +54,7 @@ the domain root and under `/nayrouz-studio/` on github.io. The 404 page is the e
 - `python3 scripts/make-images.py`: rebuild `assets/img/` (the featured photos, favicon and og card) from
   nayrouz-studio-shop's photos and brand files. Needs Pillow. Run it after changing the featured six.
 - `python3 scripts/church_year.py`: rewrite the calendar page, the strip's data and the embed card after editing
-  `DAYS`/`SEASONS`.
+  `DAYS`/`SEASONS`. Then `python3 scripts/feast_pages.py` for the six feast pages (its `--check` runs in `check.py`).
 - `scripts/make-qr.py`: the app's QR code (`churches/coptic-transliterator-qr.svg`/`.png`). Needs `segno`; the
   docstring gives the two-line scratch venv.
 - `python3 scripts/make-calendar-card.py`: the year's calendar as a 4:5 post picture in `posts/`, its dates taken
@@ -66,8 +71,8 @@ the domain root and under `/nayrouz-studio/` on github.io. The 404 page is the e
   Cormorant italic. Keep the token values in `assets/site.css` in step with that file. The app's
   `scripts/make-icons.py` makes the icons and `cross.svg`; copy them here after it changes them.
 - **Bump `site.css?v=`** in `index.html` after editing the stylesheet (Pages lets browsers cache it), then run
-  `church_year.py`, which copies the number to the calendar page, and change it by hand in `churches/index.html` and
-  `churches/ar/index.html`. `check.py` fails if two pages differ.
+  `church_year.py` and `feast_pages.py`, which copy the number to the calendar and feast pages, and change it by hand
+  in `churches/index.html` and `churches/ar/index.html`. `check.py` fails if two pages differ.
 - **Featured listings** are eight (Dec 3 2026: Rabbena Mawgood and the Nativity Fast Countdown added, the owner's
   picks), so the grid fills evenly at 2 across on a phone and 4 on a wide screen; a count that isn't a multiple of 4
   leaves a short last row. A printable's tile comes from its built listing image (`dist/…` in `FEATURED`). Then: the `FEATURED` table in `scripts/make-images.py` and the `.products` list in
@@ -100,7 +105,11 @@ the domain root and under `/nayrouz-studio/` on github.io. The 404 page is the e
   a 43-day fast that is 42 in 2027). After a Coptic leap year (1743, 1747…) the fixed feasts from Nayrouz
   (Sep 12) to Kiahk run a day late, but the Nativity stays January 7, so that Nativity Fast is 42 days. Add the
   next year by October: `--check` warns 60 days before the last season ends, and after it the strip falls
-  back to a plain link to the calendar.
+  back to a plain link to the calendar. **Then the feast pages:** add the new year's EDGES that `feast_pages.py`
+  asks for (the previous year's Nativity Fast start and Kiahk 1), run both scripts, and re-read every page. Its
+  dates, weekdays, "N weeks after Western Easter" and the Theophany leap-year sentence are worked out, but the
+  practice sentences (the liturgy on the eve, how a fast is kept) are claims, and any change to them gets a
+  content review like a pack's.
 - **The strip picks its season in the visitor's browser**, from their own date, so it changes with no deploy.
   Without script it shows the static calendar link. Season shop buttons use the shop's section ids, through
   `nayrouzstudio.etsy.com` like every Etsy link.

@@ -36,8 +36,9 @@ SITE = cy.SITE
 OUT = SITE / "coptic-calendar"
 SITEMAP = SITE / "sitemap.xml"
 YEAR = cy.YEAR
-# Dates said on purpose that are not in the table: the Julian calendar's name for January 7.
-NOT_DATES = {"December 25"}
+# Dates said on purpose that are not in the table: the Julian calendar's name for January 7, and Nayrouz's usual
+# date, named by the rule (cy.nayrouz: September 11 unless the next year is a Gregorian leap year).
+NOT_DATES = {"December 25", "September 11"}
 NUMBER_WORDS = ("no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten")
 
 
@@ -112,16 +113,24 @@ def feasts() -> list[Feast]:
     lent_end = pascha - dt.timedelta(days=1)
     fast_began = cy.nayrouz(YEAR - 284) + dt.timedelta(days=75)   # Hatour 16 of the year before
     kiahk = cy.nayrouz(YEAR - 284) + dt.timedelta(days=90)        # Kiahk 1 of the year before
-    usual = cy.nayrouz(YEAR - 284)                                 # last year's Nayrouz, for "most years"
+    # Theophany is Toba 11: January 19, or January 20 in a Gregorian leap year. The page names the other date.
+    leap = YEAR % 4 == 0 and (YEAR % 100 != 0 or YEAR % 400 == 0)
+    next_leap = next(y for y in range(YEAR + 1, YEAR + 9) if y % 4 == 0 and (y % 100 != 0 or y % 400 == 0))
+    theophany_other = (f"In other years it is {cy.md(theophany - dt.timedelta(days=1))}." if leap else
+                       f"In a Gregorian leap year it falls a day later, on {cy.md(theophany + dt.timedelta(days=1))}, "
+                       f"as it next does in {next_leap}.")
+    pascha_why = ("This year Coptic Pascha and Western Easter fall on the same day." if weeks == 0 else
+                  f"The Church still reckons Pascha by the old Julian rule, so in {YEAR} Coptic Pascha comes "
+                  f"{after_west}.")
     return [
         Feast(
             "coptic-christmas", "Coptic Christmas",
             f"The Nativity of Christ · {wd(nativity)}",
             f"Coptic Christmas {YEAR} is on {wd(nativity)}: the Nativity of Christ, {coptic(nativity)} in the Coptic "
             f"calendar. With the Nativity Fast, Kiahk, the Paramoun and the feasts that follow.",
-            f"The Coptic Orthodox Church celebrates the Nativity of Christ on January 7, the date the old Julian "
-            f"calendar calls December 25. In {YEAR} it falls on a {nativity.strftime('%A')}, which is "
-            f"{coptic(nativity)} in the Coptic calendar.",
+            f"The Coptic Orthodox Church celebrates the Nativity of Christ on {coptic(nativity)} in the Coptic "
+            f"calendar: {cy.md(nativity)} in ours (December 25 by the old Julian count). In {YEAR} it falls on a "
+            f"{nativity.strftime('%A')}.",
             (("The Nativity Fast and Kiahk",
               f"The feast ends the Nativity Fast, which began on {cy.md(fast_began)}, {fast_began.year}. Its last weeks "
               f"fall in Kiahk, from {cy.md(kiahk)}, when the Midnight Praises, the Tasbeha, grow longer, with many "
@@ -140,11 +149,10 @@ def feasts() -> list[Feast]:
         Feast(
             "theophany", "Theophany",
             f"Eid El-Ghetas · {wd(theophany)}",
-            f"Theophany {YEAR}, Eid El-Ghetas, is on {wd(theophany)} ({coptic(theophany)}): the Baptism of Christ in "
+            f"Theophany (Epiphany) {YEAR}, Eid El-Ghetas, is on {wd(theophany)} ({coptic(theophany)}): the Baptism of Christ in "
             f"the Jordan, the Paramoun and the Laqqan on the eve, and the feast's oranges, sugarcane and taro.",
-            f"Theophany, Eid El-Ghetas, celebrates the Baptism of Christ in the Jordan. It is {coptic(theophany)} in the "
-            f"Coptic calendar: in {YEAR}, {wd(theophany)}. In a Gregorian leap year it falls a day later, as on "
-            f"January 20, 2028.",
+            f"Theophany (Epiphany), Eid El-Ghetas, celebrates the Baptism of Christ in the Jordan. It is {coptic(theophany)} in the "
+            f"Coptic calendar: in {YEAR}, {wd(theophany)}. {theophany_other}",
             (("The Holy Trinity revealed",
               "Theophany means “God shows Himself.” When John baptized Christ in the Jordan, the Holy Spirit came "
               "down like a dove, and the Father's voice came from heaven: “This is my beloved Son, in whom I am "
@@ -154,8 +162,9 @@ def feasts() -> list[Feast]:
               f"priest prays the Laqqan over water in a basin, and God blesses it, as Christ blessed the waters of the "
               f"Jordan; then he signs the people's foreheads with the blessed water."),
              ("Oranges, sugarcane and taro",
-              "In Egypt, families keep the feast with oranges, sugarcane and taro (qolqas), and children make lanterns "
-              "from oranges. What each one means is family teaching, passed down at home."),
+              "Many Coptic families keep the feast with oranges, sugarcane and taro (qolqas), and in parts of Egypt "
+              "children have long made lanterns from oranges. What each one means is family teaching, passed down at "
+              "home."),
              ("After the feast",
               f"The Wedding at Cana, where Christ turned water into wine, follows on {cy.md(day('The Wedding at Cana'))}.")),
             (row("Paramoun of Theophany"), row("Theophany"), row("The Wedding at Cana")),
@@ -173,8 +182,9 @@ def feasts() -> list[Feast]:
               "also remembers Jonah in the belly of the great fish, the sign Christ gave of His own burial and "
               "resurrection (Matthew 12:40)."),
              ("How it is kept",
-              "It is kept like Great Lent, and over its three days the Church reads the whole Book of Jonah. Your "
-              "father of confession can tell you how to keep it."),
+              "Its prayers, hymns and readings follow the pattern of Great Lent, and across its three days the Church "
+              "reads the Book of Jonah. How strictly it is kept differs from family to family, so ask your father of "
+              "confession."),
              ("Then Great Lent",
               f"Great Lent begins two weeks after the fast begins, on {wd(lent)}.")),
             (row("Jonah's Fast begins"), row("Jonah's Pascha"), row("Great Lent begins")),
@@ -183,17 +193,16 @@ def feasts() -> list[Feast]:
             "great-lent", "Great Lent",
             f"{wd(lent)} to {wd(lent_end)}",
             f"Coptic Great Lent {YEAR} runs from {wd(lent)} to {wd(lent_end)}, with Palm Sunday on "
-            f"{cy.md(day('Palm Sunday'))} and Pascha on {cy.md(pascha)}. Why it starts later than Western Lent, and "
-            f"the dates of Holy Week.",
+            f"{cy.md(day('Palm Sunday'))} and Pascha on {cy.md(pascha)}, with the dates of Holy Week.",
             f"The Coptic Orthodox Church keeps Great Lent for fifty-five days, to {cy.md(lent_end)}, and celebrates "
-            f"Pascha on {cy.md(pascha)}. The Church still reckons Pascha by the old Julian rule, so in {YEAR} Coptic "
-            f"Pascha comes {after_west}.",
+            f"Pascha on {cy.md(pascha)}. {pascha_why}",
             (("Fifty-five days",
               "A week of preparation, then the Holy Forty Days of Christ's fast in the wilderness, then Lazarus Saturday "
               "and the Week of Pascha."),
              ("How it is kept",
-              "It is the strictest fast of the Church's year, kept without meat, dairy, eggs or fish. Your father of "
-              "confession can tell you how to keep it."),
+              "It is the longest and most important fast of the Church's year. The fast has two parts: going without "
+              "food and drink for a time each day, then eating only vegan food, with no meat, dairy, eggs or fish. Your "
+              "father of confession can tell you how to keep it."),
              ("Holy Week",
               f"Lazarus Saturday is {cy.md(day('Lazarus Saturday'))} and Palm Sunday {cy.md(day('Palm Sunday'))}. "
               f"Covenant Thursday follows on {cy.md(day('Covenant Thursday'))}, Good Friday on "
@@ -209,8 +218,7 @@ def feasts() -> list[Feast]:
             f"Coptic Easter {YEAR}, the Feast of the Resurrection, is on {wd(pascha)} ({coptic(pascha)}), "
             f"{after_west}. With the Holy Fifty Days, the Ascension and Pentecost.",
             f"The Coptic Orthodox Church celebrates Pascha, the Feast of the Resurrection, on {wd(pascha)} in {YEAR}: "
-            f"{coptic(pascha)} in the Coptic calendar. The Church still reckons Pascha by the old Julian rule, so this "
-            f"year it comes {after_west}.",
+            f"{coptic(pascha)} in the Coptic calendar. {pascha_why}",
             (("The night of the feast",
               f"On the night of Joyous Saturday, {cy.md(pascha - dt.timedelta(days=1))}, the Church prays the feast's "
               f"liturgy, with the Resurrection procession, and families break the fast together after it."),
@@ -232,7 +240,7 @@ def feasts() -> list[Feast]:
             f"Nayrouz {YEAR}, the Coptic New Year, is on {wd(nayrouz)}: Tout 1 of the year {YEAR - 283} of the "
             f"Martyrs. Why the Coptic calendar counts from AD 284, and its thirteen months.",
             f"Nayrouz is the Coptic New Year, Tout 1, the first day of the Church's calendar. In {YEAR} it falls on "
-            f"{wd(nayrouz)} and begins the year {YEAR - 283} of the Martyrs. In most years it is {cy.md(usual)}; it "
+            f"{wd(nayrouz)} and begins the year {YEAR - 283} of the Martyrs. In most years it is September 11; it "
             f"moves a day later when the next year is a Gregorian leap year.",
             (("The Era of the Martyrs",
               "The Coptic calendar counts its years from AD 284, when Diocletian became emperor. His persecution made "
@@ -251,9 +259,13 @@ def feasts() -> list[Feast]:
 
 
 def known() -> set[tuple[int, int]]:
-    # The table's dates, plus the two worked out here: Western Easter, and the last day of Jonah's Fast.
+    # The table's dates, plus those worked out here: Western Easter, the last day of Jonah's Fast, and Theophany's
+    # date in the other kind of year (Toba 11 is a day later in a Gregorian leap year).
     jonah_end = day("Jonah's Pascha") - dt.timedelta(days=1)
-    dates = {d.date for d in cy.DAYS} | set(cy.EDGES) | {western_easter(YEAR).isoformat(), jonah_end.isoformat()}
+    theophany = day("Theophany")
+    dates = {d.date for d in cy.DAYS} | set(cy.EDGES) | {
+        western_easter(YEAR).isoformat(), jonah_end.isoformat(),
+        (theophany + dt.timedelta(days=1)).isoformat(), (theophany - dt.timedelta(days=1)).isoformat()}
     return {(int(d[5:7]), int(d[8:10])) for d in dates}
 
 
@@ -269,8 +281,9 @@ def problems(pages: list[Feast]) -> list[str]:
         texts = [("tagline", f.tagline), ("description", f.description), ("lede", f.lede)] + [
             (h, p) for h, p in f.sections]
         for where, text in texts:
-            # Spans ("N days, to Month D") are counted from the page's first row; the rest must be known dates.
-            start = dt.date.fromisoformat(f.rows[0].date)
+            # Spans ("N days, to Month D") are counted from the day the page is about (its PAGES day); the rest
+            # must be known dates.
+            start = day(next(n for n, sl in cy.PAGES.items() if sl == f.slug))
             for word, month, d in cy.SPAN.findall(text):
                 n, end = cy.number(word), cy.next_on_or_after(start, month, int(d))
                 if n is None or (end - start).days + 1 != n:
@@ -283,6 +296,9 @@ def problems(pages: list[Feast]) -> list[str]:
             out.append(f"{f.slug}: rows out of date order")
         if f.shop and not f.shop[1].startswith(cy.SHOP):
             out.append(f"{f.slug}: shop link must start with {cy.SHOP}")
+    for name, slug in cy.PAGES.items():
+        if slug not in slugs:
+            out.append(f"church_year.PAGES links {name!r} to {slug}/, which this script doesn't write")
     sitemap = SITEMAP.read_text(encoding="utf-8")
     for f in pages:
         if f"<loc>https://nayrouzstudio.com/coptic-calendar/{f.slug}/</loc>" not in sitemap:
@@ -358,9 +374,9 @@ def render(f: Feast, pages: list[Feast]) -> str:
     </table>
   </section>
 
-  <section id="about" class="prose" aria-label="About the {e(f.name)}">
+  <section id="about" class="prose" aria-label="About {e(f.name)}">
 {sections}
-    <p class="note">Your parish's own schedule comes first, and your father of confession can tell you how to keep each fast. Every date here is from our <a href="../">Coptic feasts and fasts {YEAR}</a>, checked against the Coptic Orthodox Church Network's list. If one differs from your church's calendar, please <a href="mailto:hello@nayrouzstudio.com?subject={e(title.replace(' ', '%20').replace("'", '%27'))}">tell us</a>.</p>
+    <p class="note">Your parish's own schedule comes first, and your father of confession can tell you how to keep each fast. Every date here is from our <a href="../">Coptic feasts and fasts {YEAR}</a>: its major and minor feasts and its fasts are checked against the Coptic Orthodox Church Network's list, and the other days are worked out from the Coptic calendar. If one differs from your church's calendar, please <a href="mailto:hello@nayrouzstudio.com?subject={e(title.replace(' ', '%20').replace("'", '%27'))}">tell us</a>.</p>
     <div class="actions">{shop}
       <a class="btn btn-line" href="../">See the whole year</a>
     </div>
