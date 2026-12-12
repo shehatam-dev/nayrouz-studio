@@ -1,6 +1,7 @@
 """The Church's year on the site: the feasts-and-fasts page and the hub's "this season" strip, from one table.
 
-    python3 scripts/church_year.py           # writes coptic-calendar/index.html, its church-year.json, and the strip in index.html
+    python3 scripts/church_year.py           # writes coptic-calendar/index.html, its church-year.json, the embed card
+                                             # other churches show (coptic-calendar/embed/), and the strip in index.html
     python3 scripts/church_year.py --check   # fails if a date is wrong or either file differs from what this makes
 
 (Not calendar.py: that name would shadow Python's own calendar module for anything this script imports.)
@@ -43,6 +44,7 @@ from pathlib import Path
 SITE = Path(__file__).resolve().parent.parent
 PAGE = SITE / "coptic-calendar" / "index.html"
 DATA = SITE / "coptic-calendar" / "church-year.json"
+EMBED = SITE / "coptic-calendar" / "embed" / "index.html"
 HUB = SITE / "index.html"
 YEAR = 2027
 LOOKAHEAD = 30
@@ -410,6 +412,7 @@ def page() -> str:
     <h2 id="weekly-title">Through the year</h2>
     <p>Wednesdays and Fridays are fast days all year, except in the Holy Fifty Days from Pascha to Pentecost and when the Nativity or Theophany falls on one. Your parish's own schedule comes first, and your father of confession can tell you how to keep each fast.</p>
     <p class="note">Fixed feasts follow the Coptic calendar; Pascha and the days that hang on it follow the Church's reckoning of Pascha. We checked the dates against the <a href="https://www.copticchurch.net/calendar/feasts/{YEAR}">Coptic Orthodox Church Network's {YEAR} list</a>. If you find one that differs from your church's calendar, please <a href="mailto:hello@nayrouzstudio.com?subject=Coptic%20calendar%20{YEAR}">tell us</a>.</p>
+    <p class="note">For your church's website: a <a href="../churches/#calendar">small calendar card</a> that shows the season and today's Coptic date, and changes by itself every day.</p>
     <div class="actions">
       <a class="btn btn-gold" href="{FEASTS_AND_FASTS}">Shop feasts and fasts on Etsy</a>
       <a class="btn btn-line" href="../">Nayrouz Studio home</a>
@@ -432,6 +435,106 @@ def page() -> str:
 """
 
 
+def embed() -> str:
+    """The card other churches put on their own websites in an iframe (churches/ gives the snippet).
+
+    It shows today's Coptic date, the season now (or the next one within LOOKAHEAD days), or else the next day in
+    the table, all picked in the visitor's browser like the hub's strip. Without script it is a plain link to the
+    calendar. Self-contained on purpose (its own styles, no site.css, no beacon): it lives inside someone else's
+    page, so it sets no color-scheme (a mismatch makes browsers paint the iframe opaque) and leaves the page
+    background clear so the card's rounded corners show. `?theme=light` gives a white card. noindex: it's a
+    fragment, and the calendar page is the one to find."""
+    data = {"lookahead": LOOKAHEAD, "months": MONTHS,
+            "days": [{"date": d.date, "name": d.name} for d in DAYS],
+            "seasons": [{"start": s.start, "end": s.end, "name": s.name, "when": s.when, "line": s.line}
+                        for s in SEASONS]}
+    blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<!-- Written by scripts/church_year.py: edit the table there and run it, never this file. -->
+<title>The Coptic Church's year · Nayrouz Studio</title>
+<link rel="canonical" href="https://nayrouzstudio.com/coptic-calendar/">
+<script>if (/[?&]theme=light(&|$)/.test(location.search)) document.documentElement.className = "light";</script>
+<style>
+@font-face {{ font-family: "NS Cinzel"; src: url("../../assets/fonts/Cinzel.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }}
+@font-face {{ font-family: "NS Cormorant"; src: url("../../assets/fonts/Cormorant-Italic.woff2") format("woff2"); font-weight: 300 700; font-style: italic; font-display: swap; }}
+:root {{ --bg: #151a2c; --text: #f3eee2; --mid: #c4c6d2; --gold: #e3b65c; --line: rgba(227, 182, 92, 0.45); }}
+:root.light {{ --bg: #ffffff; --text: #151a2c; --mid: #3f4459; --gold: #7d5a12; --line: rgba(125, 90, 18, 0.45); }}
+html {{ background: transparent; height: 100%; }}
+body {{ margin: 0; min-height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px;
+  padding: 14px 18px; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 14px;
+  font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  -webkit-text-size-adjust: 100%; }}
+p, h1 {{ margin: 0; }}
+.kicker {{ font-family: "NS Cormorant", Georgia, serif; font-style: italic; color: var(--gold); font-size: 1.15rem; }}
+.today {{ color: var(--mid); font-size: 0.9rem; }}
+h1 {{ font-family: "NS Cinzel", Georgia, serif; font-weight: 700; font-size: 1.25rem; letter-spacing: 0.03em; line-height: 1.25; margin-top: 2px; }}
+.line {{ color: var(--mid); font-size: 0.92rem; }}
+.foot {{ margin-top: auto; padding-top: 8px; font-size: 0.85rem; color: var(--mid); }}
+a {{ color: var(--gold); }}
+[hidden] {{ display: none; }}
+</style>
+</head>
+<body>
+<p class="kicker" id="kicker">The Coptic Church's year</p>
+<p class="today" id="today" hidden></p>
+<h1 id="name">Coptic feasts and fasts {YEAR}</h1>
+<p class="line" id="line">The major feasts and fasts of {YEAR}, with their Coptic dates.</p>
+<p class="foot"><a href="../" target="_blank" rel="noopener">Feasts and fasts {YEAR}</a> · <a href="../../" target="_blank" rel="noopener">Nayrouz Studio</a></p>
+<script type="application/json" id="data">{blob}</script>
+<script>
+(function () {{
+  "use strict";
+  var data;
+  try {{ data = JSON.parse(document.getElementById("data").textContent); }} catch (e) {{ return; }}
+  function iso(y, m, d) {{ return y + "-" + String(m).padStart(2, "0") + "-" + String(d).padStart(2, "0"); }}
+  var now = new Date();
+  var y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
+  var today = iso(y, m, d);
+  var later = new Date(y, m - 1, d + data.lookahead);
+  var soon = iso(later.getFullYear(), later.getMonth() + 1, later.getDate());
+  // The Coptic date, as scripts/church_year.py's to_coptic(): 1 Tout is September 11, or the 12th when the next
+  // Gregorian year is a leap year; twelve months of 30 days, then Nasie.
+  function leap(g) {{ return g % 4 === 0 && (g % 100 !== 0 || g % 400 === 0); }}
+  function tout1(cy) {{ var g = cy + 283; return Date.UTC(g, 8, leap(g + 1) ? 12 : 11); }}
+  var t = Date.UTC(y, m - 1, d);
+  var cy = t >= tout1(y - 283) ? y - 283 : y - 284;
+  var n = Math.round((t - tout1(cy)) / 86400000);
+  var todayEl = document.getElementById("today");
+  todayEl.textContent = "Today is " + data.months[Math.floor(n / 30)] + " " + (n % 30 + 1) + ", " + cy + " A.M.";
+  todayEl.hidden = false;
+  var kicker = "", name = "", line = "";
+  data.seasons.forEach(function (s) {{
+    if (!name && s.start <= today && today <= s.end) {{ kicker = "This season · " + s.when; name = s.name; line = s.line; }}
+  }});
+  data.seasons.forEach(function (s) {{
+    if (!name && today < s.start && s.start <= soon) {{ kicker = "Coming up · " + s.when; name = s.name; line = s.line; }}
+  }});
+  var months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+                "November", "December"];
+  data.days.forEach(function (day) {{
+    if (!name && today < day.date) {{
+      kicker = "Next · " + months[Number(day.date.slice(5, 7)) - 1] + " " + Number(day.date.slice(8, 10));
+      name = day.name;
+    }}
+  }});
+  if (!name) return;
+  document.getElementById("kicker").textContent = kicker;
+  document.getElementById("name").textContent = name;
+  var lineEl = document.getElementById("line");
+  lineEl.textContent = line;
+  lineEl.hidden = !line;
+}})();
+</script>
+</body>
+</html>
+"""
+
+
 STRIP = re.compile(r"  <!-- church-year:.*?<!-- /church-year -->", re.DOTALL)
 
 
@@ -448,10 +551,10 @@ def main() -> int:
     if found:
         return 1
     check = "--check" in sys.argv
-    want_page, want_data = page(), data_json()
+    want_page, want_data, want_embed = page(), data_json(), embed()
     want_hub = hub(HUB.read_text(encoding="utf-8"))
     if check:
-        stale = [str(p.relative_to(SITE)) for p, want in ((PAGE, want_page), (HUB, want_hub))
+        stale = [str(p.relative_to(SITE)) for p, want in ((PAGE, want_page), (HUB, want_hub), (EMBED, want_embed))
                  if not p.exists() or p.read_text(encoding="utf-8") != want] + (
                      [str(DATA.relative_to(SITE))] if not DATA.exists() or DATA.read_text(encoding="utf-8") != want_data else [])
         if stale:
@@ -464,6 +567,8 @@ def main() -> int:
         PAGE.parent.mkdir(exist_ok=True)
         PAGE.write_text(want_page, encoding="utf-8")
         DATA.write_text(want_data, encoding="utf-8")
+        EMBED.parent.mkdir(exist_ok=True)
+        EMBED.write_text(want_embed, encoding="utf-8")
         HUB.write_text(want_hub, encoding="utf-8")
     print(f"church year: {len(DAYS)} days, {len(SEASONS)} seasons", "ok" if check else "written")
     return 0

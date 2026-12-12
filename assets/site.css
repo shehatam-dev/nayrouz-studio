@@ -36,8 +36,10 @@ body {
 }
 a { color: var(--gold); }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
-.skip { position: absolute; left: -9999px; }
-.skip:focus { left: 16px; top: 16px; background: var(--gold); color: var(--on-gold); padding: 8px 14px; z-index: 1; }
+/* Hidden by clipping, not by moving it off to one side: on a right-to-left page, a link parked far to the left
+   becomes 10,000 px of sideways scroll. */
+.skip { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip:focus { width: auto; height: auto; overflow: visible; clip-path: none; inset-inline-start: 16px; top: 16px; background: var(--gold); color: var(--on-gold); padding: 8px 14px; z-index: 1; }
 
 main, footer { max-width: 960px; margin: 0 auto; padding: 0 20px; }
 
@@ -128,3 +130,31 @@ footer p { margin: 4px 0; }
   .days tbody th { grid-column: 1 / -1; order: -1; margin-bottom: 4px; }
   .days .coptic { text-align: right; }
 }
+
+/* For Churches (churches/ and churches/ar/): one card per thing a parish can use. */
+.other-lang { margin: 16px 0 0; }
+.churches .card h2 { margin-bottom: 10px; }
+.churches .card h3 { font-size: 1.05rem; font-weight: 700; margin: 22px 0 6px; }
+.churches .card p { color: var(--text-mid); max-width: 42em; margin: 0 0 14px; }
+.churches .card .actions { margin-bottom: 4px; }
+.needs { color: var(--text-mid); margin: 0 0 14px; padding-inline-start: 1.2em; }
+.needs li { margin: 0 0 8px; }
+.needs strong { color: var(--text); }
+.share { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin: 0 0 18px; }
+.share > div { flex: 1 1 260px; }
+.share .qr { flex: none; width: 148px; height: 148px; border-radius: 10px; background: #fff; }
+.churches .card .copy-label { color: var(--text); font-weight: 600; margin-bottom: 8px; }
+.copybox { background: var(--bg-deep); border: 1px solid var(--card-border); border-radius: 12px; padding: 14px 16px; margin: 0 0 12px; }
+.churches .copybox p { color: var(--text); margin: 0; }
+.copybox pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.86rem; }
+.copy { margin-top: 10px; padding: 5px 14px; border: 1px solid var(--gold-line); border-radius: 999px; background: transparent; color: var(--text); font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+.copy:hover { border-color: var(--gold); }
+.copy[hidden] { display: none; }
+.embed-preview { display: block; width: 100%; max-width: 480px; height: 270px; border: 0; margin: 4px 0 18px; }
+
+/* Arabic pages. Cinzel and Cormorant have no Arabic letters, so titles fall back to the system's Arabic face, and
+   letter-spacing (which pulls Arabic's joined letters apart) and capitals are switched off. */
+html[lang="ar"] body { font-size: 18px; line-height: 1.75; }
+html[lang="ar"] .wordmark, html[lang="ar"] h2, html[lang="ar"] .tagline, html[lang="ar"] .status { font-family: var(--sans); font-style: normal; letter-spacing: 0; text-transform: none; }
+html[lang="ar"] .wordmark { font-size: clamp(2rem, 7vw, 3rem); }

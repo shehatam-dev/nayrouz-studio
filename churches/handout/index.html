@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Coptic Transliterator handout · Nayrouz Studio</title>
+<link rel="canonical" href="https://nayrouzstudio.com/churches/handout/">
+<link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<!-- A sheet to print, not a page of the site: white paper, navy ink, four cards to cut apart. The sheet is sized to fit
+     inside both Letter and A4 with the browser's default margins, so it never spills onto a second page. -->
+<style>
+@font-face { font-family: "NS Cinzel"; src: url("../../assets/fonts/Cinzel.woff2") format("woff2"); font-weight: 400 900; font-display: block; }
+@font-face { font-family: "NS Cormorant"; src: url("../../assets/fonts/Cormorant-Italic.woff2") format("woff2"); font-weight: 300 700; font-style: italic; font-display: block; }
+:root { --navy: #151a2c; --gold: #8a6417; --mid: #3f4459; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #e9e6df; color: var(--navy); font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
+.howto { max-width: 7.4in; margin: 24px auto 16px; padding: 0 12px; }
+.howto h1 { font-family: "NS Cinzel", Georgia, serif; font-size: 1.4rem; margin: 0 0 6px; }
+.howto p { margin: 0 0 10px; color: var(--mid); }
+.howto button { margin-inline-end: 12px; font: inherit; font-weight: 600; padding: 9px 20px; border-radius: 999px; border: 0; background: var(--navy); color: #fff; cursor: pointer; }
+.howto a { color: var(--gold); }
+.sheet { width: 7.4in; height: 10in; margin: 0 auto 32px; background: #fff; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15); }
+.card { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0.3in 0.32in; border: 1px dashed #b9b4a8; }
+.card .studio { font-family: "NS Cinzel", Georgia, serif; font-size: 9.5pt; letter-spacing: 0.14em; color: var(--gold); margin: 0 0 0.12in; }
+.card h2 { font-family: "NS Cinzel", Georgia, serif; font-weight: 700; font-size: 15.5pt; line-height: 1.2; letter-spacing: 0.02em; margin: 0; }
+.card .tag { font-family: "NS Cormorant", Georgia, serif; font-style: italic; font-size: 14.5pt; color: var(--gold); margin: 0.04in 0 0.14in; }
+.card .qr { width: 1.55in; height: 1.55in; display: block; }
+.card .url { font-weight: 700; font-size: 11.5pt; margin: 0.06in 0 0.1in; }
+.card .what { font-size: 9pt; line-height: 1.4; color: var(--mid); margin: 0; }
+.card .free { font-size: 8.5pt; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; margin: 0.1in 0 0; }
+@page { margin: 0.4in; }
+@media print {
+  body { background: #fff; }
+  .howto { display: none; }
+  .sheet { margin: 0; box-shadow: none; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<div class="howto">
+  <h1>The Coptic Transliterator handout</h1>
+  <p>Four cards to a page, to cut apart and hand out, or to leave at the church door. Print it at 100% (Actual size) on Letter or A4. The code opens nayrouzstudio.com/app.</p>
+  <p><button type="button" id="print" hidden>Print</button> <a href="../#transliterator">Back to For Churches</a></p>
+</div>
+<main class="sheet" aria-label="Four handout cards">
+  <section class="card">
+    <p class="studio">Nayrouz Studio</p>
+    <h2>Coptic Transliterator</h2>
+    <p class="tag">Follow the hymns in English letters</p>
+    <img class="qr" src="../coptic-transliterator-qr.svg" alt="QR code that opens nayrouzstudio.com/app" width="148" height="148">
+    <p class="url">nayrouzstudio.com/app</p>
+    <p class="what">The reading of every Coptic word, under it, with the English: the Midnight Praises, the Doxologies, the Raising of Incense and the Liturgy of St. Basil.</p>
+    <p class="free">Free · No account · Works offline</p>
+  </section>
+  <section class="card" aria-hidden="true">
+    <p class="studio">Nayrouz Studio</p>
+    <h2>Coptic Transliterator</h2>
+    <p class="tag">Follow the hymns in English letters</p>
+    <img class="qr" src="../coptic-transliterator-qr.svg" alt="" width="148" height="148">
+    <p class="url">nayrouzstudio.com/app</p>
+    <p class="what">The reading of every Coptic word, under it, with the English: the Midnight Praises, the Doxologies, the Raising of Incense and the Liturgy of St. Basil.</p>
+    <p class="free">Free · No account · Works offline</p>
+  </section>
+  <section class="card" aria-hidden="true">
+    <p class="studio">Nayrouz Studio</p>
+    <h2>Coptic Transliterator</h2>
+    <p class="tag">Follow the hymns in English letters</p>
+    <img class="qr" src="../coptic-transliterator-qr.svg" alt="" width="148" height="148">
+    <p class="url">nayrouzstudio.com/app</p>
+    <p class="what">The reading of every Coptic word, under it, with the English: the Midnight Praises, the Doxologies, the Raising of Incense and the Liturgy of St. Basil.</p>
+    <p class="free">Free · No account · Works offline</p>
+  </section>
+  <section class="card" aria-hidden="true">
+    <p class="studio">Nayrouz Studio</p>
+    <h2>Coptic Transliterator</h2>
+    <p class="tag">Follow the hymns in English letters</p>
+    <img class="qr" src="../coptic-transliterator-qr.svg" alt="" width="148" height="148">
+    <p class="url">nayrouzstudio.com/app</p>
+    <p class="what">The reading of every Coptic word, under it, with the English: the Midnight Praises, the Doxologies, the Raising of Incense and the Liturgy of St. Basil.</p>
+    <p class="free">Free · No account · Works offline</p>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var button = document.getElementById("print");
+  button.hidden = false;
+  button.addEventListener("click", function () { window.print(); });
+})();
+</script>
+</body>
+</html>

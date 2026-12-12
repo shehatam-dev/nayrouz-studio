@@ -6,7 +6,7 @@ Nayrouz Studio's public website: plain static HTML and CSS, no build step, serve
 root of `main`**. A push to `main` is a deploy. The repo is **public**, so nothing private goes in it, and
 that includes this file.
 
-It serves four things at once, and none may break the others:
+It serves five things at once, and none may break the others:
 
 1. **The hub** (`index.html`): it links to the Etsy shop, the Coptic Transliterator app
    (coptic.nayrouzstudio.com) and the live-captions pilot.
@@ -22,6 +22,17 @@ It serves four things at once, and none may break the others:
 4. **URLs other systems already depend on.** `privacy.html` and `terms.html` are the Meta app's required
    policy URLs. `posts/*` are the picture URLs Instagram fetches for posts, referenced from
    nayrouz-studio-shop's `posts/*.toml`. Never rename, move or replace these in place.
+   **`coptic-calendar/embed/`** is the calendar card other churches put on their own websites in an iframe
+   (snippet on `churches/`), so its address, its `?theme=light` and the 270 px height the snippet gives it are
+   promises: never move it, and keep every season fitting in 270 px at 300 px wide. **`churches/coptic-transliterator-qr.*`**
+   end up printed in bulletins: they encode the short link nayrouzstudio.com/app/, and never anything else.
+   `google8dad249e5de990fa.html` is Google Search Console's ownership file (Dec 12 2026); deleting it un-verifies the
+   site. The Coptic Transliterator app serves the same file for its own property.
+5. **For churches** (`churches/`, Arabic at `churches/ar/`, the printable `churches/handout/`), Dec 12 2026: what a
+   parish can use (the captions pilot, the app with a handout and bulletin text, the calendar card, the
+   printables' church licence, the servants' shirts). The English and Arabic pages say the same things: change
+   them together, and have an Arabic reader look at any new Arabic. The handout is a white print sheet, not a site
+   page (its own styles, noindex), sized to print on one page of Letter or A4.
 
 Every page uses **relative URLs** (`assets/site.css`, not `/assets/site.css`): the same files are served at
 the domain root and under `/nayrouz-studio/` on github.io. The 404 page is the exception and links absolutely.
@@ -34,7 +45,10 @@ the domain root and under `/nayrouz-studio/` on github.io. The 404 page is the e
 - `python3 scripts/links.py`: rewrite the short-link pages after editing `LINKS`.
 - `python3 scripts/make-images.py`: rebuild `assets/img/` (the featured photos, favicon and og card) from
   nayrouz-studio-shop's photos and brand files. Needs Pillow. Run it after changing the featured six.
-- `python3 scripts/church_year.py`: rewrite the calendar page and the strip's data after editing `DAYS`/`SEASONS`.
+- `python3 scripts/church_year.py`: rewrite the calendar page, the strip's data and the embed card after editing
+  `DAYS`/`SEASONS`.
+- `scripts/make-qr.py`: the app's QR code (`churches/coptic-transliterator-qr.svg`/`.png`). Needs `segno`; the
+  docstring gives the two-line scratch venv.
 - `python3 scripts/make-calendar-card.py`: the year's calendar as a 4:5 post picture in `posts/`, its dates taken
   from `church_year.py` (Pillow, and nayrouz-studio-shop beside this repo for the fonts).
 - Preview: `python3 -m http.server 8765 --bind 127.0.0.1` in the repo, then open http://127.0.0.1:8765/.
@@ -49,14 +63,18 @@ the domain root and under `/nayrouz-studio/` on github.io. The 404 page is the e
   Cormorant italic. Keep the token values in `assets/site.css` in step with that file. The app's
   `scripts/make-icons.py` makes the icons and `cross.svg`; copy them here after it changes them.
 - **Bump `site.css?v=`** in `index.html` after editing the stylesheet (Pages lets browsers cache it), then run
-  `church_year.py`, which copies the number to the calendar page. `check.py` fails if two pages differ.
+  `church_year.py`, which copies the number to the calendar page, and change it by hand in `churches/index.html` and
+  `churches/ar/index.html`. `check.py` fails if two pages differ.
 - **Featured listings** are eight (Dec 3 2026: Rabbena Mawgood and the Nativity Fast Countdown added, the owner's
   picks), so the grid fills evenly at 2 across on a phone and 4 on a wide screen; a count that isn't a multiple of 4
   leaves a short last row. A printable's tile comes from its built listing image (`dist/…` in `FEATURED`). Then: the `FEATURED` table in `scripts/make-images.py` and the `.products` list in
   `index.html` change together. A featured listing that sells out or is deactivated comes off the page.
   The collection links use the shop's section ids (nayrouz-studio-shop `sections.toml` / its Etsy backup).
-- **The captions card describes a pilot.** Don't link the live captions page from here. It is one parish's
-  service, and the card only invites churches to write in. Never link or name the studio's private hosts.
+- **The captions card and `churches/` describe a pilot.** Don't link the live captions page from here, and don't
+  name the parish: it is one parish's service, and the pages only invite churches to write in. Never link or name
+  the studio's private hosts. What they say about where the sound goes must stay true to church-live-captions'
+  README (Privacy): the sound reaches the studio's own computer, no cloud AI service hears it, and the captions go
+  out. They make no promise about price or dates; those are the owner's to set.
 - **Contact is hello@nayrouzstudio.com** (Dec 3 2026): Cloudflare Email Routing forwards it to the owner's inbox, so
   no personal address is published here. Never put the inbox it forwards to in this repo.
 - **The legal entity's name appears nowhere in this repo**, policies included. The owner keeps it out of

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<!-- Written by scripts/church_year.py: edit the table there and run it, never this file. -->
+<title>The Coptic Church's year · Nayrouz Studio</title>
+<link rel="canonical" href="https://nayrouzstudio.com/coptic-calendar/">
+<script>if (/[?&]theme=light(&|$)/.test(location.search)) document.documentElement.className = "light";</script>
+<style>
+@font-face { font-family: "NS Cinzel"; src: url("../../assets/fonts/Cinzel.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "NS Cormorant"; src: url("../../assets/fonts/Cormorant-Italic.woff2") format("woff2"); font-weight: 300 700; font-style: italic; font-display: swap; }
+:root { --bg: #151a2c; --text: #f3eee2; --mid: #c4c6d2; --gold: #e3b65c; --line: rgba(227, 182, 92, 0.45); }
+:root.light { --bg: #ffffff; --text: #151a2c; --mid: #3f4459; --gold: #7d5a12; --line: rgba(125, 90, 18, 0.45); }
+html { background: transparent; height: 100%; }
+body { margin: 0; min-height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px;
+  padding: 14px 18px; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 14px;
+  font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  -webkit-text-size-adjust: 100%; }
+p, h1 { margin: 0; }
+.kicker { font-family: "NS Cormorant", Georgia, serif; font-style: italic; color: var(--gold); font-size: 1.15rem; }
+.today { color: var(--mid); font-size: 0.9rem; }
+h1 { font-family: "NS Cinzel", Georgia, serif; font-weight: 700; font-size: 1.25rem; letter-spacing: 0.03em; line-height: 1.25; margin-top: 2px; }
+.line { color: var(--mid); font-size: 0.92rem; }
+.foot { margin-top: auto; padding-top: 8px; font-size: 0.85rem; color: var(--mid); }
+a { color: var(--gold); }
+[hidden] { display: none; }
+</style>
+</head>
+<body>
+<p class="kicker" id="kicker">The Coptic Church's year</p>
+<p class="today" id="today" hidden></p>
+<h1 id="name">Coptic feasts and fasts 2027</h1>
+<p class="line" id="line">The major feasts and fasts of 2027, with their Coptic dates.</p>
+<p class="foot"><a href="../" target="_blank" rel="noopener">Feasts and fasts 2027</a> · <a href="../../" target="_blank" rel="noopener">Nayrouz Studio</a></p>
+<script type="application/json" id="data">{"lookahead":30,"months":["Tout","Baba","Hatour","Kiahk","Toba","Amshir","Baramhat","Baramouda","Bashans","Paona","Abib","Mesra","Nasie"],"days":[{"date":"2027-01-06","name":"Paramoun of the Nativity"},{"date":"2027-01-07","name":"The Nativity of Christ"},{"date":"2027-01-14","name":"The Circumcision"},{"date":"2027-01-18","name":"Paramoun of Theophany"},{"date":"2027-01-19","name":"Theophany"},{"date":"2027-01-21","name":"The Wedding at Cana"},{"date":"2027-02-15","name":"The Entrance of the Lord into the Temple"},{"date":"2027-02-22","name":"Jonah's Fast begins"},{"date":"2027-02-25","name":"Jonah's Pascha"},{"date":"2027-03-08","name":"Great Lent begins"},{"date":"2027-04-07","name":"The Annunciation"},{"date":"2027-04-24","name":"Lazarus Saturday"},{"date":"2027-04-25","name":"Palm Sunday"},{"date":"2027-04-29","name":"Covenant Thursday"},{"date":"2027-04-30","name":"Good Friday"},{"date":"2027-05-01","name":"Joyous Saturday"},{"date":"2027-05-02","name":"Pascha, the Feast of the Resurrection"},{"date":"2027-05-09","name":"Thomas Sunday"},{"date":"2027-06-01","name":"The Entry of the Lord into Egypt"},{"date":"2027-06-10","name":"The Ascension"},{"date":"2027-06-20","name":"Pentecost"},{"date":"2027-06-21","name":"The Apostles' Fast begins"},{"date":"2027-07-12","name":"The Feast of the Apostles Peter and Paul"},{"date":"2027-08-07","name":"The Fast of the Virgin Mary begins"},{"date":"2027-08-19","name":"The Transfiguration"},{"date":"2027-08-22","name":"The Assumption of the Virgin Mary"},{"date":"2027-09-12","name":"Nayrouz, the Coptic New Year"},{"date":"2027-09-28","name":"The Feast of the Cross"},{"date":"2027-11-26","name":"The Nativity Fast begins"},{"date":"2027-12-11","name":"The month of Kiahk begins"}],"seasons":[{"start":"2026-11-25","end":"2027-01-06","name":"The Nativity Fast","when":"November 25 to January 6","line":"Forty-three days, to January 6; the Nativity follows on January 7. Kiahk, the month of the midnight praises, runs from December 10."},{"start":"2027-01-07","end":"2027-01-21","name":"The Nativity and Theophany","when":"January 7 to 21","line":"The Nativity on January 7, the Circumcision on January 14, Theophany on January 19 and the Wedding at Cana on January 21."},{"start":"2027-02-22","end":"2027-02-25","name":"Jonah's Fast","when":"February 22 to 25","line":"Three days, to February 24, for the repentance of Nineveh; Jonah's Pascha follows on February 25. Great Lent begins on March 8."},{"start":"2027-03-08","end":"2027-05-01","name":"Great Lent and Holy Week","when":"March 8 to May 1","line":"Fifty-five days, to May 1: the Holy Forty Days, then Palm Sunday on April 25 and Holy Week."},{"start":"2027-05-02","end":"2027-06-20","name":"The Holy Fifty Days","when":"May 2 to June 20","line":"Christ is risen! Pascha on May 2, the Ascension on June 10 and Pentecost on June 20."},{"start":"2027-06-21","end":"2027-07-12","name":"The Apostles' Fast","when":"June 21 to July 12","line":"Twenty-one days, to July 11, from the day after Pentecost; the Feast of the Apostles Peter and Paul follows on July 12."},{"start":"2027-08-07","end":"2027-08-22","name":"The Fast of the Virgin Mary","when":"August 7 to 22","line":"Fifteen days, to August 21; the Feast of the Assumption follows on August 22. The Transfiguration falls on August 19."},{"start":"2027-09-12","end":"2027-09-28","name":"Nayrouz","when":"September 12 to 28","line":"The Coptic New Year: the year 1744 of the Martyrs begins on September 12, and the Feast of the Cross follows on September 28."},{"start":"2027-11-26","end":"2028-01-06","name":"The Nativity Fast","when":"November 26 to January 6","line":"Forty-two days, to January 6; the Nativity follows on January 7. Kiahk, the month of the midnight praises, runs from December 11."}]}</script>
+<script>
+(function () {
+  "use strict";
+  var data;
+  try { data = JSON.parse(document.getElementById("data").textContent); } catch (e) { return; }
+  function iso(y, m, d) { return y + "-" + String(m).padStart(2, "0") + "-" + String(d).padStart(2, "0"); }
+  var now = new Date();
+  var y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
+  var today = iso(y, m, d);
+  var later = new Date(y, m - 1, d + data.lookahead);
+  var soon = iso(later.getFullYear(), later.getMonth() + 1, later.getDate());
+  // The Coptic date, as scripts/church_year.py's to_coptic(): 1 Tout is September 11, or the 12th when the next
+  // Gregorian year is a leap year; twelve months of 30 days, then Nasie.
+  function leap(g) { return g % 4 === 0 && (g % 100 !== 0 || g % 400 === 0); }
+  function tout1(cy) { var g = cy + 283; return Date.UTC(g, 8, leap(g + 1) ? 12 : 11); }
+  var t = Date.UTC(y, m - 1, d);
+  var cy = t >= tout1(y - 283) ? y - 283 : y - 284;
+  var n = Math.round((t - tout1(cy)) / 86400000);
+  var todayEl = document.getElementById("today");
+  todayEl.textContent = "Today is " + data.months[Math.floor(n / 30)] + " " + (n % 30 + 1) + ", " + cy + " A.M.";
+  todayEl.hidden = false;
+  var kicker = "", name = "", line = "";
+  data.seasons.forEach(function (s) {
+    if (!name && s.start <= today && today <= s.end) { kicker = "This season · " + s.when; name = s.name; line = s.line; }
+  });
+  data.seasons.forEach(function (s) {
+    if (!name && today < s.start && s.start <= soon) { kicker = "Coming up · " + s.when; name = s.name; line = s.line; }
+  });
+  var months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+                "November", "December"];
+  data.days.forEach(function (day) {
+    if (!name && today < day.date) {
+      kicker = "Next · " + months[Number(day.date.slice(5, 7)) - 1] + " " + Number(day.date.slice(8, 10));
+      name = day.name;
+    }
+  });
+  if (!name) return;
+  document.getElementById("kicker").textContent = kicker;
+  document.getElementById("name").textContent = name;
+  var lineEl = document.getElementById("line");
+  lineEl.textContent = line;
+  lineEl.hidden = !line;
+})();
+</script>
+</body>
+</html>
