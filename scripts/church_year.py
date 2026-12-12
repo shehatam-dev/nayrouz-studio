@@ -137,10 +137,23 @@ DAYS = [
 
 # Dates outside the page's year that a season or a line names, each checked against its Coptic date like DAYS.
 EDGES = {
+    "2026-09-11": (1, 1),    # Nayrouz 1743, on its usual September 11 (the Nayrouz page's "in most years")
     "2026-11-25": (3, 16),   # the 2026 Nativity Fast begins (Hatour 16, 1743)
     "2026-12-10": (4, 1),    # Kiahk 1, 1743
     "2028-01-06": (4, 27),   # the 2027 Nativity Fast's last day (Kiahk 27, 1744)
     "2028-01-07": (4, 28),   # the Nativity, 2028: kept on January 7 (Kiahk 28 in a year after a leap year)
+    "2028-01-20": (5, 11),   # Theophany, 2028: Toba 11 falls a day later, in a Gregorian leap year
+}
+
+# The days that have a page of their own (scripts/feast_pages.py writes them): the calendar links each name there.
+# A slug is an address other sites link to: never change one.
+PAGES = {
+    "The Nativity of Christ": "coptic-christmas",
+    "Theophany": "theophany",
+    "Jonah's Fast begins": "jonahs-fast",
+    "Great Lent begins": "great-lent",
+    "Pascha, the Feast of the Resurrection": "coptic-easter",
+    "Nayrouz, the Coptic New Year": "nayrouz",
 }
 
 
@@ -352,9 +365,10 @@ def page() -> str:
                         '<th scope="col" role="columnheader">Coptic date</th></tr></thead>\n'
                         '      <tbody role="rowgroup">')
         note = f'<span class="day-note">{e(day.note)}</span>' if day.note else ""
+        name = (f'<a href="{PAGES[day.name]}/">{e(day.name)}</a>' if day.name in PAGES else e(day.name))
         rows.append(f'        <tr role="row" class="kind-{day.kind.split()[0].lower()}">'
                     f'<td role="cell" class="when"><time datetime="{day.date}">{d.strftime("%a, %b")} {d.day}</time></td>'
-                    f'<th scope="row" role="rowheader"><span class="day-name">{e(day.name)}</span>'
+                    f'<th scope="row" role="rowheader"><span class="day-name">{name}</span>'
                     f'<span class="tag">{e(day.kind)}</span>{note}</th>'
                     f'<td role="cell" class="coptic">{e(coptic_label(day))}</td></tr>')
     rows.append("      </tbody>\n    </table>")

@@ -10,7 +10,8 @@
 - the only nayrouzstudio.com hosts named anywhere are the public ones in PUBLIC_HOSTS (the studio has private
   hosts that are never linked or named from this public repo)
 - the short-link pages match scripts/links.py
-- the feasts-and-fasts page and the hub's season strip match scripts/church_year.py, whose dates all check out
+- the feasts-and-fasts page and the hub's season strip match scripts/church_year.py, whose dates all check out,
+  and each feast's own page matches scripts/feast_pages.py
 - every page that links assets/site.css asks for the same ?v=, so one bump reaches them all
 """
 
@@ -138,6 +139,8 @@ def main() -> int:
         errors.append("short-link pages differ from scripts/links.py")
     if subprocess.run([sys.executable, str(SITE / "scripts" / "church_year.py"), "--check"]).returncode:
         errors.append("the church year is wrong or differs from scripts/church_year.py")
+    if subprocess.run([sys.executable, str(SITE / "scripts" / "feast_pages.py"), "--check"]).returncode:
+        errors.append("the feast pages are wrong or differ from scripts/feast_pages.py")
 
     versions = {page.relative_to(SITE): set(re.findall(r'site\.css\?v=(\d+)', page.read_text())) for page in html_files()}
     if len(set().union(*versions.values())) > 1:

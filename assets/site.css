@@ -159,3 +159,13 @@ html[lang="ar"] body { font-size: 18px; line-height: 1.75; }
 html[lang="ar"] .wordmark, html[lang="ar"] h2, html[lang="ar"] .tagline, html[lang="ar"] .status { font-family: var(--sans); font-style: normal; letter-spacing: 0; text-transform: none; }
 html[lang="ar"] .wordmark { font-size: clamp(2rem, 7vw, 3rem); }
 .churches .card p.note { color: var(--text-dim); margin: 14px 0 0; }
+
+/* A feast's own page (coptic-calendar/<slug>/, scripts/feast_pages.py): the dates table, a few short sections, more feasts. */
+.feast #dates h2, .feast .prose h2 { font-size: clamp(1.25rem, 3.6vw, 1.55rem); margin: 0 0 10px; }
+.feast .prose h2 { margin-top: 28px; }
+.feast .prose h2:first-child { margin-top: 0; }
+.feast .prose .actions { margin-top: 20px; }
+.feast .more { padding-top: 48px; }
+.feast .more h2 { font-size: 1.1rem; margin-bottom: 12px; }
+.days .day-name a { color: inherit; text-decoration-color: var(--gold-line); text-underline-offset: 3px; }
+.days .day-name a:hover { text-decoration-color: currentColor; }
