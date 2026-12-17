@@ -320,7 +320,7 @@ def render(f: Feast, pages: list[Feast]) -> str:
         rows.append(f'        <tr role="row" class="kind-{r.kind.split()[0].lower()}">'
                     f'<td role="cell" class="when"><time datetime="{r.date}">{d.strftime("%a, %b")} {d.day}'
                     f'{", " + str(d.year) if d.year != YEAR else ""}</time></td>'
-                    f'<th scope="row" role="rowheader"><span class="day-name">{name}</span>'
+                    f'<th scope="row" role="rowheader"><span class="day-name">{name}</span> '  # a space, as in church_year.py
                     f'<span class="tag">{e(r.kind)}</span></th>'
                     f'<td role="cell" class="coptic">{e(coptic(d))}</td></tr>')
     sections = "\n".join(f"""    <h2>{e(h)}</h2>

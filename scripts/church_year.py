@@ -367,11 +367,13 @@ def page() -> str:
                         '<th scope="col" role="columnheader">Feast or fast</th>'
                         '<th scope="col" role="columnheader">Coptic date</th></tr></thead>\n'
                         '      <tbody role="rowgroup">')
-        note = f'<span class="day-note">{e(day.note)}</span>' if day.note else ""
+        # A space between the cell's spans: the layout separates them, but without one a page's text (search
+        # results, copy and paste) runs them together as "Jonah's Fast beginsFast".
+        note = f' <span class="day-note">{e(day.note)}</span>' if day.note else ""
         name = (f'<a href="{PAGES[day.name]}/">{e(day.name)}</a>' if day.name in PAGES else e(day.name))
         rows.append(f'        <tr role="row" class="kind-{day.kind.split()[0].lower()}">'
                     f'<td role="cell" class="when"><time datetime="{day.date}">{d.strftime("%a, %b")} {d.day}</time></td>'
-                    f'<th scope="row" role="rowheader"><span class="day-name">{name}</span>'
+                    f'<th scope="row" role="rowheader"><span class="day-name">{name}</span> '
                     f'<span class="tag">{e(day.kind)}</span>{note}</th>'
                     f'<td role="cell" class="coptic">{e(coptic_label(day))}</td></tr>')
     rows.append("      </tbody>\n    </table>")
