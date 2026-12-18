@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Bump ?v= after changing site.css: GitHub Pages lets browsers cache it for 10 minutes. -->
-<link rel="stylesheet" href="assets/site.css?v=7">
+<link rel="stylesheet" href="assets/site.css?v=8">
 <!-- Cloudflare Web Analytics: counts visits with no cookies and nothing that identifies a visitor. Its token is
      public (it only says which site a count belongs to). On the hub and the calendar only: the short links
      move on at once, and the Meta policy pages aren't for visitors. -->
@@ -57,6 +57,7 @@
     <p class="sale" id="sale" data-last="2026-12-21" hidden><a href="https://nayrouzstudio.etsy.com/">Christmas sale in the shop: 15% off through December 21</a></p>
     <nav aria-label="On this page">
       <ul class="jump">
+        <li id="jump-gifts" hidden><a href="#gifts">Find a gift</a></li>
         <li><a href="#shop">The shop</a></li>
         <li><a href="#season">Feasts &amp; fasts</a></li>
         <li><a href="#transliterator">Coptic Transliterator</a></li>
@@ -175,6 +176,72 @@
     </script>
   </section>
   <!-- /church-year -->
+  <!-- The gift finder: hidden as written, shown by assets/finder.js once its catalog (assets/finder/catalog.json, from
+       scripts/catalog.py) loads, so without script nothing here is half-working. The chips' keys are catalog.py's. -->
+  <section id="gifts" class="finder" aria-labelledby="gifts-title" hidden>
+    <h2 id="gifts-title">Find a gift</h2>
+    <p class="kicker">A few taps, and we'll show you what fits</p>
+    <div class="card">
+      <fieldset>
+        <legend>Who's it for?</legend>
+        <div class="chips" data-key="who">
+          <button type="button" aria-pressed="false" data-value="me">Myself</button>
+          <button type="button" aria-pressed="false" data-value="godparent">A godparent</button>
+          <button type="button" aria-pressed="false" data-value="servant">A Sunday school servant</button>
+          <button type="button" aria-pressed="false" data-value="deacon-mom">A deacon's mom</button>
+          <button type="button" aria-pressed="false" data-value="couple">A couple</button>
+          <button type="button" aria-pressed="false" data-value="baby-family">A family with a new baby</button>
+          <button type="button" aria-pressed="false" data-value="child">A child, ages 2 to 8</button>
+          <button type="button" aria-pressed="false" data-value="friend">A friend or relative</button>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>What's the occasion?</legend>
+        <div class="chips" data-key="when">
+          <button type="button" aria-pressed="false" data-value="christmas">Kiahk and Christmas</button>
+          <button type="button" aria-pressed="false" data-value="baptism">A baptism</button>
+          <button type="button" aria-pressed="false" data-value="wedding">A wedding</button>
+          <button type="button" aria-pressed="false" data-value="lent-easter">Lent and Easter</button>
+          <button type="button" aria-pressed="false" data-value="nayrouz">Nayrouz</button>
+          <button type="button" aria-pressed="false" data-value="thanks">A thank-you</button>
+          <button type="button" aria-pressed="false" data-value="anytime">Just because</button>
+        </div>
+      </fieldset>
+      <!-- Folded on purpose: on a phone, four rows of chips push the ideas below the fold. -->
+      <details class="narrow">
+        <summary>Narrow it down: the kind of thing, a budget<span class="narrow-count"></span></summary>
+      <fieldset>
+        <legend>What kind of thing?</legend>
+        <div class="chips" data-key="kind">
+          <button type="button" aria-pressed="false" data-value="apparel">Something to wear</button>
+          <button type="button" aria-pressed="false" data-value="mug">A mug</button>
+          <button type="button" aria-pressed="false" data-value="keepsake">A keepsake with a name</button>
+          <button type="button" aria-pressed="false" data-value="home">For the home</button>
+          <button type="button" aria-pressed="false" data-value="printable">A printable activity</button>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Budget</legend>
+        <div class="chips" data-key="budget">
+          <button type="button" aria-pressed="false" data-value="under-25">Under $25</button>
+          <button type="button" aria-pressed="false" data-value="25-40">$25 to $40</button>
+          <button type="button" aria-pressed="false" data-value="over-40">Over $40</button>
+        </div>
+      </fieldset>
+      </details>
+      <form class="ask" hidden>
+        <label for="ask-input">Or tell us in your own words</label>
+        <div class="ask-row">
+          <input id="ask-input" type="text" maxlength="200" autocomplete="off" placeholder="A baptism gift for the godfather">
+          <button type="submit" class="btn btn-gold">Find it</button>
+        </div>
+        <p class="note">A language model reads your words to pick from our listings, and we keep what you type (with nothing
+          that says who you are) to learn what people look for. Please leave out names and contact details.</p>
+      </form>
+      <p class="finder-status"></p>
+      <ul class="products finder-results"></ul>
+    </div>
+  </section>
 
   <!-- Every Etsy link starts with the shop's own address (nayrouzstudio.etsy.com): Etsy's Share & Save only
        credits those, and they keep a ?section_id= through Etsy's redirect. scripts/check.py enforces it. -->
@@ -225,6 +292,33 @@
     <div class="actions"><a class="btn btn-gold" href="https://nayrouzstudio.etsy.com/">Visit the shop on Etsy</a></div>
   </section>
 
+  <!-- The name preview: hidden as written, shown by assets/name-preview.js. Its spelling is the app's own engine at the
+       commit the shop's keepsake orders use (scripts/names.py), so what it shows is what the ornament prints. -->
+  <section id="your-name" class="name-preview" aria-labelledby="your-name-title" hidden>
+    <h2 id="your-name-title">A name in Coptic</h2>
+    <p class="kicker">On an ornament or a print, made to order</p>
+    <div class="card">
+      <div class="name-layout">
+        <div class="ornament" role="img" aria-label="An ornament">
+          <img src="assets/img/cross.svg" alt="" width="40" height="40">
+          <span class="coptic" lang="cop"></span>
+          <span class="caps"></span>
+        </div>
+        <div class="name-side">
+          <label for="name-input">Type a first name</label>
+          <input id="name-input" type="text" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Mariam">
+          <p class="name-how"></p>
+          <p class="sr-only name-spoken" aria-live="polite"></p>
+          <p class="note">Spelled from the same list our ornaments are printed with, from our free Coptic Transliterator app: the Church's spelling where its texts give one, the Greek for a few saints' names they don't, and by sound for every other name.</p>
+          <div class="actions">
+            <a class="btn btn-gold" data-keepsake="ornament" data-id="4628041708" href="https://nayrouzstudio.etsy.com/listing/4628041708">Order the ornament</a>
+            <a class="btn btn-line" data-keepsake="print" data-id="4628030819" href="https://nayrouzstudio.etsy.com/listing/4628030819">Or the 8×10 print</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <div class="tools">
     <section id="transliterator" aria-labelledby="transliterator-title">
       <div class="card">
@@ -263,8 +357,12 @@
     <li><a href="mailto:hello@nayrouzstudio.com">hello@nayrouzstudio.com</a></li>
   </ul>
   <p>Why Nayrouz? It's the Coptic New Year, the feast in September that opens the Church's calendar.</p>
-  <p>We count visits with Cloudflare Web Analytics, which uses no cookies and nothing that identifies you.</p>
+  <!-- data-api: the studio's Worker, where the gift finder and the name preview send what is picked and typed (assets/beacon.js).
+       Set it in the same edit as this sentence, which must then say so: scripts/check.py holds the two together. -->
+  <p id="privacy" data-api="">We count visits with Cloudflare Web Analytics, which uses no cookies and nothing that identifies you.</p>
 </footer>
+<script type="module" src="assets/finder.js"></script>
+<script type="module" src="assets/name-preview.js"></script>
 <!-- Shows the sale line through its last day, by the visitor's own date. -->
 <script>
 (function () {

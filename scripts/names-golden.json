@@ -1,0 +1,5744 @@
+[
+ {
+  "input": "Olivia",
+  "coptic": [
+   "Ⲟⲗⲓⲃⲓⲁ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Emma",
+  "coptic": [
+   "Ⲉⲙⲙⲁ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Ava",
+  "coptic": [
+   "Ⲁⲃⲁ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Sophia",
+  "coptic": [
+   "Ⲥⲟⲫⲓⲁ"
+  ],
+  "entry": [
+   "Sophia"
+  ]
+ },
+ {
+  "input": "Isabella",
+  "coptic": [
+   "Ⲓⲥⲁⲃⲉⲗⲗⲁ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Mia",
+  "coptic": [
+   "Ⲙⲓⲁ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Amelia",
+  "coptic": [
+   "Ⲁⲙⲉⲗⲓⲁ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Harper",
+  "coptic": [
+   "Ϩⲁⲣⲡⲉⲣ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Evelyn",
+  "coptic": [
+   "Ⲉⲃⲉⲗⲓⲛ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Abigail",
+  "coptic": [
+   "Ⲁⲃⲓⲅⲁⲓⲗ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Emily",
+  "coptic": [
+   "Ⲉⲙⲓⲗⲓ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Ella",
+  "coptic": [
+   "Ⲉⲗⲗⲁ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Elizabeth",
+  "coptic": [
+   "Ⲉⲗⲓⲥⲁⲃⲉⲧ"
+  ],
+  "entry": [
+   "Elizabeth"
+  ]
+ },
+ {
+  "input": "Camila",
+  "coptic": [
+   "Ⲕⲁⲙⲓⲗⲁ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Luna",
+  "coptic": [
+   "Ⲗⲟⲩⲛⲁ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Sofia",
+  "coptic": [
+   "Ⲥⲟⲫⲓⲁ"
+  ],
+  "entry": [
+   "Sophia"
+  ]
+ },
+ {
+  "input": "Avery",
+  "coptic": [
+   "Ⲁⲃⲉⲣⲓ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Scarlett",
+  "coptic": [
+   "Ⲥⲕⲁⲣⲗⲉⲧⲧ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Victoria",
+  "coptic": [
+   "Ⲃⲓⲕⲧⲟⲣⲓⲁ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Madison",
+  "coptic": [
+   "Ⲙⲁⲇⲓⲥⲟⲛ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Aria",
+  "coptic": [
+   "Ⲁⲣⲓⲁ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Grace",
+  "coptic": [
+   "Ⲅⲣⲁⲥⲉ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Chloe",
+  "coptic": [
+   "Ⲭⲗⲟⲏ"
+  ],
+  "entry": [
+   "Chloe"
+  ]
+ },
+ {
+  "input": "Penelope",
+  "coptic": [
+   "Ⲡⲉⲛⲉⲗⲟⲡⲉ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Layla",
+  "coptic": [
+   "Ⲗⲁⲓⲗⲁ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Riley",
+  "coptic": [
+   "Ⲣⲓⲗⲉⲓ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Zoey",
+  "coptic": [
+   "Ⲍⲟⲉⲓ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Nora",
+  "coptic": [
+   "Ⲛⲟⲣⲁ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Lily",
+  "coptic": [
+   "Ⲗⲓⲗⲓ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Eleanor",
+  "coptic": [
+   "Ⲉⲗⲉⲁⲛⲟⲣ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Hannah",
+  "coptic": [
+   "Ⲁⲛⲛⲁ"
+  ],
+  "entry": [
+   "Anna"
+  ]
+ },
+ {
+  "input": "Lillian",
+  "coptic": [
+   "Ⲗⲓⲗⲗⲓⲁⲛ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Addison",
+  "coptic": [
+   "Ⲁⲇⲇⲓⲥⲟⲛ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Liam",
+  "coptic": [
+   "Ⲗⲓⲁⲙ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Noah",
+  "coptic": [
+   "Ⲛⲱⲉ"
+  ],
+  "entry": [
+   "Noah"
+  ]
+ },
+ {
+  "input": "Oliver",
+  "coptic": [
+   "Ⲟⲗⲓⲃⲉⲣ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Elijah",
+  "coptic": [
+   "Ⲏⲗⲓⲁⲥ"
+  ],
+  "entry": [
+   "Elijah"
+  ]
+ },
+ {
+  "input": "James",
+  "coptic": [
+   "Ⲓⲁⲕⲱⲃⲟⲥ"
+  ],
+  "entry": [
+   "James"
+  ]
+ },
+ {
+  "input": "William",
+  "coptic": [
+   "Ⲟⲩⲓⲗⲗⲓⲁⲙ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Benjamin",
+  "coptic": [
+   "Ⲃⲉⲛⲓⲁⲙⲓⲛ"
+  ],
+  "entry": [
+   "Benjamin"
+  ]
+ },
+ {
+  "input": "Lucas",
+  "coptic": [
+   "Ⲗⲟⲩⲕⲁⲥ"
+  ],
+  "entry": [
+   "Luke"
+  ]
+ },
+ {
+  "input": "Henry",
+  "coptic": [
+   "Ϩⲉⲛⲣⲓ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Alexander",
+  "coptic": [
+   "Ⲁⲗⲉⲝⲁⲛⲇⲉⲣ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Mason",
+  "coptic": [
+   "Ⲙⲁⲥⲟⲛ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Michael",
+  "coptic": [
+   "Ⲙⲓⲭⲁⲏⲗ"
+  ],
+  "entry": [
+   "Michael"
+  ]
+ },
+ {
+  "input": "Ethan",
+  "coptic": [
+   "Ⲉⲑⲁⲛ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Daniel",
+  "coptic": [
+   "Ⲇⲁⲛⲓⲏⲗ"
+  ],
+  "entry": [
+   "Daniel"
+  ]
+ },
+ {
+  "input": "Jacob",
+  "coptic": [
+   "Ⲓⲁⲕⲱⲃ"
+  ],
+  "entry": [
+   "Jacob"
+  ]
+ },
+ {
+  "input": "Logan",
+  "coptic": [
+   "Ⲗⲟⲅⲁⲛ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Jackson",
+  "coptic": [
+   "Ϫⲁⲕⲥⲟⲛ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Levi",
+  "coptic": [
+   "Ⲗⲉⲃⲓ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Sebastian",
+  "coptic": [
+   "Ⲥⲉⲃⲁⲥϯⲁⲛ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Mateo",
+  "coptic": [
+   "Ⲙⲁⲧⲉⲟ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Jack",
+  "coptic": [
+   "Ϫⲁⲕ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Owen",
+  "coptic": [
+   "Ⲟⲟⲩⲉⲛ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Theodore",
+  "coptic": [
+   "Ⲑⲉⲱⲇⲟⲣⲟⲥ"
+  ],
+  "entry": [
+   "Theodore"
+  ]
+ },
+ {
+  "input": "Aiden",
+  "coptic": [
+   "Ⲁⲓⲇⲉⲛ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Samuel",
+  "coptic": [
+   "Ⲥⲁⲙⲟⲩⲏⲗ"
+  ],
+  "entry": [
+   "Samuel"
+  ]
+ },
+ {
+  "input": "Joseph",
+  "coptic": [
+   "Ⲓⲱⲥⲏⲫ"
+  ],
+  "entry": [
+   "Joseph"
+  ]
+ },
+ {
+  "input": "John",
+  "coptic": [
+   "Ⲓⲱⲁⲛⲛⲏⲥ"
+  ],
+  "entry": [
+   "John"
+  ]
+ },
+ {
+  "input": "David",
+  "coptic": [
+   "Ⲇⲁⲩⲓⲇ"
+  ],
+  "entry": [
+   "David"
+  ]
+ },
+ {
+  "input": "Wyatt",
+  "coptic": [
+   "Ⲟⲩⲓⲁⲧⲧ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Matthew",
+  "coptic": [
+   "Ⲙⲁⲧⲑⲉⲟⲥ"
+  ],
+  "entry": [
+   "Matthew"
+  ]
+ },
+ {
+  "input": "Luke",
+  "coptic": [
+   "Ⲗⲟⲩⲕⲁⲥ"
+  ],
+  "entry": [
+   "Luke"
+  ]
+ },
+ {
+  "input": "Asher",
+  "coptic": [
+   "Ⲁϣⲉⲣ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Carter",
+  "coptic": [
+   "Ⲕⲁⲣⲧⲉⲣ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Fady",
+  "coptic": [
+   "Ϥⲁⲇⲓ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Ramy",
+  "coptic": [
+   "Ⲣⲁⲙⲓ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Sherif",
+  "coptic": [
+   "Ϣⲉⲣⲓϥ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Hany",
+  "coptic": [
+   "Ϩⲁⲛⲓ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Nader",
+  "coptic": [
+   "Ⲛⲁⲇⲉⲣ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Magdy",
+  "coptic": [
+   "Ⲙⲁⲅⲇⲓ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Ashraf",
+  "coptic": [
+   "Ⲁϣⲣⲁϥ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Ayman",
+  "coptic": [
+   "Ⲁⲓⲙⲁⲛ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Bassem",
+  "coptic": [
+   "Ⲃⲁⲥⲥⲉⲙ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Emad",
+  "coptic": [
+   "Ⲉⲙⲁⲇ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Ehab",
+  "coptic": [
+   "Ⲉϩⲁⲃ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Hossam",
+  "coptic": [
+   "Ϩⲟⲥⲥⲁⲙ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Karim",
+  "coptic": [
+   "Ⲕⲁⲣⲓⲙ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Medhat",
+  "coptic": [
+   "Ⲙⲉⲇϩⲁⲧ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Nabil",
+  "coptic": [
+   "Ⲛⲁⲃⲓⲗ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Osama",
+  "coptic": [
+   "Ⲟⲥⲁⲙⲁ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Raafat",
+  "coptic": [
+   "Ⲣⲁⲁϥⲁⲧ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Sameh",
+  "coptic": [
+   "Ⲥⲁⲙⲉϩ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Saleh",
+  "coptic": [
+   "Ⲥⲁⲗⲉϩ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Mamdouh",
+  "coptic": [
+   "Ⲙⲁⲙⲇⲟⲩϩ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Wageeh",
+  "coptic": [
+   "Ⲟⲩⲁⲅⲓϩ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Farah",
+  "coptic": [
+   "Ϥⲁⲣⲁ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Nour",
+  "coptic": [
+   "Ⲛⲟⲩⲣ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Mariam",
+  "coptic": [
+   "Ⲙⲁⲣⲓⲁⲙ"
+  ],
+  "entry": [
+   "Mariam"
+  ]
+ },
+ {
+  "input": "Marina",
+  "coptic": [
+   "Ⲙⲁⲣⲓⲛⲁ"
+  ],
+  "entry": [
+   "Marina"
+  ]
+ },
+ {
+  "input": "Mira",
+  "coptic": [
+   "Ⲙⲓⲣⲁ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Merna",
+  "coptic": [
+   "Ⲙⲉⲣⲛⲁ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Nardeen",
+  "coptic": [
+   "Ⲛⲁⲣⲇⲓⲛ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Rania",
+  "coptic": [
+   "Ⲣⲁⲛⲓⲁ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Sandy",
+  "coptic": [
+   "Ⲥⲁⲛⲇⲓ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Shery",
+  "coptic": [
+   "Ϣⲉⲣⲓ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Yara",
+  "coptic": [
+   "Ⲓⲁⲣⲁ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Youstina",
+  "coptic": [
+   "Ⲓⲟⲩⲥⲧⲓⲛⲁ"
+  ],
+  "entry": [
+   "Youstina"
+  ]
+ },
+ {
+  "input": "Verina",
+  "coptic": [
+   "Ⲃⲉⲣⲓⲛⲁ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Hala",
+  "coptic": [
+   "Ϩⲁⲗⲁ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Ghada",
+  "coptic": [
+   "Ⲅⲁⲇⲁ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Khalil",
+  "coptic": [
+   "Ϧⲁⲗⲓⲗ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Kerolos",
+  "coptic": [
+   "Ⲕⲩⲣⲓⲗⲗⲟⲥ"
+  ],
+  "entry": [
+   "Kirollos"
+  ]
+ },
+ {
+  "input": "Kirollos",
+  "coptic": [
+   "Ⲕⲩⲣⲓⲗⲗⲟⲥ"
+  ],
+  "entry": [
+   "Kirollos"
+  ]
+ },
+ {
+  "input": "Bishoy",
+  "coptic": [
+   "Ⲡⲓϣⲱⲓ"
+  ],
+  "entry": [
+   "Bishoy"
+  ]
+ },
+ {
+  "input": "Abanoub",
+  "coptic": [
+   "Ⲁⲡⲁⲛⲟⲩⲃ"
+  ],
+  "entry": [
+   "Abanoub"
+  ]
+ },
+ {
+  "input": "Mina",
+  "coptic": [
+   "Ⲙⲏⲛⲁ"
+  ],
+  "entry": [
+   "Mina"
+  ]
+ },
+ {
+  "input": "Mena",
+  "coptic": [
+   "Ⲙⲏⲛⲁ"
+  ],
+  "entry": [
+   "Mina"
+  ]
+ },
+ {
+  "input": "Meena",
+  "coptic": [
+   "Ⲙⲏⲛⲁ"
+  ],
+  "entry": [
+   "Mina"
+  ]
+ },
+ {
+  "input": "Menna",
+  "coptic": [
+   "Ⲙⲉⲛⲛⲁ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Minna",
+  "coptic": [
+   "Ⲙⲓⲛⲛⲁ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Shenouda",
+  "coptic": [
+   "Ϣⲉⲛⲟⲩϯ"
+  ],
+  "entry": [
+   "Shenouda"
+  ]
+ },
+ {
+  "input": "Pakhom",
+  "coptic": [
+   "Ⲡⲁϧⲱⲙ"
+  ],
+  "entry": [
+   "Pachom"
+  ]
+ },
+ {
+  "input": "Fam",
+  "coptic": [
+   "Ϥⲁⲙ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Wissa",
+  "coptic": [
+   "Ⲃⲏⲥⲁ"
+  ],
+  "entry": [
+   "Wissa"
+  ]
+ },
+ {
+  "input": "Habib",
+  "coptic": [
+   "Ϩⲁⲃⲓⲃ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Tadros",
+  "coptic": [
+   "Ⲑⲉⲱⲇⲟⲣⲟⲥ"
+  ],
+  "entry": [
+   "Theodore"
+  ]
+ },
+ {
+  "input": "Philopateer",
+  "coptic": [
+   "Ⲫⲓⲗⲟⲡⲁⲧⲏⲣ"
+  ],
+  "entry": [
+   "Philopateer"
+  ]
+ },
+ {
+  "input": "Marcos",
+  "coptic": [
+   "Ⲙⲁⲣⲕⲟⲥ"
+  ],
+  "entry": [
+   "Mark"
+  ]
+ },
+ {
+  "input": "Morcos",
+  "coptic": [
+   "Ⲙⲁⲣⲕⲟⲥ"
+  ],
+  "entry": [
+   "Mark"
+  ]
+ },
+ {
+  "input": "Andrew",
+  "coptic": [
+   "Ⲁⲛⲇⲣⲉⲁⲥ"
+  ],
+  "entry": [
+   "Andrew"
+  ]
+ },
+ {
+  "input": "Antonios",
+  "coptic": [
+   "Ⲁⲛⲧⲱⲛⲓⲟⲥ"
+  ],
+  "entry": [
+   "Anthony"
+  ]
+ },
+ {
+  "input": "Ibrahim",
+  "coptic": [
+   "Ⲁⲃⲣⲁⲁⲙ"
+  ],
+  "entry": [
+   "Abraham"
+  ]
+ },
+ {
+  "input": "Ishak",
+  "coptic": [
+   "Ⲓⲥⲁⲁⲕ"
+  ],
+  "entry": [
+   "Isaac"
+  ]
+ },
+ {
+  "input": "Youssef",
+  "coptic": [
+   "Ⲓⲱⲥⲏⲫ"
+  ],
+  "entry": [
+   "Joseph"
+  ]
+ },
+ {
+  "input": "Boutros",
+  "coptic": [
+   "Ⲡⲉⲧⲣⲟⲥ"
+  ],
+  "entry": [
+   "Peter"
+  ]
+ },
+ {
+  "input": "Boulos",
+  "coptic": [
+   "Ⲡⲁⲩⲗⲟⲥ"
+  ],
+  "entry": [
+   "Paul"
+  ]
+ },
+ {
+  "input": "Girgis",
+  "coptic": [
+   "Ⲅⲉⲱⲣⲅⲓⲟⲥ"
+  ],
+  "entry": [
+   "George"
+  ]
+ },
+ {
+  "input": "Gerges",
+  "coptic": [
+   "Ⲅⲉⲱⲣⲅⲓⲟⲥ"
+  ],
+  "entry": [
+   "George"
+  ]
+ },
+ {
+  "input": "Demiana",
+  "coptic": [
+   "Ⲇⲩⲙⲓⲁⲛⲏ"
+  ],
+  "entry": [
+   "Demiana"
+  ]
+ },
+ {
+  "input": "Dimiana",
+  "coptic": [
+   "Ⲇⲩⲙⲓⲁⲛⲏ"
+  ],
+  "entry": [
+   "Demiana"
+  ]
+ },
+ {
+  "input": "Maggie",
+  "coptic": [
+   "Ⲙⲁⲅⲓⲉ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Peggy",
+  "coptic": [
+   "Ⲡⲉⲅⲓ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Reggie",
+  "coptic": [
+   "Ⲣⲉⲅⲓⲉ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Quinn",
+  "coptic": [
+   "Ⲕⲟⲩⲓⲛⲛ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Max",
+  "coptic": [
+   "Ⲙⲁⲝ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Mitch",
+  "coptic": [
+   "Ⲙⲓϭ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Chris",
+  "coptic": [
+   "Ⲭⲣⲓⲥ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Ralph",
+  "coptic": [
+   "Ⲣⲁⲗⲫ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Tina",
+  "coptic": [
+   "Ϯⲛⲁ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Zoe",
+  "coptic": [
+   "Ⲍⲟⲉ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Zoë",
+  "coptic": [
+   "Ⲍⲟⲉ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Søren",
+  "coptic": [
+   "Ⲥⲟⲣⲉⲛ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Łukasz",
+  "coptic": [
+   "Ⲗⲟⲩⲕⲁⲥⲍ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Strauß",
+  "coptic": [
+   "Ⲥⲧⲣⲁⲟⲩⲥⲥ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "José",
+  "coptic": [
+   "Ϫⲟⲥⲉ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Renée",
+  "coptic": [
+   "Ⲣⲉⲛⲓ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "O'Neil",
+  "coptic": [
+   "Ⲟⲛⲉⲓⲗ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "O’Neil",
+  "coptic": [
+   "Ⲟⲛⲉⲓⲗ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "D’Angelo",
+  "coptic": [
+   "Ⲇⲁⲛⲅⲉⲗⲟ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Jean-Paul",
+  "coptic": [
+   "Ϫⲉⲁⲛ",
+   "Ⲡⲁⲩⲗⲟⲥ"
+  ],
+  "entry": [
+   null,
+   "Paul"
+  ]
+ },
+ {
+  "input": "Mary-Anne",
+  "coptic": [
+   "Ⲙⲁⲣⲓⲁ",
+   "Ⲁⲛⲛⲁ"
+  ],
+  "entry": [
+   "Mary",
+   "Anna"
+  ]
+ },
+ {
+  "input": "Cecilia",
+  "coptic": [
+   "Ⲥⲉⲥⲓⲗⲓⲁ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Christina",
+  "coptic": [
+   "Ⲭⲣⲓⲥⲧⲓⲛⲁ"
+  ],
+  "entry": [
+   "Christina"
+  ]
+ },
+ {
+  "input": "Catherine",
+  "coptic": [
+   "Ⲕⲁⲑⲉⲣⲓⲛⲉ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Verena",
+  "coptic": [
+   "Ⲃⲉⲣⲉⲛⲁ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Dolagi",
+  "coptic": [
+   "Ⲇⲟⲗⲁⲅⲓ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Rewis",
+  "coptic": [
+   "Ⲣⲉⲟⲩⲓⲥ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Kyros",
+  "coptic": [
+   "Ⲕⲓⲣⲟⲥ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Abram",
+  "coptic": [
+   "Ⲁⲃⲣⲁⲁⲙ"
+  ],
+  "entry": [
+   "Abraham"
+  ]
+ },
+ {
+  "input": "Abraam",
+  "coptic": [
+   "Ⲁⲃⲣⲁⲁⲙ"
+  ],
+  "entry": [
+   "Abraham"
+  ]
+ },
+ {
+  "input": "Haʻaheo",
+  "coptic": [
+   "Ϩⲁⲁϩⲉⲟ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Chad",
+  "coptic": [
+   "Ϭⲁⲇ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Charlotte",
+  "coptic": [
+   "Ϭⲁⲣⲗⲟⲧⲧⲉ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Richard",
+  "coptic": [
+   "Ⲣⲓϭⲁⲣⲇ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Psote",
+  "coptic": [
+   "Ⲯⲟⲧⲉ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Tareq",
+  "coptic": [
+   "Ⲧⲁⲣⲉⲕ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Ægir",
+  "coptic": [
+   "Ⲁⲉⲅⲓⲣ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Œdipe",
+  "coptic": [
+   "Ⲟⲉⲇⲓⲡⲉ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Đorđe",
+  "coptic": [
+   "Ⲇⲟⲣⲇⲉ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Þór",
+  "coptic": [
+   "Ⲑⲟⲣ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Yıldız",
+  "coptic": [
+   "Ⲓⲓⲗⲇⲓⲍ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Yusef",
+  "coptic": [
+   "Ⲓⲱⲥⲏⲫ"
+  ],
+  "entry": [
+   "Joseph"
+  ]
+ },
+ {
+  "input": "Estephanos",
+  "coptic": [
+   "Ⲥⲧⲉⲫⲁⲛⲟⲥ"
+  ],
+  "entry": [
+   "Stephen"
+  ]
+ },
+ {
+  "input": "Haʼaheo",
+  "coptic": [
+   "Ϩⲁⲁϩⲉⲟ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Ｍｉｎａ",
+  "coptic": [
+   "Ⲙⲏⲛⲁ"
+  ],
+  "entry": [
+   "Mina"
+  ]
+ },
+ {
+  "input": "ｍａｒｙ",
+  "coptic": [
+   "Ⲙⲁⲣⲓⲁ"
+  ],
+  "entry": [
+   "Mary"
+  ]
+ },
+ {
+  "input": "Mªria",
+  "coptic": [
+   "Ⲙⲁⲣⲓⲁ"
+  ],
+  "entry": [
+   "Mary"
+  ]
+ },
+ {
+  "input": "Kº",
+  "coptic": [
+   "Ⲕⲟ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "ʰany",
+  "coptic": [
+   "Ϩⲁⲛⲓ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "ᴹina",
+  "coptic": [
+   "Ⲙⲏⲛⲁ"
+  ],
+  "entry": [
+   "Mina"
+  ]
+ },
+ {
+  "input": "Mina Ramzy",
+  "coptic": [
+   "Ⲙⲏⲛⲁ",
+   "Ⲣⲁⲙⲍⲓ"
+  ],
+  "entry": [
+   "Mina",
+   null
+  ]
+ },
+ {
+  "input": "Mina,Ramzy",
+  "coptic": [
+   "Ⲙⲏⲛⲁ",
+   "Ⲣⲁⲙⲍⲓ"
+  ],
+  "entry": [
+   "Mina",
+   null
+  ]
+ },
+ {
+  "input": "Shenouda Ⅲ",
+  "coptic": [
+   "Ϣⲉⲛⲟⲩϯ",
+   "Ⲓⲓⲓ"
+  ],
+  "entry": [
+   "Shenouda",
+   null
+  ]
+ },
+ {
+  "input": "Kerolos Abdelmalek Girgis",
+  "coptic": [
+   "Ⲕⲩⲣⲓⲗⲗⲟⲥ",
+   "Ⲁⲃⲇⲉⲗⲙⲁⲗⲉⲕ",
+   "Ⲅⲉⲱⲣⲅⲓⲟⲥ"
+  ],
+  "entry": [
+   "Kirollos",
+   null,
+   "George"
+  ]
+ },
+ {
+  "input": "Mary Anne Elizabeth",
+  "coptic": [
+   "Ⲙⲁⲣⲓⲁ",
+   "Ⲁⲛⲛⲁ",
+   "Ⲉⲗⲓⲥⲁⲃⲉⲧ"
+  ],
+  "entry": [
+   "Mary",
+   "Anna",
+   "Elizabeth"
+  ]
+ },
+ {
+  "input": "Abraham",
+  "coptic": [
+   "Ⲁⲃⲣⲁⲁⲙ"
+  ],
+  "entry": [
+   "Abraham"
+  ]
+ },
+ {
+  "input": "Avraam",
+  "coptic": [
+   "Ⲁⲃⲣⲁⲁⲙ"
+  ],
+  "entry": [
+   "Abraham"
+  ]
+ },
+ {
+  "input": "Isaac",
+  "coptic": [
+   "Ⲓⲥⲁⲁⲕ"
+  ],
+  "entry": [
+   "Isaac"
+  ]
+ },
+ {
+  "input": "Isaak",
+  "coptic": [
+   "Ⲓⲥⲁⲁⲕ"
+  ],
+  "entry": [
+   "Isaac"
+  ]
+ },
+ {
+  "input": "Isak",
+  "coptic": [
+   "Ⲓⲥⲁⲁⲕ"
+  ],
+  "entry": [
+   "Isaac"
+  ]
+ },
+ {
+  "input": "Issac",
+  "coptic": [
+   "Ⲓⲥⲁⲁⲕ"
+  ],
+  "entry": [
+   "Isaac"
+  ]
+ },
+ {
+  "input": "Yacoub",
+  "coptic": [
+   "Ⲓⲁⲕⲱⲃ"
+  ],
+  "entry": [
+   "Jacob"
+  ]
+ },
+ {
+  "input": "Yakoub",
+  "coptic": [
+   "Ⲓⲁⲕⲱⲃ"
+  ],
+  "entry": [
+   "Jacob"
+  ]
+ },
+ {
+  "input": "Yaqoub",
+  "coptic": [
+   "Ⲓⲁⲕⲱⲃ"
+  ],
+  "entry": [
+   "Jacob"
+  ]
+ },
+ {
+  "input": "Iakovos",
+  "coptic": [
+   "Ⲓⲁⲕⲱⲃⲟⲥ"
+  ],
+  "entry": [
+   "James"
+  ]
+ },
+ {
+  "input": "Yacobos",
+  "coptic": [
+   "Ⲓⲁⲕⲱⲃⲟⲥ"
+  ],
+  "entry": [
+   "James"
+  ]
+ },
+ {
+  "input": "Yakobos",
+  "coptic": [
+   "Ⲓⲁⲕⲱⲃⲟⲥ"
+  ],
+  "entry": [
+   "James"
+  ]
+ },
+ {
+  "input": "Peter",
+  "coptic": [
+   "Ⲡⲉⲧⲣⲟⲥ"
+  ],
+  "entry": [
+   "Peter"
+  ]
+ },
+ {
+  "input": "Bedros",
+  "coptic": [
+   "Ⲡⲉⲧⲣⲟⲥ"
+  ],
+  "entry": [
+   "Peter"
+  ]
+ },
+ {
+  "input": "Botros",
+  "coptic": [
+   "Ⲡⲉⲧⲣⲟⲥ"
+  ],
+  "entry": [
+   "Peter"
+  ]
+ },
+ {
+  "input": "Petros",
+  "coptic": [
+   "Ⲡⲉⲧⲣⲟⲥ"
+  ],
+  "entry": [
+   "Peter"
+  ]
+ },
+ {
+  "input": "Andraos",
+  "coptic": [
+   "Ⲁⲛⲇⲣⲉⲁⲥ"
+  ],
+  "entry": [
+   "Andrew"
+  ]
+ },
+ {
+  "input": "Andrawes",
+  "coptic": [
+   "Ⲁⲛⲇⲣⲉⲁⲥ"
+  ],
+  "entry": [
+   "Andrew"
+  ]
+ },
+ {
+  "input": "Andreas",
+  "coptic": [
+   "Ⲁⲛⲇⲣⲉⲁⲥ"
+  ],
+  "entry": [
+   "Andrew"
+  ]
+ },
+ {
+  "input": "Ioannis",
+  "coptic": [
+   "Ⲓⲱⲁⲛⲛⲏⲥ"
+  ],
+  "entry": [
+   "John"
+  ]
+ },
+ {
+  "input": "Johannes",
+  "coptic": [
+   "Ⲓⲱⲁⲛⲛⲏⲥ"
+  ],
+  "entry": [
+   "John"
+  ]
+ },
+ {
+  "input": "Yoannis",
+  "coptic": [
+   "Ⲓⲱⲁⲛⲛⲏⲥ"
+  ],
+  "entry": [
+   "John"
+  ]
+ },
+ {
+  "input": "Yohanna",
+  "coptic": [
+   "Ⲓⲱⲁⲛⲛⲏⲥ"
+  ],
+  "entry": [
+   "John"
+  ]
+ },
+ {
+  "input": "Youhanna",
+  "coptic": [
+   "Ⲓⲱⲁⲛⲛⲏⲥ"
+  ],
+  "entry": [
+   "John"
+  ]
+ },
+ {
+  "input": "Philip",
+  "coptic": [
+   "Ⲫⲓⲗⲓⲡⲡⲟⲥ"
+  ],
+  "entry": [
+   "Philip"
+  ]
+ },
+ {
+  "input": "Felobos",
+  "coptic": [
+   "Ⲫⲓⲗⲓⲡⲡⲟⲥ"
+  ],
+  "entry": [
+   "Philip"
+  ]
+ },
+ {
+  "input": "Fileb",
+  "coptic": [
+   "Ⲫⲓⲗⲓⲡⲡⲟⲥ"
+  ],
+  "entry": [
+   "Philip"
+  ]
+ },
+ {
+  "input": "Filip",
+  "coptic": [
+   "Ⲫⲓⲗⲓⲡⲡⲟⲥ"
+  ],
+  "entry": [
+   "Philip"
+  ]
+ },
+ {
+  "input": "Philipos",
+  "coptic": [
+   "Ⲫⲓⲗⲓⲡⲡⲟⲥ"
+  ],
+  "entry": [
+   "Philip"
+  ]
+ },
+ {
+  "input": "Philippos",
+  "coptic": [
+   "Ⲫⲓⲗⲓⲡⲡⲟⲥ"
+  ],
+  "entry": [
+   "Philip"
+  ]
+ },
+ {
+  "input": "Phillip",
+  "coptic": [
+   "Ⲫⲓⲗⲓⲡⲡⲟⲥ"
+  ],
+  "entry": [
+   "Philip"
+  ]
+ },
+ {
+  "input": "Bartholomew",
+  "coptic": [
+   "Ⲃⲁⲣⲑⲟⲗⲟⲙⲉⲟⲥ"
+  ],
+  "entry": [
+   "Bartholomew"
+  ]
+ },
+ {
+  "input": "Bartholomeos",
+  "coptic": [
+   "Ⲃⲁⲣⲑⲟⲗⲟⲙⲉⲟⲥ"
+  ],
+  "entry": [
+   "Bartholomew"
+  ]
+ },
+ {
+  "input": "Bartolomeos",
+  "coptic": [
+   "Ⲃⲁⲣⲑⲟⲗⲟⲙⲉⲟⲥ"
+  ],
+  "entry": [
+   "Bartholomew"
+  ]
+ },
+ {
+  "input": "Thomas",
+  "coptic": [
+   "Ⲑⲱⲙⲁⲥ"
+  ],
+  "entry": [
+   "Thomas"
+  ]
+ },
+ {
+  "input": "Toma",
+  "coptic": [
+   "Ⲑⲱⲙⲁⲥ"
+  ],
+  "entry": [
+   "Thomas"
+  ]
+ },
+ {
+  "input": "Tomas",
+  "coptic": [
+   "Ⲑⲱⲙⲁⲥ"
+  ],
+  "entry": [
+   "Thomas"
+  ]
+ },
+ {
+  "input": "Touma",
+  "coptic": [
+   "Ⲑⲱⲙⲁⲥ"
+  ],
+  "entry": [
+   "Thomas"
+  ]
+ },
+ {
+  "input": "Mathew",
+  "coptic": [
+   "Ⲙⲁⲧⲑⲉⲟⲥ"
+  ],
+  "entry": [
+   "Matthew"
+  ]
+ },
+ {
+  "input": "Matta",
+  "coptic": [
+   "Ⲙⲁⲧⲑⲉⲟⲥ"
+  ],
+  "entry": [
+   "Matthew"
+  ]
+ },
+ {
+  "input": "Matthaeus",
+  "coptic": [
+   "Ⲙⲁⲧⲑⲉⲟⲥ"
+  ],
+  "entry": [
+   "Matthew"
+  ]
+ },
+ {
+  "input": "Matthaios",
+  "coptic": [
+   "Ⲙⲁⲧⲑⲉⲟⲥ"
+  ],
+  "entry": [
+   "Matthew"
+  ]
+ },
+ {
+  "input": "Mattheos",
+  "coptic": [
+   "Ⲙⲁⲧⲑⲉⲟⲥ"
+  ],
+  "entry": [
+   "Matthew"
+  ]
+ },
+ {
+  "input": "Simon",
+  "coptic": [
+   "Ⲥⲓⲙⲱⲛ"
+  ],
+  "entry": [
+   "Simon"
+  ]
+ },
+ {
+  "input": "Samaan",
+  "coptic": [
+   "Ⲥⲓⲙⲱⲛ"
+  ],
+  "entry": [
+   "Simon"
+  ]
+ },
+ {
+  "input": "Sem'an",
+  "coptic": [
+   "Ⲥⲓⲙⲱⲛ"
+  ],
+  "entry": [
+   "Simon"
+  ]
+ },
+ {
+  "input": "Seman",
+  "coptic": [
+   "Ⲥⲓⲙⲱⲛ"
+  ],
+  "entry": [
+   "Simon"
+  ]
+ },
+ {
+  "input": "Simaan",
+  "coptic": [
+   "Ⲥⲓⲙⲱⲛ"
+  ],
+  "entry": [
+   "Simon"
+  ]
+ },
+ {
+  "input": "Mark",
+  "coptic": [
+   "Ⲙⲁⲣⲕⲟⲥ"
+  ],
+  "entry": [
+   "Mark"
+  ]
+ },
+ {
+  "input": "Marc",
+  "coptic": [
+   "Ⲙⲁⲣⲕⲟⲥ"
+  ],
+  "entry": [
+   "Mark"
+  ]
+ },
+ {
+  "input": "Marcus",
+  "coptic": [
+   "Ⲙⲁⲣⲕⲟⲥ"
+  ],
+  "entry": [
+   "Mark"
+  ]
+ },
+ {
+  "input": "Markos",
+  "coptic": [
+   "Ⲙⲁⲣⲕⲟⲥ"
+  ],
+  "entry": [
+   "Mark"
+  ]
+ },
+ {
+  "input": "Morkos",
+  "coptic": [
+   "Ⲙⲁⲣⲕⲟⲥ"
+  ],
+  "entry": [
+   "Mark"
+  ]
+ },
+ {
+  "input": "Louka",
+  "coptic": [
+   "Ⲗⲟⲩⲕⲁⲥ"
+  ],
+  "entry": [
+   "Luke"
+  ]
+ },
+ {
+  "input": "Loukas",
+  "coptic": [
+   "Ⲗⲟⲩⲕⲁⲥ"
+  ],
+  "entry": [
+   "Luke"
+  ]
+ },
+ {
+  "input": "Luka",
+  "coptic": [
+   "Ⲗⲟⲩⲕⲁⲥ"
+  ],
+  "entry": [
+   "Luke"
+  ]
+ },
+ {
+  "input": "Paul",
+  "coptic": [
+   "Ⲡⲁⲩⲗⲟⲥ"
+  ],
+  "entry": [
+   "Paul"
+  ]
+ },
+ {
+  "input": "Bolous",
+  "coptic": [
+   "Ⲡⲁⲩⲗⲟⲥ"
+  ],
+  "entry": [
+   "Paul"
+  ]
+ },
+ {
+  "input": "Paulos",
+  "coptic": [
+   "Ⲡⲁⲩⲗⲟⲥ"
+  ],
+  "entry": [
+   "Paul"
+  ]
+ },
+ {
+  "input": "Pavlos",
+  "coptic": [
+   "Ⲡⲁⲩⲗⲟⲥ"
+  ],
+  "entry": [
+   "Paul"
+  ]
+ },
+ {
+  "input": "Stephen",
+  "coptic": [
+   "Ⲥⲧⲉⲫⲁⲛⲟⲥ"
+  ],
+  "entry": [
+   "Stephen"
+  ]
+ },
+ {
+  "input": "Estefanos",
+  "coptic": [
+   "Ⲥⲧⲉⲫⲁⲛⲟⲥ"
+  ],
+  "entry": [
+   "Stephen"
+  ]
+ },
+ {
+  "input": "Istafanous",
+  "coptic": [
+   "Ⲥⲧⲉⲫⲁⲛⲟⲥ"
+  ],
+  "entry": [
+   "Stephen"
+  ]
+ },
+ {
+  "input": "Stefan",
+  "coptic": [
+   "Ⲥⲧⲉⲫⲁⲛⲟⲥ"
+  ],
+  "entry": [
+   "Stephen"
+  ]
+ },
+ {
+  "input": "Stefanos",
+  "coptic": [
+   "Ⲥⲧⲉⲫⲁⲛⲟⲥ"
+  ],
+  "entry": [
+   "Stephen"
+  ]
+ },
+ {
+  "input": "Steffan",
+  "coptic": [
+   "Ⲥⲧⲉⲫⲁⲛⲟⲥ"
+  ],
+  "entry": [
+   "Stephen"
+  ]
+ },
+ {
+  "input": "Stephanos",
+  "coptic": [
+   "Ⲥⲧⲉⲫⲁⲛⲟⲥ"
+  ],
+  "entry": [
+   "Stephen"
+  ]
+ },
+ {
+  "input": "Steven",
+  "coptic": [
+   "Ⲥⲧⲉⲫⲁⲛⲟⲥ"
+  ],
+  "entry": [
+   "Stephen"
+  ]
+ },
+ {
+  "input": "Timothy",
+  "coptic": [
+   "Ⲧⲓⲙⲟⲑⲉⲟⲥ"
+  ],
+  "entry": [
+   "Timothy"
+  ]
+ },
+ {
+  "input": "Timotheos",
+  "coptic": [
+   "Ⲧⲓⲙⲟⲑⲉⲟⲥ"
+  ],
+  "entry": [
+   "Timothy"
+  ]
+ },
+ {
+  "input": "Timotheus",
+  "coptic": [
+   "Ⲧⲓⲙⲟⲑⲉⲟⲥ"
+  ],
+  "entry": [
+   "Timothy"
+  ]
+ },
+ {
+  "input": "Titus",
+  "coptic": [
+   "Ⲧⲓⲧⲟⲥ"
+  ],
+  "entry": [
+   "Titus"
+  ]
+ },
+ {
+  "input": "Titos",
+  "coptic": [
+   "Ⲧⲓⲧⲟⲥ"
+  ],
+  "entry": [
+   "Titus"
+  ]
+ },
+ {
+  "input": "Barnabas",
+  "coptic": [
+   "Ⲃⲁⲣⲛⲁⲃⲁⲥ"
+  ],
+  "entry": [
+   "Barnabas"
+  ]
+ },
+ {
+  "input": "Barnaba",
+  "coptic": [
+   "Ⲃⲁⲣⲛⲁⲃⲁⲥ"
+  ],
+  "entry": [
+   "Barnabas"
+  ]
+ },
+ {
+  "input": "Silas",
+  "coptic": [
+   "Ⲥⲓⲗⲁⲥ"
+  ],
+  "entry": [
+   "Silas"
+  ]
+ },
+ {
+  "input": "Iosif",
+  "coptic": [
+   "Ⲓⲱⲥⲏⲫ"
+  ],
+  "entry": [
+   "Joseph"
+  ]
+ },
+ {
+  "input": "Josef",
+  "coptic": [
+   "Ⲓⲱⲥⲏⲫ"
+  ],
+  "entry": [
+   "Joseph"
+  ]
+ },
+ {
+  "input": "Yosef",
+  "coptic": [
+   "Ⲓⲱⲥⲏⲫ"
+  ],
+  "entry": [
+   "Joseph"
+  ]
+ },
+ {
+  "input": "Yossef",
+  "coptic": [
+   "Ⲓⲱⲥⲏⲫ"
+  ],
+  "entry": [
+   "Joseph"
+  ]
+ },
+ {
+  "input": "Yousef",
+  "coptic": [
+   "Ⲓⲱⲥⲏⲫ"
+  ],
+  "entry": [
+   "Joseph"
+  ]
+ },
+ {
+  "input": "Youssif",
+  "coptic": [
+   "Ⲓⲱⲥⲏⲫ"
+  ],
+  "entry": [
+   "Joseph"
+  ]
+ },
+ {
+  "input": "Yusuf",
+  "coptic": [
+   "Ⲓⲱⲥⲏⲫ"
+  ],
+  "entry": [
+   "Joseph"
+  ]
+ },
+ {
+  "input": "Daoud",
+  "coptic": [
+   "Ⲇⲁⲩⲓⲇ"
+  ],
+  "entry": [
+   "David"
+  ]
+ },
+ {
+  "input": "Dawood",
+  "coptic": [
+   "Ⲇⲁⲩⲓⲇ"
+  ],
+  "entry": [
+   "David"
+  ]
+ },
+ {
+  "input": "Dawoud",
+  "coptic": [
+   "Ⲇⲁⲩⲓⲇ"
+  ],
+  "entry": [
+   "David"
+  ]
+ },
+ {
+  "input": "Danial",
+  "coptic": [
+   "Ⲇⲁⲛⲓⲏⲗ"
+  ],
+  "entry": [
+   "Daniel"
+  ]
+ },
+ {
+  "input": "Danyal",
+  "coptic": [
+   "Ⲇⲁⲛⲓⲏⲗ"
+  ],
+  "entry": [
+   "Daniel"
+  ]
+ },
+ {
+  "input": "Samuil",
+  "coptic": [
+   "Ⲥⲁⲙⲟⲩⲏⲗ"
+  ],
+  "entry": [
+   "Samuel"
+  ]
+ },
+ {
+  "input": "Samwel",
+  "coptic": [
+   "Ⲥⲁⲙⲟⲩⲏⲗ"
+  ],
+  "entry": [
+   "Samuel"
+  ]
+ },
+ {
+  "input": "Samwil",
+  "coptic": [
+   "Ⲥⲁⲙⲟⲩⲏⲗ"
+  ],
+  "entry": [
+   "Samuel"
+  ]
+ },
+ {
+  "input": "Shamuel",
+  "coptic": [
+   "Ⲥⲁⲙⲟⲩⲏⲗ"
+  ],
+  "entry": [
+   "Samuel"
+  ]
+ },
+ {
+  "input": "Moses",
+  "coptic": [
+   "Ⲙⲱⲩⲥⲏⲥ"
+  ],
+  "entry": [
+   "Moses"
+  ]
+ },
+ {
+  "input": "Mosa",
+  "coptic": [
+   "Ⲙⲱⲩⲥⲏⲥ"
+  ],
+  "entry": [
+   "Moses"
+  ]
+ },
+ {
+  "input": "Mousa",
+  "coptic": [
+   "Ⲙⲱⲩⲥⲏⲥ"
+  ],
+  "entry": [
+   "Moses"
+  ]
+ },
+ {
+  "input": "Moussa",
+  "coptic": [
+   "Ⲙⲱⲩⲥⲏⲥ"
+  ],
+  "entry": [
+   "Moses"
+  ]
+ },
+ {
+  "input": "Elia",
+  "coptic": [
+   "Ⲏⲗⲓⲁⲥ"
+  ],
+  "entry": [
+   "Elijah"
+  ]
+ },
+ {
+  "input": "Elias",
+  "coptic": [
+   "Ⲏⲗⲓⲁⲥ"
+  ],
+  "entry": [
+   "Elijah"
+  ]
+ },
+ {
+  "input": "Eliya",
+  "coptic": [
+   "Ⲏⲗⲓⲁⲥ"
+  ],
+  "entry": [
+   "Elijah"
+  ]
+ },
+ {
+  "input": "Elya",
+  "coptic": [
+   "Ⲏⲗⲓⲁⲥ"
+  ],
+  "entry": [
+   "Elijah"
+  ]
+ },
+ {
+  "input": "Elyas",
+  "coptic": [
+   "Ⲏⲗⲓⲁⲥ"
+  ],
+  "entry": [
+   "Elijah"
+  ]
+ },
+ {
+  "input": "Ilias",
+  "coptic": [
+   "Ⲏⲗⲓⲁⲥ"
+  ],
+  "entry": [
+   "Elijah"
+  ]
+ },
+ {
+  "input": "Elisha",
+  "coptic": [
+   "Ⲉⲗⲓⲥⲉⲟⲥ"
+  ],
+  "entry": [
+   "Elisha"
+  ]
+ },
+ {
+  "input": "Alyasa",
+  "coptic": [
+   "Ⲉⲗⲓⲥⲉⲟⲥ"
+  ],
+  "entry": [
+   "Elisha"
+  ]
+ },
+ {
+  "input": "Elisaeus",
+  "coptic": [
+   "Ⲉⲗⲓⲥⲉⲟⲥ"
+  ],
+  "entry": [
+   "Elisha"
+  ]
+ },
+ {
+  "input": "Elisaios",
+  "coptic": [
+   "Ⲉⲗⲓⲥⲉⲟⲥ"
+  ],
+  "entry": [
+   "Elisha"
+  ]
+ },
+ {
+  "input": "Jonah",
+  "coptic": [
+   "Ⲓⲱⲛⲁ"
+  ],
+  "entry": [
+   "Jonah"
+  ]
+ },
+ {
+  "input": "Jonas",
+  "coptic": [
+   "Ⲓⲱⲛⲁ"
+  ],
+  "entry": [
+   "Jonah"
+  ]
+ },
+ {
+  "input": "Yonan",
+  "coptic": [
+   "Ⲓⲱⲛⲁ"
+  ],
+  "entry": [
+   "Jonah"
+  ]
+ },
+ {
+  "input": "Younan",
+  "coptic": [
+   "Ⲓⲱⲛⲁ"
+  ],
+  "entry": [
+   "Jonah"
+  ]
+ },
+ {
+  "input": "Yunus",
+  "coptic": [
+   "Ⲓⲱⲛⲁ"
+  ],
+  "entry": [
+   "Jonah"
+  ]
+ },
+ {
+  "input": "Noh",
+  "coptic": [
+   "Ⲛⲱⲉ"
+  ],
+  "entry": [
+   "Noah"
+  ]
+ },
+ {
+  "input": "Nouh",
+  "coptic": [
+   "Ⲛⲱⲉ"
+  ],
+  "entry": [
+   "Noah"
+  ]
+ },
+ {
+  "input": "Adam",
+  "coptic": [
+   "Ⲁⲇⲁⲙ"
+  ],
+  "entry": [
+   "Adam"
+  ]
+ },
+ {
+  "input": "Abel",
+  "coptic": [
+   "Ⲁⲃⲉⲗ"
+  ],
+  "entry": [
+   "Abel"
+  ]
+ },
+ {
+  "input": "Solomon",
+  "coptic": [
+   "Ⲥⲟⲗⲟⲙⲱⲛ"
+  ],
+  "entry": [
+   "Solomon"
+  ]
+ },
+ {
+  "input": "Solaiman",
+  "coptic": [
+   "Ⲥⲟⲗⲟⲙⲱⲛ"
+  ],
+  "entry": [
+   "Solomon"
+  ]
+ },
+ {
+  "input": "Soliman",
+  "coptic": [
+   "Ⲥⲟⲗⲟⲙⲱⲛ"
+  ],
+  "entry": [
+   "Solomon"
+  ]
+ },
+ {
+  "input": "Sulaiman",
+  "coptic": [
+   "Ⲥⲟⲗⲟⲙⲱⲛ"
+  ],
+  "entry": [
+   "Solomon"
+  ]
+ },
+ {
+  "input": "Suleiman",
+  "coptic": [
+   "Ⲥⲟⲗⲟⲙⲱⲛ"
+  ],
+  "entry": [
+   "Solomon"
+  ]
+ },
+ {
+  "input": "Gabriel",
+  "coptic": [
+   "Ⲅⲁⲃⲣⲓⲏⲗ"
+  ],
+  "entry": [
+   "Gabriel"
+  ]
+ },
+ {
+  "input": "Gabrial",
+  "coptic": [
+   "Ⲅⲁⲃⲣⲓⲏⲗ"
+  ],
+  "entry": [
+   "Gabriel"
+  ]
+ },
+ {
+  "input": "Gebrail",
+  "coptic": [
+   "Ⲅⲁⲃⲣⲓⲏⲗ"
+  ],
+  "entry": [
+   "Gabriel"
+  ]
+ },
+ {
+  "input": "Ghabrial",
+  "coptic": [
+   "Ⲅⲁⲃⲣⲓⲏⲗ"
+  ],
+  "entry": [
+   "Gabriel"
+  ]
+ },
+ {
+  "input": "Ghobrial",
+  "coptic": [
+   "Ⲅⲁⲃⲣⲓⲏⲗ"
+  ],
+  "entry": [
+   "Gabriel"
+  ]
+ },
+ {
+  "input": "Gobrial",
+  "coptic": [
+   "Ⲅⲁⲃⲣⲓⲏⲗ"
+  ],
+  "entry": [
+   "Gabriel"
+  ]
+ },
+ {
+  "input": "Mekhail",
+  "coptic": [
+   "Ⲙⲓⲭⲁⲏⲗ"
+  ],
+  "entry": [
+   "Michael"
+  ]
+ },
+ {
+  "input": "Michail",
+  "coptic": [
+   "Ⲙⲓⲭⲁⲏⲗ"
+  ],
+  "entry": [
+   "Michael"
+  ]
+ },
+ {
+  "input": "Michel",
+  "coptic": [
+   "Ⲙⲓⲭⲁⲏⲗ"
+  ],
+  "entry": [
+   "Michael"
+  ]
+ },
+ {
+  "input": "Mikael",
+  "coptic": [
+   "Ⲙⲓⲭⲁⲏⲗ"
+  ],
+  "entry": [
+   "Michael"
+  ]
+ },
+ {
+  "input": "Mikail",
+  "coptic": [
+   "Ⲙⲓⲭⲁⲏⲗ"
+  ],
+  "entry": [
+   "Michael"
+  ]
+ },
+ {
+  "input": "Mikhael",
+  "coptic": [
+   "Ⲙⲓⲭⲁⲏⲗ"
+  ],
+  "entry": [
+   "Michael"
+  ]
+ },
+ {
+  "input": "Mikhail",
+  "coptic": [
+   "Ⲙⲓⲭⲁⲏⲗ"
+  ],
+  "entry": [
+   "Michael"
+  ]
+ },
+ {
+  "input": "Zachary",
+  "coptic": [
+   "Ⲍⲁⲭⲁⲣⲓⲁⲥ"
+  ],
+  "entry": [
+   "Zachary"
+  ]
+ },
+ {
+  "input": "Zachariah",
+  "coptic": [
+   "Ⲍⲁⲭⲁⲣⲓⲁⲥ"
+  ],
+  "entry": [
+   "Zachary"
+  ]
+ },
+ {
+  "input": "Zacharias",
+  "coptic": [
+   "Ⲍⲁⲭⲁⲣⲓⲁⲥ"
+  ],
+  "entry": [
+   "Zachary"
+  ]
+ },
+ {
+  "input": "Zakaria",
+  "coptic": [
+   "Ⲍⲁⲭⲁⲣⲓⲁⲥ"
+  ],
+  "entry": [
+   "Zachary"
+  ]
+ },
+ {
+  "input": "Zakariya",
+  "coptic": [
+   "Ⲍⲁⲭⲁⲣⲓⲁⲥ"
+  ],
+  "entry": [
+   "Zachary"
+  ]
+ },
+ {
+  "input": "Zakary",
+  "coptic": [
+   "Ⲍⲁⲭⲁⲣⲓⲁⲥ"
+  ],
+  "entry": [
+   "Zachary"
+  ]
+ },
+ {
+  "input": "Zechariah",
+  "coptic": [
+   "Ⲍⲁⲭⲁⲣⲓⲁⲥ"
+  ],
+  "entry": [
+   "Zachary"
+  ]
+ },
+ {
+  "input": "Nathaniel",
+  "coptic": [
+   "Ⲛⲁⲑⲁⲛⲁⲏⲗ"
+  ],
+  "entry": [
+   "Nathaniel"
+  ]
+ },
+ {
+  "input": "Nathanael",
+  "coptic": [
+   "Ⲛⲁⲑⲁⲛⲁⲏⲗ"
+  ],
+  "entry": [
+   "Nathaniel"
+  ]
+ },
+ {
+  "input": "Nathanail",
+  "coptic": [
+   "Ⲛⲁⲑⲁⲛⲁⲏⲗ"
+  ],
+  "entry": [
+   "Nathaniel"
+  ]
+ },
+ {
+  "input": "Matthias",
+  "coptic": [
+   "Ⲙⲁⲑⲓⲁⲥ"
+  ],
+  "entry": [
+   "Matthias"
+  ]
+ },
+ {
+  "input": "Mathias",
+  "coptic": [
+   "Ⲙⲁⲑⲓⲁⲥ"
+  ],
+  "entry": [
+   "Matthias"
+  ]
+ },
+ {
+  "input": "Matthia",
+  "coptic": [
+   "Ⲙⲁⲑⲓⲁⲥ"
+  ],
+  "entry": [
+   "Matthias"
+  ]
+ },
+ {
+  "input": "Mattias",
+  "coptic": [
+   "Ⲙⲁⲑⲓⲁⲥ"
+  ],
+  "entry": [
+   "Matthias"
+  ]
+ },
+ {
+  "input": "Lazarus",
+  "coptic": [
+   "Ⲗⲁⲍⲁⲣⲟⲥ"
+  ],
+  "entry": [
+   "Lazarus"
+  ]
+ },
+ {
+  "input": "Laazar",
+  "coptic": [
+   "Ⲗⲁⲍⲁⲣⲟⲥ"
+  ],
+  "entry": [
+   "Lazarus"
+  ]
+ },
+ {
+  "input": "Lazar",
+  "coptic": [
+   "Ⲗⲁⲍⲁⲣⲟⲥ"
+  ],
+  "entry": [
+   "Lazarus"
+  ]
+ },
+ {
+  "input": "Lazaros",
+  "coptic": [
+   "Ⲗⲁⲍⲁⲣⲟⲥ"
+  ],
+  "entry": [
+   "Lazarus"
+  ]
+ },
+ {
+  "input": "Nicodemus",
+  "coptic": [
+   "Ⲛⲓⲕⲟⲩⲇⲓⲙⲟⲥ"
+  ],
+  "entry": [
+   "Nicodemus"
+  ]
+ },
+ {
+  "input": "Nicodemos",
+  "coptic": [
+   "Ⲛⲓⲕⲟⲩⲇⲓⲙⲟⲥ"
+  ],
+  "entry": [
+   "Nicodemus"
+  ]
+ },
+ {
+  "input": "Nikodimos",
+  "coptic": [
+   "Ⲛⲓⲕⲟⲩⲇⲓⲙⲟⲥ"
+  ],
+  "entry": [
+   "Nicodemus"
+  ]
+ },
+ {
+  "input": "Apollo",
+  "coptic": [
+   "Ⲁⲡⲟⲗⲗⲟ"
+  ],
+  "entry": [
+   "Apollo"
+  ]
+ },
+ {
+  "input": "Abollo",
+  "coptic": [
+   "Ⲁⲡⲟⲗⲗⲟ"
+  ],
+  "entry": [
+   "Apollo"
+  ]
+ },
+ {
+  "input": "Beniamin",
+  "coptic": [
+   "Ⲃⲉⲛⲓⲁⲙⲓⲛ"
+  ],
+  "entry": [
+   "Benjamin"
+  ]
+ },
+ {
+  "input": "Benyamin",
+  "coptic": [
+   "Ⲃⲉⲛⲓⲁⲙⲓⲛ"
+  ],
+  "entry": [
+   "Benjamin"
+  ]
+ },
+ {
+  "input": "Binyamin",
+  "coptic": [
+   "Ⲃⲉⲛⲓⲁⲙⲓⲛ"
+  ],
+  "entry": [
+   "Benjamin"
+  ]
+ },
+ {
+  "input": "Isaiah",
+  "coptic": [
+   "Ⲏⲥⲁⲏⲁⲥ"
+  ],
+  "entry": [
+   "Isaiah"
+  ]
+ },
+ {
+  "input": "Ashaia",
+  "coptic": [
+   "Ⲏⲥⲁⲏⲁⲥ"
+  ],
+  "entry": [
+   "Isaiah"
+  ]
+ },
+ {
+  "input": "Esaias",
+  "coptic": [
+   "Ⲏⲥⲁⲏⲁⲥ"
+  ],
+  "entry": [
+   "Isaiah"
+  ]
+ },
+ {
+  "input": "Isaias",
+  "coptic": [
+   "Ⲏⲥⲁⲏⲁⲥ"
+  ],
+  "entry": [
+   "Isaiah"
+  ]
+ },
+ {
+  "input": "Ishaia",
+  "coptic": [
+   "Ⲏⲥⲁⲏⲁⲥ"
+  ],
+  "entry": [
+   "Isaiah"
+  ]
+ },
+ {
+  "input": "Jeremiah",
+  "coptic": [
+   "Ⲓⲉⲣⲉⲙⲓⲁⲥ"
+  ],
+  "entry": [
+   "Jeremiah"
+  ]
+ },
+ {
+  "input": "Armia",
+  "coptic": [
+   "Ⲓⲉⲣⲉⲙⲓⲁⲥ"
+  ],
+  "entry": [
+   "Jeremiah"
+  ]
+ },
+ {
+  "input": "Ermia",
+  "coptic": [
+   "Ⲓⲉⲣⲉⲙⲓⲁⲥ"
+  ],
+  "entry": [
+   "Jeremiah"
+  ]
+ },
+ {
+  "input": "Jeremias",
+  "coptic": [
+   "Ⲓⲉⲣⲉⲙⲓⲁⲥ"
+  ],
+  "entry": [
+   "Jeremiah"
+  ]
+ },
+ {
+  "input": "Jeremy",
+  "coptic": [
+   "Ⲓⲉⲣⲉⲙⲓⲁⲥ"
+  ],
+  "entry": [
+   "Jeremiah"
+  ]
+ },
+ {
+  "input": "Aaron",
+  "coptic": [
+   "Ⲁⲁⲣⲱⲛ"
+  ],
+  "entry": [
+   "Aaron"
+  ]
+ },
+ {
+  "input": "Aron",
+  "coptic": [
+   "Ⲁⲁⲣⲱⲛ"
+  ],
+  "entry": [
+   "Aaron"
+  ]
+ },
+ {
+  "input": "Haroun",
+  "coptic": [
+   "Ⲁⲁⲣⲱⲛ"
+  ],
+  "entry": [
+   "Aaron"
+  ]
+ },
+ {
+  "input": "Harun",
+  "coptic": [
+   "Ⲁⲁⲣⲱⲛ"
+  ],
+  "entry": [
+   "Aaron"
+  ]
+ },
+ {
+  "input": "Joel",
+  "coptic": [
+   "Ⲓⲱⲏⲗ"
+  ],
+  "entry": [
+   "Joel"
+  ]
+ },
+ {
+  "input": "Yoel",
+  "coptic": [
+   "Ⲓⲱⲏⲗ"
+  ],
+  "entry": [
+   "Joel"
+  ]
+ },
+ {
+  "input": "Youel",
+  "coptic": [
+   "Ⲓⲱⲏⲗ"
+  ],
+  "entry": [
+   "Joel"
+  ]
+ },
+ {
+  "input": "Seth",
+  "coptic": [
+   "Ⲥⲏⲑ"
+  ],
+  "entry": [
+   "Seth"
+  ]
+ },
+ {
+  "input": "Enoch",
+  "coptic": [
+   "Ⲉⲛⲱⲭ"
+  ],
+  "entry": [
+   "Enoch"
+  ]
+ },
+ {
+  "input": "Akhnokh",
+  "coptic": [
+   "Ⲉⲛⲱⲭ"
+  ],
+  "entry": [
+   "Enoch"
+  ]
+ },
+ {
+  "input": "Akhnoukh",
+  "coptic": [
+   "Ⲉⲛⲱⲭ"
+  ],
+  "entry": [
+   "Enoch"
+  ]
+ },
+ {
+  "input": "Enoc",
+  "coptic": [
+   "Ⲉⲛⲱⲭ"
+  ],
+  "entry": [
+   "Enoch"
+  ]
+ },
+ {
+  "input": "Gideon",
+  "coptic": [
+   "Ⲅⲉⲇⲉⲱⲛ"
+  ],
+  "entry": [
+   "Gideon"
+  ]
+ },
+ {
+  "input": "Gedeon",
+  "coptic": [
+   "Ⲅⲉⲇⲉⲱⲛ"
+  ],
+  "entry": [
+   "Gideon"
+  ]
+ },
+ {
+  "input": "Philemon",
+  "coptic": [
+   "Ⲫⲩⲗⲓⲙⲱⲛ"
+  ],
+  "entry": [
+   "Philemon"
+  ]
+ },
+ {
+  "input": "Filemon",
+  "coptic": [
+   "Ⲫⲩⲗⲓⲙⲱⲛ"
+  ],
+  "entry": [
+   "Philemon"
+  ]
+ },
+ {
+  "input": "Phileman",
+  "coptic": [
+   "Ⲫⲩⲗⲓⲙⲱⲛ"
+  ],
+  "entry": [
+   "Philemon"
+  ]
+ },
+ {
+  "input": "Cornelius",
+  "coptic": [
+   "Ⲕⲟⲣⲛⲏⲗⲓⲟⲥ"
+  ],
+  "entry": [
+   "Cornelius"
+  ]
+ },
+ {
+  "input": "Cornelios",
+  "coptic": [
+   "Ⲕⲟⲣⲛⲏⲗⲓⲟⲥ"
+  ],
+  "entry": [
+   "Cornelius"
+  ]
+ },
+ {
+  "input": "Kornilios",
+  "coptic": [
+   "Ⲕⲟⲣⲛⲏⲗⲓⲟⲥ"
+  ],
+  "entry": [
+   "Cornelius"
+  ]
+ },
+ {
+  "input": "Jesse",
+  "coptic": [
+   "Ⲓⲉⲥⲥⲉ"
+  ],
+  "entry": [
+   "Jesse"
+  ]
+ },
+ {
+  "input": "Emmanuel",
+  "coptic": [
+   "Ⲉⲙⲙⲁⲛⲟⲩⲏⲗ"
+  ],
+  "entry": [
+   "Emmanuel"
+  ]
+ },
+ {
+  "input": "Amanuel",
+  "coptic": [
+   "Ⲉⲙⲙⲁⲛⲟⲩⲏⲗ"
+  ],
+  "entry": [
+   "Emmanuel"
+  ]
+ },
+ {
+  "input": "Emanuel",
+  "coptic": [
+   "Ⲉⲙⲙⲁⲛⲟⲩⲏⲗ"
+  ],
+  "entry": [
+   "Emmanuel"
+  ]
+ },
+ {
+  "input": "Imanuel",
+  "coptic": [
+   "Ⲉⲙⲙⲁⲛⲟⲩⲏⲗ"
+  ],
+  "entry": [
+   "Emmanuel"
+  ]
+ },
+ {
+  "input": "Immanuel",
+  "coptic": [
+   "Ⲉⲙⲙⲁⲛⲟⲩⲏⲗ"
+  ],
+  "entry": [
+   "Emmanuel"
+  ]
+ },
+ {
+  "input": "Mary",
+  "coptic": [
+   "Ⲙⲁⲣⲓⲁ"
+  ],
+  "entry": [
+   "Mary"
+  ]
+ },
+ {
+  "input": "Maria",
+  "coptic": [
+   "Ⲙⲁⲣⲓⲁ"
+  ],
+  "entry": [
+   "Mary"
+  ]
+ },
+ {
+  "input": "Marie",
+  "coptic": [
+   "Ⲙⲁⲣⲓⲁ"
+  ],
+  "entry": [
+   "Mary"
+  ]
+ },
+ {
+  "input": "Mariya",
+  "coptic": [
+   "Ⲙⲁⲣⲓⲁ"
+  ],
+  "entry": [
+   "Mary"
+  ]
+ },
+ {
+  "input": "Mariem",
+  "coptic": [
+   "Ⲙⲁⲣⲓⲁⲙ"
+  ],
+  "entry": [
+   "Mariam"
+  ]
+ },
+ {
+  "input": "Marriam",
+  "coptic": [
+   "Ⲙⲁⲣⲓⲁⲙ"
+  ],
+  "entry": [
+   "Mariam"
+  ]
+ },
+ {
+  "input": "Maryam",
+  "coptic": [
+   "Ⲙⲁⲣⲓⲁⲙ"
+  ],
+  "entry": [
+   "Mariam"
+  ]
+ },
+ {
+  "input": "Meriam",
+  "coptic": [
+   "Ⲙⲁⲣⲓⲁⲙ"
+  ],
+  "entry": [
+   "Mariam"
+  ]
+ },
+ {
+  "input": "Miriam",
+  "coptic": [
+   "Ⲙⲁⲣⲓⲁⲙ"
+  ],
+  "entry": [
+   "Mariam"
+  ]
+ },
+ {
+  "input": "Myriam",
+  "coptic": [
+   "Ⲙⲁⲣⲓⲁⲙ"
+  ],
+  "entry": [
+   "Mariam"
+  ]
+ },
+ {
+  "input": "Martha",
+  "coptic": [
+   "Ⲙⲁⲣⲑⲁ"
+  ],
+  "entry": [
+   "Martha"
+  ]
+ },
+ {
+  "input": "Marta",
+  "coptic": [
+   "Ⲙⲁⲣⲑⲁ"
+  ],
+  "entry": [
+   "Martha"
+  ]
+ },
+ {
+  "input": "Marthe",
+  "coptic": [
+   "Ⲙⲁⲣⲑⲁ"
+  ],
+  "entry": [
+   "Martha"
+  ]
+ },
+ {
+  "input": "Alisabat",
+  "coptic": [
+   "Ⲉⲗⲓⲥⲁⲃⲉⲧ"
+  ],
+  "entry": [
+   "Elizabeth"
+  ]
+ },
+ {
+  "input": "Elisabat",
+  "coptic": [
+   "Ⲉⲗⲓⲥⲁⲃⲉⲧ"
+  ],
+  "entry": [
+   "Elizabeth"
+  ]
+ },
+ {
+  "input": "Elisabet",
+  "coptic": [
+   "Ⲉⲗⲓⲥⲁⲃⲉⲧ"
+  ],
+  "entry": [
+   "Elizabeth"
+  ]
+ },
+ {
+  "input": "Elisabeth",
+  "coptic": [
+   "Ⲉⲗⲓⲥⲁⲃⲉⲧ"
+  ],
+  "entry": [
+   "Elizabeth"
+  ]
+ },
+ {
+  "input": "Elisabith",
+  "coptic": [
+   "Ⲉⲗⲓⲥⲁⲃⲉⲧ"
+  ],
+  "entry": [
+   "Elizabeth"
+  ]
+ },
+ {
+  "input": "Elizabet",
+  "coptic": [
+   "Ⲉⲗⲓⲥⲁⲃⲉⲧ"
+  ],
+  "entry": [
+   "Elizabeth"
+  ]
+ },
+ {
+  "input": "Elizabith",
+  "coptic": [
+   "Ⲉⲗⲓⲥⲁⲃⲉⲧ"
+  ],
+  "entry": [
+   "Elizabeth"
+  ]
+ },
+ {
+  "input": "Sarah",
+  "coptic": [
+   "Ⲥⲁⲣⲣⲁ"
+  ],
+  "entry": [
+   "Sarah"
+  ]
+ },
+ {
+  "input": "Sara",
+  "coptic": [
+   "Ⲥⲁⲣⲣⲁ"
+  ],
+  "entry": [
+   "Sarah"
+  ]
+ },
+ {
+  "input": "Sarra",
+  "coptic": [
+   "Ⲥⲁⲣⲣⲁ"
+  ],
+  "entry": [
+   "Sarah"
+  ]
+ },
+ {
+  "input": "Rebecca",
+  "coptic": [
+   "Ⲣⲉⲃⲉⲕⲕⲁ"
+  ],
+  "entry": [
+   "Rebecca"
+  ]
+ },
+ {
+  "input": "Rebeca",
+  "coptic": [
+   "Ⲣⲉⲃⲉⲕⲕⲁ"
+  ],
+  "entry": [
+   "Rebecca"
+  ]
+ },
+ {
+  "input": "Rebeka",
+  "coptic": [
+   "Ⲣⲉⲃⲉⲕⲕⲁ"
+  ],
+  "entry": [
+   "Rebecca"
+  ]
+ },
+ {
+  "input": "Rebekah",
+  "coptic": [
+   "Ⲣⲉⲃⲉⲕⲕⲁ"
+  ],
+  "entry": [
+   "Rebecca"
+  ]
+ },
+ {
+  "input": "Rebekka",
+  "coptic": [
+   "Ⲣⲉⲃⲉⲕⲕⲁ"
+  ],
+  "entry": [
+   "Rebecca"
+  ]
+ },
+ {
+  "input": "Refka",
+  "coptic": [
+   "Ⲣⲉⲃⲉⲕⲕⲁ"
+  ],
+  "entry": [
+   "Rebecca"
+  ]
+ },
+ {
+  "input": "Rifka",
+  "coptic": [
+   "Ⲣⲉⲃⲉⲕⲕⲁ"
+  ],
+  "entry": [
+   "Rebecca"
+  ]
+ },
+ {
+  "input": "Rifqa",
+  "coptic": [
+   "Ⲣⲉⲃⲉⲕⲕⲁ"
+  ],
+  "entry": [
+   "Rebecca"
+  ]
+ },
+ {
+  "input": "Rachel",
+  "coptic": [
+   "Ⲣⲁⲭⲏⲗ"
+  ],
+  "entry": [
+   "Rachel"
+  ]
+ },
+ {
+  "input": "Rachael",
+  "coptic": [
+   "Ⲣⲁⲭⲏⲗ"
+  ],
+  "entry": [
+   "Rachel"
+  ]
+ },
+ {
+  "input": "Rahel",
+  "coptic": [
+   "Ⲣⲁⲭⲏⲗ"
+  ],
+  "entry": [
+   "Rachel"
+  ]
+ },
+ {
+  "input": "Rahil",
+  "coptic": [
+   "Ⲣⲁⲭⲏⲗ"
+  ],
+  "entry": [
+   "Rachel"
+  ]
+ },
+ {
+  "input": "Raquel",
+  "coptic": [
+   "Ⲣⲁⲭⲏⲗ"
+  ],
+  "entry": [
+   "Rachel"
+  ]
+ },
+ {
+  "input": "Anna",
+  "coptic": [
+   "Ⲁⲛⲛⲁ"
+  ],
+  "entry": [
+   "Anna"
+  ]
+ },
+ {
+  "input": "Ana",
+  "coptic": [
+   "Ⲁⲛⲛⲁ"
+  ],
+  "entry": [
+   "Anna"
+  ]
+ },
+ {
+  "input": "Anne",
+  "coptic": [
+   "Ⲁⲛⲛⲁ"
+  ],
+  "entry": [
+   "Anna"
+  ]
+ },
+ {
+  "input": "Eve",
+  "coptic": [
+   "Ⲉⲩⲁ"
+  ],
+  "entry": [
+   "Eve"
+  ]
+ },
+ {
+  "input": "Eva",
+  "coptic": [
+   "Ⲉⲩⲁ"
+  ],
+  "entry": [
+   "Eve"
+  ]
+ },
+ {
+  "input": "Hawa",
+  "coptic": [
+   "Ⲉⲩⲁ"
+  ],
+  "entry": [
+   "Eve"
+  ]
+ },
+ {
+  "input": "Hawwa",
+  "coptic": [
+   "Ⲉⲩⲁ"
+  ],
+  "entry": [
+   "Eve"
+  ]
+ },
+ {
+  "input": "Salome",
+  "coptic": [
+   "Ⲥⲁⲗⲱⲙⲏ"
+  ],
+  "entry": [
+   "Salome"
+  ]
+ },
+ {
+  "input": "Salomi",
+  "coptic": [
+   "Ⲥⲁⲗⲱⲙⲏ"
+  ],
+  "entry": [
+   "Salome"
+  ]
+ },
+ {
+  "input": "Salomé",
+  "coptic": [
+   "Ⲥⲁⲗⲱⲙⲏ"
+  ],
+  "entry": [
+   "Salome"
+  ]
+ },
+ {
+  "input": "Susanna",
+  "coptic": [
+   "Ⲥⲟⲩⲥⲁⲛⲛⲁ"
+  ],
+  "entry": [
+   "Susanna"
+  ]
+ },
+ {
+  "input": "Sawsan",
+  "coptic": [
+   "Ⲥⲟⲩⲥⲁⲛⲛⲁ"
+  ],
+  "entry": [
+   "Susanna"
+  ]
+ },
+ {
+  "input": "Sousanna",
+  "coptic": [
+   "Ⲥⲟⲩⲥⲁⲛⲛⲁ"
+  ],
+  "entry": [
+   "Susanna"
+  ]
+ },
+ {
+  "input": "Susan",
+  "coptic": [
+   "Ⲥⲟⲩⲥⲁⲛⲛⲁ"
+  ],
+  "entry": [
+   "Susanna"
+  ]
+ },
+ {
+  "input": "Susana",
+  "coptic": [
+   "Ⲥⲟⲩⲥⲁⲛⲛⲁ"
+  ],
+  "entry": [
+   "Susanna"
+  ]
+ },
+ {
+  "input": "Susanne",
+  "coptic": [
+   "Ⲥⲟⲩⲥⲁⲛⲛⲁ"
+  ],
+  "entry": [
+   "Susanna"
+  ]
+ },
+ {
+  "input": "Suzanna",
+  "coptic": [
+   "Ⲥⲟⲩⲥⲁⲛⲛⲁ"
+  ],
+  "entry": [
+   "Susanna"
+  ]
+ },
+ {
+  "input": "Suzanne",
+  "coptic": [
+   "Ⲥⲟⲩⲥⲁⲛⲛⲁ"
+  ],
+  "entry": [
+   "Susanna"
+  ]
+ },
+ {
+  "input": "Joanna",
+  "coptic": [
+   "Ⲓⲱⲁⲛⲛⲁ"
+  ],
+  "entry": [
+   "Joanna"
+  ]
+ },
+ {
+  "input": "Joana",
+  "coptic": [
+   "Ⲓⲱⲁⲛⲛⲁ"
+  ],
+  "entry": [
+   "Joanna"
+  ]
+ },
+ {
+  "input": "Johanna",
+  "coptic": [
+   "Ⲓⲱⲁⲛⲛⲁ"
+  ],
+  "entry": [
+   "Joanna"
+  ]
+ },
+ {
+  "input": "Yoanna",
+  "coptic": [
+   "Ⲓⲱⲁⲛⲛⲁ"
+  ],
+  "entry": [
+   "Joanna"
+  ]
+ },
+ {
+  "input": "Tabitha",
+  "coptic": [
+   "Ⲧⲁⲃⲓⲑⲁ"
+  ],
+  "entry": [
+   "Tabitha"
+  ]
+ },
+ {
+  "input": "Tabita",
+  "coptic": [
+   "Ⲧⲁⲃⲓⲑⲁ"
+  ],
+  "entry": [
+   "Tabitha"
+  ]
+ },
+ {
+  "input": "Lydia",
+  "coptic": [
+   "Ⲗⲩⲇⲓⲁ"
+  ],
+  "entry": [
+   "Lydia"
+  ]
+ },
+ {
+  "input": "Lidia",
+  "coptic": [
+   "Ⲗⲩⲇⲓⲁ"
+  ],
+  "entry": [
+   "Lydia"
+  ]
+ },
+ {
+  "input": "Lidya",
+  "coptic": [
+   "Ⲗⲩⲇⲓⲁ"
+  ],
+  "entry": [
+   "Lydia"
+  ]
+ },
+ {
+  "input": "Priscilla",
+  "coptic": [
+   "Ⲡⲣⲓⲥⲕⲩⲗⲗⲁ"
+  ],
+  "entry": [
+   "Priscilla"
+  ]
+ },
+ {
+  "input": "Prisca",
+  "coptic": [
+   "Ⲡⲣⲓⲥⲕⲩⲗⲗⲁ"
+  ],
+  "entry": [
+   "Priscilla"
+  ]
+ },
+ {
+  "input": "Priscila",
+  "coptic": [
+   "Ⲡⲣⲓⲥⲕⲩⲗⲗⲁ"
+  ],
+  "entry": [
+   "Priscilla"
+  ]
+ },
+ {
+  "input": "Phoebe",
+  "coptic": [
+   "Ⲫⲟⲓⲃⲏ"
+  ],
+  "entry": [
+   "Phoebe"
+  ]
+ },
+ {
+  "input": "Fibi",
+  "coptic": [
+   "Ⲫⲟⲓⲃⲏ"
+  ],
+  "entry": [
+   "Phoebe"
+  ]
+ },
+ {
+  "input": "Phebe",
+  "coptic": [
+   "Ⲫⲟⲓⲃⲏ"
+  ],
+  "entry": [
+   "Phoebe"
+  ]
+ },
+ {
+  "input": "Phoebi",
+  "coptic": [
+   "Ⲫⲟⲓⲃⲏ"
+  ],
+  "entry": [
+   "Phoebe"
+  ]
+ },
+ {
+  "input": "Damaris",
+  "coptic": [
+   "Ⲇⲁⲙⲁⲣⲓⲥ"
+  ],
+  "entry": [
+   "Damaris"
+  ]
+ },
+ {
+  "input": "Rhoda",
+  "coptic": [
+   "Ⲣⲱⲇⲏ"
+  ],
+  "entry": [
+   "Rhoda"
+  ]
+ },
+ {
+  "input": "Roda",
+  "coptic": [
+   "Ⲣⲱⲇⲏ"
+  ],
+  "entry": [
+   "Rhoda"
+  ]
+ },
+ {
+  "input": "Eunice",
+  "coptic": [
+   "Ⲉⲩⲛⲓⲕⲏ"
+  ],
+  "entry": [
+   "Eunice"
+  ]
+ },
+ {
+  "input": "Eunike",
+  "coptic": [
+   "Ⲉⲩⲛⲓⲕⲏ"
+  ],
+  "entry": [
+   "Eunice"
+  ]
+ },
+ {
+  "input": "Magdalene",
+  "coptic": [
+   "Ⲙⲁⲅⲇⲁⲗⲓⲛⲏ"
+  ],
+  "entry": [
+   "Magdalene"
+  ]
+ },
+ {
+  "input": "Magdalen",
+  "coptic": [
+   "Ⲙⲁⲅⲇⲁⲗⲓⲛⲏ"
+  ],
+  "entry": [
+   "Magdalene"
+  ]
+ },
+ {
+  "input": "Magdalena",
+  "coptic": [
+   "Ⲙⲁⲅⲇⲁⲗⲓⲛⲏ"
+  ],
+  "entry": [
+   "Magdalene"
+  ]
+ },
+ {
+  "input": "Tamar",
+  "coptic": [
+   "Ⲑⲁⲙⲁⲣ"
+  ],
+  "entry": [
+   "Tamar"
+  ]
+ },
+ {
+  "input": "Tamara",
+  "coptic": [
+   "Ⲑⲁⲙⲁⲣ"
+  ],
+  "entry": [
+   "Tamar"
+  ]
+ },
+ {
+  "input": "Rahab",
+  "coptic": [
+   "Ⲣⲏⲭⲁⲃ"
+  ],
+  "entry": [
+   "Rahab"
+  ]
+ },
+ {
+  "input": "Hagar",
+  "coptic": [
+   "Ⲁⲅⲁⲣ"
+  ],
+  "entry": [
+   "Hagar"
+  ]
+ },
+ {
+  "input": "Hajar",
+  "coptic": [
+   "Ⲁⲅⲁⲣ"
+  ],
+  "entry": [
+   "Hagar"
+  ]
+ },
+ {
+  "input": "Nicholas",
+  "coptic": [
+   "Ⲛⲓⲕⲟⲗⲁⲟⲥ"
+  ],
+  "entry": [
+   "Nicholas"
+  ]
+ },
+ {
+  "input": "Nicolaos",
+  "coptic": [
+   "Ⲛⲓⲕⲟⲗⲁⲟⲥ"
+  ],
+  "entry": [
+   "Nicholas"
+  ]
+ },
+ {
+  "input": "Nicolas",
+  "coptic": [
+   "Ⲛⲓⲕⲟⲗⲁⲟⲥ"
+  ],
+  "entry": [
+   "Nicholas"
+  ]
+ },
+ {
+  "input": "Nikolaos",
+  "coptic": [
+   "Ⲛⲓⲕⲟⲗⲁⲟⲥ"
+  ],
+  "entry": [
+   "Nicholas"
+  ]
+ },
+ {
+  "input": "Nikolas",
+  "coptic": [
+   "Ⲛⲓⲕⲟⲗⲁⲟⲥ"
+  ],
+  "entry": [
+   "Nicholas"
+  ]
+ },
+ {
+  "input": "Chloé",
+  "coptic": [
+   "Ⲭⲗⲟⲏ"
+  ],
+  "entry": [
+   "Chloe"
+  ]
+ },
+ {
+  "input": "Khloe",
+  "coptic": [
+   "Ⲭⲗⲟⲏ"
+  ],
+  "entry": [
+   "Chloe"
+  ]
+ },
+ {
+  "input": "Menas",
+  "coptic": [
+   "Ⲙⲏⲛⲁ"
+  ],
+  "entry": [
+   "Mina"
+  ]
+ },
+ {
+  "input": "Minas",
+  "coptic": [
+   "Ⲙⲏⲛⲁ"
+  ],
+  "entry": [
+   "Mina"
+  ]
+ },
+ {
+  "input": "Cyril",
+  "coptic": [
+   "Ⲕⲩⲣⲓⲗⲗⲟⲥ"
+  ],
+  "entry": [
+   "Kirollos"
+  ]
+ },
+ {
+  "input": "Cyrillos",
+  "coptic": [
+   "Ⲕⲩⲣⲓⲗⲗⲟⲥ"
+  ],
+  "entry": [
+   "Kirollos"
+  ]
+ },
+ {
+  "input": "Kerollos",
+  "coptic": [
+   "Ⲕⲩⲣⲓⲗⲗⲟⲥ"
+  ],
+  "entry": [
+   "Kirollos"
+  ]
+ },
+ {
+  "input": "Kirillos",
+  "coptic": [
+   "Ⲕⲩⲣⲓⲗⲗⲟⲥ"
+  ],
+  "entry": [
+   "Kirollos"
+  ]
+ },
+ {
+  "input": "Kirilos",
+  "coptic": [
+   "Ⲕⲩⲣⲓⲗⲗⲟⲥ"
+  ],
+  "entry": [
+   "Kirollos"
+  ]
+ },
+ {
+  "input": "Kirolos",
+  "coptic": [
+   "Ⲕⲩⲣⲓⲗⲗⲟⲥ"
+  ],
+  "entry": [
+   "Kirollos"
+  ]
+ },
+ {
+  "input": "Kyrillos",
+  "coptic": [
+   "Ⲕⲩⲣⲓⲗⲗⲟⲥ"
+  ],
+  "entry": [
+   "Kirollos"
+  ]
+ },
+ {
+  "input": "Kyrilos",
+  "coptic": [
+   "Ⲕⲩⲣⲓⲗⲗⲟⲥ"
+  ],
+  "entry": [
+   "Kirollos"
+  ]
+ },
+ {
+  "input": "Kyrollos",
+  "coptic": [
+   "Ⲕⲩⲣⲓⲗⲗⲟⲥ"
+  ],
+  "entry": [
+   "Kirollos"
+  ]
+ },
+ {
+  "input": "Shenoda",
+  "coptic": [
+   "Ϣⲉⲛⲟⲩϯ"
+  ],
+  "entry": [
+   "Shenouda"
+  ]
+ },
+ {
+  "input": "Shenoute",
+  "coptic": [
+   "Ϣⲉⲛⲟⲩϯ"
+  ],
+  "entry": [
+   "Shenouda"
+  ]
+ },
+ {
+  "input": "Shenouti",
+  "coptic": [
+   "Ϣⲉⲛⲟⲩϯ"
+  ],
+  "entry": [
+   "Shenouda"
+  ]
+ },
+ {
+  "input": "Beshoi",
+  "coptic": [
+   "Ⲡⲓϣⲱⲓ"
+  ],
+  "entry": [
+   "Bishoy"
+  ]
+ },
+ {
+  "input": "Beshoy",
+  "coptic": [
+   "Ⲡⲓϣⲱⲓ"
+  ],
+  "entry": [
+   "Bishoy"
+  ]
+ },
+ {
+  "input": "Bishoi",
+  "coptic": [
+   "Ⲡⲓϣⲱⲓ"
+  ],
+  "entry": [
+   "Bishoy"
+  ]
+ },
+ {
+  "input": "Pishoi",
+  "coptic": [
+   "Ⲡⲓϣⲱⲓ"
+  ],
+  "entry": [
+   "Bishoy"
+  ]
+ },
+ {
+  "input": "Pishoy",
+  "coptic": [
+   "Ⲡⲓϣⲱⲓ"
+  ],
+  "entry": [
+   "Bishoy"
+  ]
+ },
+ {
+  "input": "Mareena",
+  "coptic": [
+   "Ⲙⲁⲣⲓⲛⲁ"
+  ],
+  "entry": [
+   "Marina"
+  ]
+ },
+ {
+  "input": "Anthony",
+  "coptic": [
+   "Ⲁⲛⲧⲱⲛⲓⲟⲥ"
+  ],
+  "entry": [
+   "Anthony"
+  ]
+ },
+ {
+  "input": "Anthonios",
+  "coptic": [
+   "Ⲁⲛⲧⲱⲛⲓⲟⲥ"
+  ],
+  "entry": [
+   "Anthony"
+  ]
+ },
+ {
+  "input": "Antonio",
+  "coptic": [
+   "Ⲁⲛⲧⲱⲛⲓⲟⲥ"
+  ],
+  "entry": [
+   "Anthony"
+  ]
+ },
+ {
+  "input": "Antonius",
+  "coptic": [
+   "Ⲁⲛⲧⲱⲛⲓⲟⲥ"
+  ],
+  "entry": [
+   "Anthony"
+  ]
+ },
+ {
+  "input": "Antony",
+  "coptic": [
+   "Ⲁⲛⲧⲱⲛⲓⲟⲥ"
+  ],
+  "entry": [
+   "Anthony"
+  ]
+ },
+ {
+  "input": "Antoun",
+  "coptic": [
+   "Ⲁⲛⲧⲱⲛⲓⲟⲥ"
+  ],
+  "entry": [
+   "Anthony"
+  ]
+ },
+ {
+  "input": "Athanasius",
+  "coptic": [
+   "Ⲁⲑⲁⲛⲁⲥⲓⲟⲥ"
+  ],
+  "entry": [
+   "Athanasius"
+  ]
+ },
+ {
+  "input": "Athanasios",
+  "coptic": [
+   "Ⲁⲑⲁⲛⲁⲥⲓⲟⲥ"
+  ],
+  "entry": [
+   "Athanasius"
+  ]
+ },
+ {
+  "input": "Athanasious",
+  "coptic": [
+   "Ⲁⲑⲁⲛⲁⲥⲓⲟⲥ"
+  ],
+  "entry": [
+   "Athanasius"
+  ]
+ },
+ {
+  "input": "Atnasios",
+  "coptic": [
+   "Ⲁⲑⲁⲛⲁⲥⲓⲟⲥ"
+  ],
+  "entry": [
+   "Athanasius"
+  ]
+ },
+ {
+  "input": "George",
+  "coptic": [
+   "Ⲅⲉⲱⲣⲅⲓⲟⲥ"
+  ],
+  "entry": [
+   "George"
+  ]
+ },
+ {
+  "input": "Georges",
+  "coptic": [
+   "Ⲅⲉⲱⲣⲅⲓⲟⲥ"
+  ],
+  "entry": [
+   "George"
+  ]
+ },
+ {
+  "input": "Georgios",
+  "coptic": [
+   "Ⲅⲉⲱⲣⲅⲓⲟⲥ"
+  ],
+  "entry": [
+   "George"
+  ]
+ },
+ {
+  "input": "Gerguis",
+  "coptic": [
+   "Ⲅⲉⲱⲣⲅⲓⲟⲥ"
+  ],
+  "entry": [
+   "George"
+  ]
+ },
+ {
+  "input": "Guirguis",
+  "coptic": [
+   "Ⲅⲉⲱⲣⲅⲓⲟⲥ"
+  ],
+  "entry": [
+   "George"
+  ]
+ },
+ {
+  "input": "Jirjis",
+  "coptic": [
+   "Ⲅⲉⲱⲣⲅⲓⲟⲥ"
+  ],
+  "entry": [
+   "George"
+  ]
+ },
+ {
+  "input": "Filopateer",
+  "coptic": [
+   "Ⲫⲓⲗⲟⲡⲁⲧⲏⲣ"
+  ],
+  "entry": [
+   "Philopateer"
+  ]
+ },
+ {
+  "input": "Filopater",
+  "coptic": [
+   "Ⲫⲓⲗⲟⲡⲁⲧⲏⲣ"
+  ],
+  "entry": [
+   "Philopateer"
+  ]
+ },
+ {
+  "input": "Philopater",
+  "coptic": [
+   "Ⲫⲓⲗⲟⲡⲁⲧⲏⲣ"
+  ],
+  "entry": [
+   "Philopateer"
+  ]
+ },
+ {
+  "input": "Philopatir",
+  "coptic": [
+   "Ⲫⲓⲗⲟⲡⲁⲧⲏⲣ"
+  ],
+  "entry": [
+   "Philopateer"
+  ]
+ },
+ {
+  "input": "Mercurius",
+  "coptic": [
+   "Ⲙⲉⲣⲕⲟⲩⲣⲓⲟⲥ"
+  ],
+  "entry": [
+   "Mercurius"
+  ]
+ },
+ {
+  "input": "Markorios",
+  "coptic": [
+   "Ⲙⲉⲣⲕⲟⲩⲣⲓⲟⲥ"
+  ],
+  "entry": [
+   "Mercurius"
+  ]
+ },
+ {
+  "input": "Mercurios",
+  "coptic": [
+   "Ⲙⲉⲣⲕⲟⲩⲣⲓⲟⲥ"
+  ],
+  "entry": [
+   "Mercurius"
+  ]
+ },
+ {
+  "input": "Merkorios",
+  "coptic": [
+   "Ⲙⲉⲣⲕⲟⲩⲣⲓⲟⲥ"
+  ],
+  "entry": [
+   "Mercurius"
+  ]
+ },
+ {
+  "input": "Macarius",
+  "coptic": [
+   "Ⲙⲁⲕⲁⲣⲓ"
+  ],
+  "entry": [
+   "Macarius"
+  ]
+ },
+ {
+  "input": "Macari",
+  "coptic": [
+   "Ⲙⲁⲕⲁⲣⲓ"
+  ],
+  "entry": [
+   "Macarius"
+  ]
+ },
+ {
+  "input": "Macarios",
+  "coptic": [
+   "Ⲙⲁⲕⲁⲣⲓ"
+  ],
+  "entry": [
+   "Macarius"
+  ]
+ },
+ {
+  "input": "Makari",
+  "coptic": [
+   "Ⲙⲁⲕⲁⲣⲓ"
+  ],
+  "entry": [
+   "Macarius"
+  ]
+ },
+ {
+  "input": "Makarios",
+  "coptic": [
+   "Ⲙⲁⲕⲁⲣⲓ"
+  ],
+  "entry": [
+   "Macarius"
+  ]
+ },
+ {
+  "input": "Makary",
+  "coptic": [
+   "Ⲙⲁⲕⲁⲣⲓ"
+  ],
+  "entry": [
+   "Macarius"
+  ]
+ },
+ {
+  "input": "Pachom",
+  "coptic": [
+   "Ⲡⲁϧⲱⲙ"
+  ],
+  "entry": [
+   "Pachom"
+  ]
+ },
+ {
+  "input": "Bakhom",
+  "coptic": [
+   "Ⲡⲁϧⲱⲙ"
+  ],
+  "entry": [
+   "Pachom"
+  ]
+ },
+ {
+  "input": "Bakhoum",
+  "coptic": [
+   "Ⲡⲁϧⲱⲙ"
+  ],
+  "entry": [
+   "Pachom"
+  ]
+ },
+ {
+  "input": "Pachomios",
+  "coptic": [
+   "Ⲡⲁϧⲱⲙ"
+  ],
+  "entry": [
+   "Pachom"
+  ]
+ },
+ {
+  "input": "Pachomius",
+  "coptic": [
+   "Ⲡⲁϧⲱⲙ"
+  ],
+  "entry": [
+   "Pachom"
+  ]
+ },
+ {
+  "input": "Tawadros",
+  "coptic": [
+   "Ⲑⲉⲱⲇⲟⲣⲟⲥ"
+  ],
+  "entry": [
+   "Theodore"
+  ]
+ },
+ {
+  "input": "Teodoros",
+  "coptic": [
+   "Ⲑⲉⲱⲇⲟⲣⲟⲥ"
+  ],
+  "entry": [
+   "Theodore"
+  ]
+ },
+ {
+  "input": "Theodoros",
+  "coptic": [
+   "Ⲑⲉⲱⲇⲟⲣⲟⲥ"
+  ],
+  "entry": [
+   "Theodore"
+  ]
+ },
+ {
+  "input": "Todros",
+  "coptic": [
+   "Ⲑⲉⲱⲇⲟⲣⲟⲥ"
+  ],
+  "entry": [
+   "Theodore"
+  ]
+ },
+ {
+  "input": "Abanob",
+  "coptic": [
+   "Ⲁⲡⲁⲛⲟⲩⲃ"
+  ],
+  "entry": [
+   "Abanoub"
+  ]
+ },
+ {
+  "input": "Abanoob",
+  "coptic": [
+   "Ⲁⲡⲁⲛⲟⲩⲃ"
+  ],
+  "entry": [
+   "Abanoub"
+  ]
+ },
+ {
+  "input": "Abanub",
+  "coptic": [
+   "Ⲁⲡⲁⲛⲟⲩⲃ"
+  ],
+  "entry": [
+   "Abanoub"
+  ]
+ },
+ {
+  "input": "Apanoub",
+  "coptic": [
+   "Ⲁⲡⲁⲛⲟⲩⲃ"
+  ],
+  "entry": [
+   "Abanoub"
+  ]
+ },
+ {
+  "input": "Raphael",
+  "coptic": [
+   "Ⲣⲁⲫⲁⲏⲗ"
+  ],
+  "entry": [
+   "Raphael"
+  ]
+ },
+ {
+  "input": "Rafaeel",
+  "coptic": [
+   "Ⲣⲁⲫⲁⲏⲗ"
+  ],
+  "entry": [
+   "Raphael"
+  ]
+ },
+ {
+  "input": "Rafael",
+  "coptic": [
+   "Ⲣⲁⲫⲁⲏⲗ"
+  ],
+  "entry": [
+   "Raphael"
+  ]
+ },
+ {
+  "input": "Rafail",
+  "coptic": [
+   "Ⲣⲁⲫⲁⲏⲗ"
+  ],
+  "entry": [
+   "Raphael"
+  ]
+ },
+ {
+  "input": "Raphail",
+  "coptic": [
+   "Ⲣⲁⲫⲁⲏⲗ"
+  ],
+  "entry": [
+   "Raphael"
+  ]
+ },
+ {
+  "input": "Damiana",
+  "coptic": [
+   "Ⲇⲩⲙⲓⲁⲛⲏ"
+  ],
+  "entry": [
+   "Demiana"
+  ]
+ },
+ {
+  "input": "Demyana",
+  "coptic": [
+   "Ⲇⲩⲙⲓⲁⲛⲏ"
+  ],
+  "entry": [
+   "Demiana"
+  ]
+ },
+ {
+  "input": "Ferena",
+  "coptic": [
+   "Ϥⲉⲣⲉⲛⲁ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Virena",
+  "coptic": [
+   "Ⲃⲓⲣⲉⲛⲁ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Iustina",
+  "coptic": [
+   "Ⲓⲟⲩⲥⲧⲓⲛⲁ"
+  ],
+  "entry": [
+   "Youstina"
+  ]
+ },
+ {
+  "input": "Justina",
+  "coptic": [
+   "Ⲓⲟⲩⲥⲧⲓⲛⲁ"
+  ],
+  "entry": [
+   "Youstina"
+  ]
+ },
+ {
+  "input": "Justine",
+  "coptic": [
+   "Ⲓⲟⲩⲥⲧⲓⲛⲁ"
+  ],
+  "entry": [
+   "Youstina"
+  ]
+ },
+ {
+  "input": "Yustina",
+  "coptic": [
+   "Ⲓⲟⲩⲥⲧⲓⲛⲁ"
+  ],
+  "entry": [
+   "Youstina"
+  ]
+ },
+ {
+  "input": "Victor",
+  "coptic": [
+   "Ⲃⲓⲕⲧⲱⲣ"
+  ],
+  "entry": [
+   "Victor"
+  ]
+ },
+ {
+  "input": "Biktor",
+  "coptic": [
+   "Ⲃⲓⲕⲧⲱⲣ"
+  ],
+  "entry": [
+   "Victor"
+  ]
+ },
+ {
+  "input": "Boctor",
+  "coptic": [
+   "Ⲃⲓⲕⲧⲱⲣ"
+  ],
+  "entry": [
+   "Victor"
+  ]
+ },
+ {
+  "input": "Boktor",
+  "coptic": [
+   "Ⲃⲓⲕⲧⲱⲣ"
+  ],
+  "entry": [
+   "Victor"
+  ]
+ },
+ {
+  "input": "Victoros",
+  "coptic": [
+   "Ⲃⲓⲕⲧⲱⲣ"
+  ],
+  "entry": [
+   "Victor"
+  ]
+ },
+ {
+  "input": "Karas",
+  "coptic": [
+   "Ⲕⲁⲣⲟⲥ"
+  ],
+  "entry": [
+   "Karas"
+  ]
+ },
+ {
+  "input": "Irene",
+  "coptic": [
+   "Ⲓⲣⲉⲛⲉ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Eirene",
+  "coptic": [
+   "Ⲉⲓⲣⲉⲛⲉ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Erini",
+  "coptic": [
+   "Ⲉⲣⲓⲛⲓ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Irini",
+  "coptic": [
+   "Ⲓⲣⲓⲛⲓ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Iriny",
+  "coptic": [
+   "Ⲓⲣⲓⲛⲓ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Catrin",
+  "coptic": [
+   "Ⲕⲁⲧⲣⲓⲛ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Katherine",
+  "coptic": [
+   "Ⲕⲁⲑⲉⲣⲓⲛⲉ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Kathrine",
+  "coptic": [
+   "Ⲕⲁⲑⲣⲓⲛⲉ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Kathryn",
+  "coptic": [
+   "Ⲕⲁⲑⲣⲓⲛ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Katreen",
+  "coptic": [
+   "Ⲕⲁⲧⲣⲓⲛ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Katrin",
+  "coptic": [
+   "Ⲕⲁⲧⲣⲓⲛ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Barbara",
+  "coptic": [
+   "Ⲃⲁⲣⲃⲁⲣⲁ"
+  ],
+  "entry": [
+   "Barbara"
+  ]
+ },
+ {
+  "input": "Barbra",
+  "coptic": [
+   "Ⲃⲁⲣⲃⲁⲣⲁ"
+  ],
+  "entry": [
+   "Barbara"
+  ]
+ },
+ {
+  "input": "Christine",
+  "coptic": [
+   "Ⲭⲣⲓⲥⲧⲓⲛⲁ"
+  ],
+  "entry": [
+   "Christina"
+  ]
+ },
+ {
+  "input": "Cristina",
+  "coptic": [
+   "Ⲭⲣⲓⲥⲧⲓⲛⲁ"
+  ],
+  "entry": [
+   "Christina"
+  ]
+ },
+ {
+  "input": "Kristina",
+  "coptic": [
+   "Ⲭⲣⲓⲥⲧⲓⲛⲁ"
+  ],
+  "entry": [
+   "Christina"
+  ]
+ },
+ {
+  "input": "Sofya",
+  "coptic": [
+   "Ⲥⲟⲫⲓⲁ"
+  ],
+  "entry": [
+   "Sophia"
+  ]
+ },
+ {
+  "input": "Sophie",
+  "coptic": [
+   "Ⲥⲟⲫⲓⲁ"
+  ],
+  "entry": [
+   "Sophia"
+  ]
+ },
+ {
+  "input": "Theodora",
+  "coptic": [
+   "Ⲑⲉⲟⲇⲱⲣⲁ"
+  ],
+  "entry": [
+   "Theodora"
+  ]
+ },
+ {
+  "input": "Teodora",
+  "coptic": [
+   "Ⲑⲉⲟⲇⲱⲣⲁ"
+  ],
+  "entry": [
+   "Theodora"
+  ]
+ },
+ {
+  "input": "Dolaghi",
+  "coptic": [
+   "Ⲇⲟⲗⲁⲅⲓ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Dulagi",
+  "coptic": [
+   "Ⲇⲟⲩⲗⲁⲅⲓ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Reweis",
+  "coptic": [
+   "Ⲣⲉⲟⲩⲉⲓⲥ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Rowais",
+  "coptic": [
+   "Ⲣⲟⲟⲩⲁⲓⲥ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Ruweis",
+  "coptic": [
+   "Ⲣⲟⲩⲟⲩⲉⲓⲥ"
+  ],
+  "entry": [
+   null
+  ]
+ },
+ {
+  "input": "Barsoum",
+  "coptic": [
+   "Ⲡⲁⲣⲥⲱⲙⲁ"
+  ],
+  "entry": [
+   "Barsoum"
+  ]
+ },
+ {
+  "input": "Barsom",
+  "coptic": [
+   "Ⲡⲁⲣⲥⲱⲙⲁ"
+  ],
+  "entry": [
+   "Barsoum"
+  ]
+ },
+ {
+  "input": "Barsum",
+  "coptic": [
+   "Ⲡⲁⲣⲥⲱⲙⲁ"
+  ],
+  "entry": [
+   "Barsoum"
+  ]
+ },
+ {
+  "input": "Basil",
+  "coptic": [
+   "Ⲃⲁⲥⲓⲗⲓⲟⲥ"
+  ],
+  "entry": [
+   "Basil"
+  ]
+ },
+ {
+  "input": "Basilios",
+  "coptic": [
+   "Ⲃⲁⲥⲓⲗⲓⲟⲥ"
+  ],
+  "entry": [
+   "Basil"
+  ]
+ },
+ {
+  "input": "Bassili",
+  "coptic": [
+   "Ⲃⲁⲥⲓⲗⲓⲟⲥ"
+  ],
+  "entry": [
+   "Basil"
+  ]
+ },
+ {
+  "input": "Vasili",
+  "coptic": [
+   "Ⲃⲁⲥⲓⲗⲓⲟⲥ"
+  ],
+  "entry": [
+   "Basil"
+  ]
+ },
+ {
+  "input": "Basilius",
+  "coptic": [
+   "Ⲃⲁⲥⲓⲗⲓⲟⲥ"
+  ],
+  "entry": [
+   "Basil"
+  ]
+ },
+ {
+  "input": "Basily",
+  "coptic": [
+   "Ⲃⲁⲥⲓⲗⲓⲟⲥ"
+  ],
+  "entry": [
+   "Basil"
+  ]
+ },
+ {
+  "input": "Gregory",
+  "coptic": [
+   "Ⲅⲣⲓⲅⲟⲣⲓⲟⲥ"
+  ],
+  "entry": [
+   "Gregory"
+  ]
+ },
+ {
+  "input": "Gregorios",
+  "coptic": [
+   "Ⲅⲣⲓⲅⲟⲣⲓⲟⲥ"
+  ],
+  "entry": [
+   "Gregory"
+  ]
+ },
+ {
+  "input": "Grigorios",
+  "coptic": [
+   "Ⲅⲣⲓⲅⲟⲣⲓⲟⲥ"
+  ],
+  "entry": [
+   "Gregory"
+  ]
+ },
+ {
+  "input": "Gregorious",
+  "coptic": [
+   "Ⲅⲣⲓⲅⲟⲣⲓⲟⲥ"
+  ],
+  "entry": [
+   "Gregory"
+  ]
+ },
+ {
+  "input": "Gregorius",
+  "coptic": [
+   "Ⲅⲣⲓⲅⲟⲣⲓⲟⲥ"
+  ],
+  "entry": [
+   "Gregory"
+  ]
+ },
+ {
+  "input": "Severus",
+  "coptic": [
+   "Ⲥⲉⲩⲏⲣⲟⲥ"
+  ],
+  "entry": [
+   "Severus"
+  ]
+ },
+ {
+  "input": "Sawiris",
+  "coptic": [
+   "Ⲥⲉⲩⲏⲣⲟⲥ"
+  ],
+  "entry": [
+   "Severus"
+  ]
+ },
+ {
+  "input": "Saweris",
+  "coptic": [
+   "Ⲥⲉⲩⲏⲣⲟⲥ"
+  ],
+  "entry": [
+   "Severus"
+  ]
+ },
+ {
+  "input": "Severius",
+  "coptic": [
+   "Ⲥⲉⲩⲏⲣⲟⲥ"
+  ],
+  "entry": [
+   "Severus"
+  ]
+ },
+ {
+  "input": "Sevirus",
+  "coptic": [
+   "Ⲥⲉⲩⲏⲣⲟⲥ"
+  ],
+  "entry": [
+   "Severus"
+  ]
+ },
+ {
+  "input": "Severios",
+  "coptic": [
+   "Ⲥⲉⲩⲏⲣⲟⲥ"
+  ],
+  "entry": [
+   "Severus"
+  ]
+ },
+ {
+  "input": "Dioscorus",
+  "coptic": [
+   "Ⲇⲓⲟⲥⲕⲟⲣⲟⲥ"
+  ],
+  "entry": [
+   "Dioscorus"
+  ]
+ },
+ {
+  "input": "Dioscoros",
+  "coptic": [
+   "Ⲇⲓⲟⲥⲕⲟⲣⲟⲥ"
+  ],
+  "entry": [
+   "Dioscorus"
+  ]
+ },
+ {
+  "input": "Discoros",
+  "coptic": [
+   "Ⲇⲓⲟⲥⲕⲟⲣⲟⲥ"
+  ],
+  "entry": [
+   "Dioscorus"
+  ]
+ },
+ {
+  "input": "Diskoros",
+  "coptic": [
+   "Ⲇⲓⲟⲥⲕⲟⲣⲟⲥ"
+  ],
+  "entry": [
+   "Dioscorus"
+  ]
+ },
+ {
+  "input": "Dioskoros",
+  "coptic": [
+   "Ⲇⲓⲟⲥⲕⲟⲣⲟⲥ"
+  ],
+  "entry": [
+   "Dioscorus"
+  ]
+ },
+ {
+  "input": "Arsenius",
+  "coptic": [
+   "Ⲁⲣⲥⲉⲛⲓⲟⲥ"
+  ],
+  "entry": [
+   "Arsenius"
+  ]
+ },
+ {
+  "input": "Arsany",
+  "coptic": [
+   "Ⲁⲣⲥⲉⲛⲓⲟⲥ"
+  ],
+  "entry": [
+   "Arsenius"
+  ]
+ },
+ {
+  "input": "Arsenios",
+  "coptic": [
+   "Ⲁⲣⲥⲉⲛⲓⲟⲥ"
+  ],
+  "entry": [
+   "Arsenius"
+  ]
+ },
+ {
+  "input": "Arsani",
+  "coptic": [
+   "Ⲁⲣⲥⲉⲛⲓⲟⲥ"
+  ],
+  "entry": [
+   "Arsenius"
+  ]
+ },
+ {
+  "input": "Arseny",
+  "coptic": [
+   "Ⲁⲣⲥⲉⲛⲓⲟⲥ"
+  ],
+  "entry": [
+   "Arsenius"
+  ]
+ },
+ {
+  "input": "Joachim",
+  "coptic": [
+   "Ⲓⲱⲁⲕⲓⲙ"
+  ],
+  "entry": [
+   "Joachim"
+  ]
+ },
+ {
+  "input": "Youakim",
+  "coptic": [
+   "Ⲓⲱⲁⲕⲓⲙ"
+  ],
+  "entry": [
+   "Joachim"
+  ]
+ },
+ {
+  "input": "Yoakim",
+  "coptic": [
+   "Ⲓⲱⲁⲕⲓⲙ"
+  ],
+  "entry": [
+   "Joachim"
+  ]
+ },
+ {
+  "input": "Joakim",
+  "coptic": [
+   "Ⲓⲱⲁⲕⲓⲙ"
+  ],
+  "entry": [
+   "Joachim"
+  ]
+ },
+ {
+  "input": "Yoakeem",
+  "coptic": [
+   "Ⲓⲱⲁⲕⲓⲙ"
+  ],
+  "entry": [
+   "Joachim"
+  ]
+ },
+ {
+  "input": "Job",
+  "coptic": [
+   "Ⲓⲱⲃ"
+  ],
+  "entry": [
+   "Job"
+  ]
+ },
+ {
+  "input": "Ayoub",
+  "coptic": [
+   "Ⲓⲱⲃ"
+  ],
+  "entry": [
+   "Job"
+  ]
+ },
+ {
+  "input": "Ayyoub",
+  "coptic": [
+   "Ⲓⲱⲃ"
+  ],
+  "entry": [
+   "Job"
+  ]
+ },
+ {
+  "input": "Ayub",
+  "coptic": [
+   "Ⲓⲱⲃ"
+  ],
+  "entry": [
+   "Job"
+  ]
+ },
+ {
+  "input": "Bessa",
+  "coptic": [
+   "Ⲃⲏⲥⲁ"
+  ],
+  "entry": [
+   "Wissa"
+  ]
+ },
+ {
+  "input": "Besa",
+  "coptic": [
+   "Ⲃⲏⲥⲁ"
+  ],
+  "entry": [
+   "Wissa"
+  ]
+ },
+ {
+  "input": "Visa",
+  "coptic": [
+   "Ⲃⲏⲥⲁ"
+  ],
+  "entry": [
+   "Wissa"
+  ]
+ },
+ {
+  "input": "Wisa",
+  "coptic": [
+   "Ⲃⲏⲥⲁ"
+  ],
+  "entry": [
+   "Wissa"
+  ]
+ },
+ {
+  "input": "Juliana",
+  "coptic": [
+   "Ⲓⲟⲩⲗⲓⲁⲛⲏ"
+  ],
+  "entry": [
+   "Juliana"
+  ]
+ },
+ {
+  "input": "Julianna",
+  "coptic": [
+   "Ⲓⲟⲩⲗⲓⲁⲛⲏ"
+  ],
+  "entry": [
+   "Juliana"
+  ]
+ },
+ {
+  "input": "Yuliana",
+  "coptic": [
+   "Ⲓⲟⲩⲗⲓⲁⲛⲏ"
+  ],
+  "entry": [
+   "Juliana"
+  ]
+ },
+ {
+  "input": "Juliane",
+  "coptic": [
+   "Ⲓⲟⲩⲗⲓⲁⲛⲏ"
+  ],
+  "entry": [
+   "Juliana"
+  ]
+ },
+ {
+  "input": "Helena",
+  "coptic": [
+   "Ⲏⲗⲁⲛⲏ"
+  ],
+  "entry": [
+   "Helena"
+  ]
+ },
+ {
+  "input": "Helen",
+  "coptic": [
+   "Ⲏⲗⲁⲛⲏ"
+  ],
+  "entry": [
+   "Helena"
+  ]
+ },
+ {
+  "input": "Hilana",
+  "coptic": [
+   "Ⲏⲗⲁⲛⲏ"
+  ],
+  "entry": [
+   "Helena"
+  ]
+ },
+ {
+  "input": "Elena",
+  "coptic": [
+   "Ⲏⲗⲁⲛⲏ"
+  ],
+  "entry": [
+   "Helena"
+  ]
+ },
+ {
+  "input": "Helana",
+  "coptic": [
+   "Ⲏⲗⲁⲛⲏ"
+  ],
+  "entry": [
+   "Helena"
+  ]
+ },
+ {
+  "input": "Simeon",
+  "coptic": [
+   "Ⲥⲩⲙⲉⲱⲛ"
+  ],
+  "entry": [
+   "Simeon"
+  ]
+ },
+ {
+  "input": "Semeon",
+  "coptic": [
+   "Ⲥⲩⲙⲉⲱⲛ"
+  ],
+  "entry": [
+   "Simeon"
+  ]
+ },
+ {
+  "input": "Simion",
+  "coptic": [
+   "Ⲥⲩⲙⲉⲱⲛ"
+  ],
+  "entry": [
+   "Simeon"
+  ]
+ },
+ {
+  "input": "Symeon",
+  "coptic": [
+   "Ⲥⲩⲙⲉⲱⲛ"
+  ],
+  "entry": [
+   "Simeon"
+  ]
+ },
+ {
+  "input": "Apollos",
+  "coptic": [
+   "Ⲁⲡⲟⲗⲗⲱ"
+  ],
+  "entry": [
+   "Apollos"
+  ]
+ }
+]

@@ -1,0 +1,910 @@
+{
+ "version": 1,
+ "items": [
+  {
+   "id": 4628041708,
+   "name": "Coptic Name Ornament",
+   "what": "Any name in Coptic letters",
+   "kind": "keepsake",
+   "who": [
+    "me",
+    "friend",
+    "baby-family",
+    "godparent"
+   ],
+   "when": [
+    "christmas",
+    "baptism",
+    "anytime"
+   ],
+   "group": null,
+   "cents": 2400,
+   "cents_max": 2400
+  },
+  {
+   "id": 4628030819,
+   "name": "Coptic Name Print",
+   "what": "An 8×10 print of a name in Coptic",
+   "kind": "keepsake",
+   "who": [
+    "me",
+    "friend",
+    "baby-family"
+   ],
+   "when": [
+    "baptism",
+    "christmas",
+    "anytime"
+   ],
+   "group": null,
+   "cents": 2900,
+   "cents_max": 2900
+  },
+  {
+   "id": 4639103581,
+   "name": "Baptism Ornament",
+   "what": "The name in Coptic, under a dove, with the date",
+   "kind": "keepsake",
+   "who": [
+    "baby-family"
+   ],
+   "when": [
+    "baptism"
+   ],
+   "group": null,
+   "cents": 2400,
+   "cents_max": 2400
+  },
+  {
+   "id": 4639103235,
+   "name": "Wedding Ornament",
+   "what": "Both names in Coptic, with the date",
+   "kind": "keepsake",
+   "who": [
+    "couple"
+   ],
+   "when": [
+    "wedding",
+    "christmas"
+   ],
+   "group": null,
+   "cents": 2400,
+   "cents_max": 2400
+  },
+  {
+   "id": 4634725935,
+   "name": "Proud Eshbeen",
+   "what": "For the godfather, in Arabic",
+   "kind": "apparel",
+   "who": [
+    "godparent"
+   ],
+   "when": [
+    "baptism",
+    "christmas",
+    "anytime"
+   ],
+   "group": null,
+   "cents": 3200,
+   "cents_max": 5000
+  },
+  {
+   "id": 4634726199,
+   "name": "Proud Eshbeena",
+   "what": "For the godmother, in Arabic",
+   "kind": "apparel",
+   "who": [
+    "godparent"
+   ],
+   "when": [
+    "baptism",
+    "christmas",
+    "anytime"
+   ],
+   "group": null,
+   "cents": 3200,
+   "cents_max": 5000
+  },
+  {
+   "id": 4634615891,
+   "name": "Proud Eshbeen Mug",
+   "what": "For the godfather's coffee",
+   "kind": "mug",
+   "who": [
+    "godparent"
+   ],
+   "when": [
+    "baptism",
+    "christmas",
+    "anytime"
+   ],
+   "group": null,
+   "cents": 2300,
+   "cents_max": 2300
+  },
+  {
+   "id": 4634620372,
+   "name": "Proud Eshbeena Mug",
+   "what": "For the godmother's coffee",
+   "kind": "mug",
+   "who": [
+    "godparent"
+   ],
+   "when": [
+    "baptism",
+    "christmas",
+    "anytime"
+   ],
+   "group": null,
+   "cents": 2300,
+   "cents_max": 2300
+  },
+  {
+   "id": 4634730220,
+   "name": "Proud Deacon Mom",
+   "what": "Tee or sweatshirt",
+   "kind": "apparel",
+   "who": [
+    "deacon-mom"
+   ],
+   "when": [
+    "christmas",
+    "anytime"
+   ],
+   "group": "deacon-mom",
+   "cents": 3200,
+   "cents_max": 5000
+  },
+  {
+   "id": 4637056965,
+   "name": "Proud Deacon Mom",
+   "what": "Long sleeve",
+   "kind": "apparel",
+   "who": [
+    "deacon-mom"
+   ],
+   "when": [
+    "christmas",
+    "anytime"
+   ],
+   "group": "deacon-mom",
+   "cents": 3600,
+   "cents_max": 4000
+  },
+  {
+   "id": 4634616135,
+   "name": "Proud Deacon Mom Mug",
+   "what": "For her morning coffee",
+   "kind": "mug",
+   "who": [
+    "deacon-mom"
+   ],
+   "when": [
+    "christmas",
+    "anytime"
+   ],
+   "group": null,
+   "cents": 2300,
+   "cents_max": 2300
+  },
+  {
+   "id": 4623948272,
+   "name": "Sunday School Servant",
+   "what": "Tee, long sleeve, sweatshirt or hoodie",
+   "kind": "apparel",
+   "who": [
+    "servant"
+   ],
+   "when": [
+    "thanks",
+    "christmas",
+    "anytime"
+   ],
+   "group": null,
+   "cents": 3200,
+   "cents_max": 5600
+  },
+  {
+   "id": 4623941227,
+   "name": "Sunday School Servant Seal",
+   "what": "The seal design, any garment",
+   "kind": "apparel",
+   "who": [
+    "servant"
+   ],
+   "when": [
+    "thanks",
+    "christmas",
+    "anytime"
+   ],
+   "group": null,
+   "cents": 3200,
+   "cents_max": 5600
+  },
+  {
+   "id": 4623921293,
+   "name": "Servant Shirt with Your Church",
+   "what": "Your church's name on it",
+   "kind": "apparel",
+   "who": [
+    "servant"
+   ],
+   "when": [
+    "thanks",
+    "christmas",
+    "anytime"
+   ],
+   "group": "servant-church",
+   "cents": 3400,
+   "cents_max": 3800
+  },
+  {
+   "id": 4623921521,
+   "name": "Servant Shirt with Your Church",
+   "what": "Long sleeve, your church's name",
+   "kind": "apparel",
+   "who": [
+    "servant"
+   ],
+   "when": [
+    "thanks",
+    "christmas",
+    "anytime"
+   ],
+   "group": "servant-church",
+   "cents": 3800,
+   "cents_max": 4200
+  },
+  {
+   "id": 4623921411,
+   "name": "Servant Shirt with Your Church",
+   "what": "Sweatshirt, your church's name",
+   "kind": "apparel",
+   "who": [
+    "servant"
+   ],
+   "when": [
+    "thanks",
+    "christmas",
+    "anytime"
+   ],
+   "group": "servant-church",
+   "cents": 4800,
+   "cents_max": 5200
+  },
+  {
+   "id": 4623928418,
+   "name": "Servant Shirt with Your Church",
+   "what": "Hoodie, your church's name",
+   "kind": "apparel",
+   "who": [
+    "servant"
+   ],
+   "when": [
+    "thanks",
+    "christmas",
+    "anytime"
+   ],
+   "group": "servant-church",
+   "cents": 5400,
+   "cents_max": 5800
+  },
+  {
+   "id": 4623909555,
+   "name": "Servant Seal with Your Church",
+   "what": "Your church's name on the seal",
+   "kind": "apparel",
+   "who": [
+    "servant"
+   ],
+   "when": [
+    "thanks",
+    "christmas",
+    "anytime"
+   ],
+   "group": "servant-seal-church",
+   "cents": 3400,
+   "cents_max": 3800
+  },
+  {
+   "id": 4623915986,
+   "name": "Servant Seal with Your Church",
+   "what": "Long sleeve, your church's name",
+   "kind": "apparel",
+   "who": [
+    "servant"
+   ],
+   "when": [
+    "thanks",
+    "christmas",
+    "anytime"
+   ],
+   "group": "servant-seal-church",
+   "cents": 3800,
+   "cents_max": 4200
+  },
+  {
+   "id": 4623916170,
+   "name": "Servant Seal with Your Church",
+   "what": "Sweatshirt, your church's name",
+   "kind": "apparel",
+   "who": [
+    "servant"
+   ],
+   "when": [
+    "thanks",
+    "christmas",
+    "anytime"
+   ],
+   "group": "servant-seal-church",
+   "cents": 4800,
+   "cents_max": 5200
+  },
+  {
+   "id": 4623909661,
+   "name": "Servant Seal with Your Church",
+   "what": "Hoodie, your church's name",
+   "kind": "apparel",
+   "who": [
+    "servant"
+   ],
+   "when": [
+    "thanks",
+    "christmas",
+    "anytime"
+   ],
+   "group": "servant-seal-church",
+   "cents": 5400,
+   "cents_max": 5800
+  },
+  {
+   "id": 4605783438,
+   "name": "Kiahk Tasbeha Crew",
+   "what": "Tee",
+   "kind": "apparel",
+   "who": [
+    "me",
+    "friend",
+    "servant"
+   ],
+   "when": [
+    "christmas"
+   ],
+   "group": "kiahk-crew",
+   "cents": 3200,
+   "cents_max": 3600
+  },
+  {
+   "id": 4605780788,
+   "name": "Kiahk Tasbeha Crew",
+   "what": "Sweatshirt",
+   "kind": "apparel",
+   "who": [
+    "me",
+    "friend",
+    "servant"
+   ],
+   "when": [
+    "christmas"
+   ],
+   "group": "kiahk-crew",
+   "cents": 4600,
+   "cents_max": 5000
+  },
+  {
+   "id": 4619708338,
+   "name": "Kiahk Tasbeha Crew",
+   "what": "Long sleeve or hoodie",
+   "kind": "apparel",
+   "who": [
+    "me",
+    "friend",
+    "servant"
+   ],
+   "when": [
+    "christmas"
+   ],
+   "group": "kiahk-crew",
+   "cents": 3600,
+   "cents_max": 5600
+  },
+  {
+   "id": 4623914239,
+   "name": "Midnight Praises Mug",
+   "what": "Fuel for the Kiahk Tasbeha",
+   "kind": "mug",
+   "who": [
+    "me",
+    "friend",
+    "servant"
+   ],
+   "when": [
+    "christmas"
+   ],
+   "group": null,
+   "cents": 2300,
+   "cents_max": 2300
+  },
+  {
+   "id": 4605779506,
+   "name": "O Come Let Us Adore Him",
+   "what": "Tee",
+   "kind": "apparel",
+   "who": [
+    "me",
+    "friend"
+   ],
+   "when": [
+    "christmas"
+   ],
+   "group": "o-come",
+   "cents": 3200,
+   "cents_max": 3600
+  },
+  {
+   "id": 4605763471,
+   "name": "O Come Let Us Adore Him",
+   "what": "Sweatshirt",
+   "kind": "apparel",
+   "who": [
+    "me",
+    "friend"
+   ],
+   "when": [
+    "christmas"
+   ],
+   "group": "o-come",
+   "cents": 4600,
+   "cents_max": 5000
+  },
+  {
+   "id": 4614167443,
+   "name": "God Is With Us",
+   "what": "Pope Shenouda III's words",
+   "kind": "apparel",
+   "who": [
+    "me",
+    "friend"
+   ],
+   "when": [
+    "anytime"
+   ],
+   "group": null,
+   "cents": 3200,
+   "cents_max": 5600
+  },
+  {
+   "id": 4614128909,
+   "name": "Rabbena Mawgood",
+   "what": "Pope Shenouda's words, in Arabic",
+   "kind": "apparel",
+   "who": [
+    "me",
+    "friend"
+   ],
+   "when": [
+    "anytime"
+   ],
+   "group": null,
+   "cents": 3200,
+   "cents_max": 5600
+  },
+  {
+   "id": 4634873727,
+   "name": "Pope Shenouda III",
+   "what": "A memorial seal, with his years",
+   "kind": "apparel",
+   "who": [
+    "me",
+    "friend"
+   ],
+   "when": [
+    "anytime"
+   ],
+   "group": null,
+   "cents": 3200,
+   "cents_max": 5600
+  },
+  {
+   "id": 4635348509,
+   "name": "God Is With Us Mug",
+   "what": "Pope Shenouda III's words",
+   "kind": "mug",
+   "who": [
+    "me",
+    "friend",
+    "godparent",
+    "servant"
+   ],
+   "when": [
+    "anytime"
+   ],
+   "group": null,
+   "cents": 2300,
+   "cents_max": 2300
+  },
+  {
+   "id": 4635348721,
+   "name": "Rabbena Mawgood Mug",
+   "what": "Pope Shenouda's words, in Arabic",
+   "kind": "mug",
+   "who": [
+    "me",
+    "friend",
+    "godparent",
+    "servant"
+   ],
+   "when": [
+    "anytime"
+   ],
+   "group": null,
+   "cents": 2300,
+   "cents_max": 2300
+  },
+  {
+   "id": 4605763001,
+   "name": "Coptic Cross",
+   "what": "Tee, front and back",
+   "kind": "apparel",
+   "who": [
+    "me",
+    "friend"
+   ],
+   "when": [
+    "anytime"
+   ],
+   "group": "coptic-cross",
+   "cents": 3800,
+   "cents_max": 4200
+  },
+  {
+   "id": 4617643238,
+   "name": "Coptic Cross",
+   "what": "Long sleeve, sweatshirt or hoodie",
+   "kind": "apparel",
+   "who": [
+    "me",
+    "friend"
+   ],
+   "when": [
+    "anytime"
+   ],
+   "group": "coptic-cross",
+   "cents": 4200,
+   "cents_max": 6200
+  },
+  {
+   "id": 4605762033,
+   "name": "Embroidered Coptic Cross",
+   "what": "Hoodie",
+   "kind": "apparel",
+   "who": [
+    "me",
+    "friend"
+   ],
+   "when": [
+    "anytime",
+    "christmas"
+   ],
+   "group": null,
+   "cents": 5800,
+   "cents_max": 6200
+  },
+  {
+   "id": 4640160379,
+   "name": "Coptic Cross Blanket",
+   "what": "A woven throw",
+   "kind": "home",
+   "who": [
+    "me",
+    "friend",
+    "couple"
+   ],
+   "when": [
+    "anytime",
+    "christmas",
+    "wedding"
+   ],
+   "group": null,
+   "cents": 5900,
+   "cents_max": 11900
+  },
+  {
+   "id": 4623909775,
+   "name": "Coptic Cross Tote",
+   "what": "For your Agpeya and Psalmody",
+   "kind": "home",
+   "who": [
+    "me",
+    "friend",
+    "servant"
+   ],
+   "when": [
+    "anytime"
+   ],
+   "group": null,
+   "cents": 2800,
+   "cents_max": 2800
+  },
+  {
+   "id": 4609023303,
+   "name": "Church of the Martyrs",
+   "what": "Anno Martyrum, from A.D. 284",
+   "kind": "apparel",
+   "who": [
+    "me",
+    "friend"
+   ],
+   "when": [
+    "nayrouz",
+    "anytime"
+   ],
+   "group": null,
+   "cents": 3200,
+   "cents_max": 5600
+  },
+  {
+   "id": 4616639341,
+   "name": "Nayrouz Dates",
+   "what": "The Coptic New Year",
+   "kind": "apparel",
+   "who": [
+    "me",
+    "friend"
+   ],
+   "when": [
+    "nayrouz"
+   ],
+   "group": null,
+   "cents": 3200,
+   "cents_max": 5600
+  },
+  {
+   "id": 4634726431,
+   "name": "Church of Alexandria",
+   "what": "Tee, long sleeve, sweatshirt or hoodie",
+   "kind": "apparel",
+   "who": [
+    "me",
+    "friend"
+   ],
+   "when": [
+    "anytime",
+    "nayrouz"
+   ],
+   "group": null,
+   "cents": 3200,
+   "cents_max": 5600
+  },
+  {
+   "id": 4616639225,
+   "name": "Coptic Monogram",
+   "what": "Jesus Christ, in Coptic letters",
+   "kind": "apparel",
+   "who": [
+    "me",
+    "friend"
+   ],
+   "when": [
+    "anytime",
+    "lent-easter"
+   ],
+   "group": null,
+   "cents": 3200,
+   "cents_max": 5600
+  },
+  {
+   "id": 4605760727,
+   "name": "Coptic Alphabet",
+   "what": "For the Coptic learner",
+   "kind": "apparel",
+   "who": [
+    "me",
+    "friend",
+    "servant"
+   ],
+   "when": [
+    "anytime"
+   ],
+   "group": null,
+   "cents": 3200,
+   "cents_max": 3600
+  },
+  {
+   "id": 4605764427,
+   "name": "Powered by Ful",
+   "what": "For the fasting days",
+   "kind": "apparel",
+   "who": [
+    "me",
+    "friend"
+   ],
+   "when": [
+    "lent-easter",
+    "christmas",
+    "anytime"
+   ],
+   "group": null,
+   "cents": 3200,
+   "cents_max": 3600
+  },
+  {
+   "id": 4605757463,
+   "name": "Kyrie Eleison",
+   "what": "Tee",
+   "kind": "apparel",
+   "who": [
+    "me",
+    "friend"
+   ],
+   "when": [
+    "anytime",
+    "lent-easter"
+   ],
+   "group": "kyrie",
+   "cents": 3200,
+   "cents_max": 3600
+  },
+  {
+   "id": 4636360684,
+   "name": "Kyrie Eleison",
+   "what": "Long sleeve",
+   "kind": "apparel",
+   "who": [
+    "me",
+    "friend"
+   ],
+   "when": [
+    "anytime",
+    "lent-easter"
+   ],
+   "group": "kyrie",
+   "cents": 3600,
+   "cents_max": 4000
+  },
+  {
+   "id": 4612865136,
+   "name": "Take Up the Cross",
+   "what": "Mark 10:21",
+   "kind": "apparel",
+   "who": [
+    "me",
+    "friend"
+   ],
+   "when": [
+    "lent-easter",
+    "anytime"
+   ],
+   "group": null,
+   "cents": 3200,
+   "cents_max": 5600
+  },
+  {
+   "id": 4612865402,
+   "name": "King of Kings",
+   "what": "Lord of lords, Revelation 19:16",
+   "kind": "apparel",
+   "who": [
+    "me",
+    "friend"
+   ],
+   "when": [
+    "lent-easter",
+    "anytime"
+   ],
+   "group": null,
+   "cents": 3200,
+   "cents_max": 5600
+  },
+  {
+   "id": 4605758407,
+   "name": "Pray Without Ceasing",
+   "what": "1 Thessalonians 5:17",
+   "kind": "apparel",
+   "who": [
+    "me",
+    "friend"
+   ],
+   "when": [
+    "lent-easter",
+    "anytime"
+   ],
+   "group": null,
+   "cents": 3200,
+   "cents_max": 3600
+  },
+  {
+   "id": 4605759707,
+   "name": "Be Still and Know",
+   "what": "Psalm 46:10",
+   "kind": "apparel",
+   "who": [
+    "me",
+    "friend"
+   ],
+   "when": [
+    "anytime"
+   ],
+   "group": null,
+   "cents": 3200,
+   "cents_max": 3600
+  },
+  {
+   "id": 4609044264,
+   "name": "Persecuted, Not Forsaken",
+   "what": "2 Corinthians 4:9",
+   "kind": "apparel",
+   "who": [
+    "me",
+    "friend"
+   ],
+   "when": [
+    "anytime"
+   ],
+   "group": null,
+   "cents": 3200,
+   "cents_max": 5600
+  },
+  {
+   "id": 4612865498,
+   "name": "Woe Unto Them",
+   "what": "Isaiah 5:20",
+   "kind": "apparel",
+   "who": [
+    "me"
+   ],
+   "when": [
+    "anytime"
+   ],
+   "group": null,
+   "cents": 3200,
+   "cents_max": 5600
+  },
+  {
+   "id": 4604250302,
+   "name": "Nativity Fast Countdown",
+   "what": "A printable for ages 3–7",
+   "kind": "printable",
+   "who": [
+    "child"
+   ],
+   "when": [
+    "christmas"
+   ],
+   "group": null,
+   "cents": 550,
+   "cents_max": 550
+  },
+  {
+   "id": 4605127312,
+   "name": "My Coptic Alphabet",
+   "what": "32 letter cards, ages 3–8",
+   "kind": "printable",
+   "who": [
+    "child",
+    "servant"
+   ],
+   "when": [
+    "anytime"
+   ],
+   "group": null,
+   "cents": 400,
+   "cents_max": 400
+  },
+  {
+   "id": 4604232127,
+   "name": "Egyptian Arabic First Words",
+   "what": "60 picture cards, ages 2–6",
+   "kind": "printable",
+   "who": [
+    "child"
+   ],
+   "when": [
+    "anytime"
+   ],
+   "group": null,
+   "cents": 450,
+   "cents_max": 450
+  }
+ ]
+}

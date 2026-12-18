@@ -3,6 +3,8 @@
    quiet lines. Dark only, like the app and the screen. Every text colour clears 4.5:1 on a card over the navy. */
 @font-face { font-family: "NS Cinzel"; src: url("fonts/Cinzel.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
 @font-face { font-family: "NS Cormorant"; src: url("fonts/Cormorant-Italic.woff2") format("woff2"); font-weight: 300 700; font-style: italic; font-display: swap; }
+/* The name preview's Coptic letters: the app's own subset of Noto Sans Coptic (OFL, licence beside it). */
+@font-face { font-family: "NS Coptic"; src: url("fonts/NotoSansCoptic.woff2") format("woff2"); font-display: swap; }
 
 :root {
   --bg: #151a2c;
@@ -39,6 +41,7 @@ a { color: var(--gold); }
 /* Hidden by clipping, not by moving it off to one side: on a right-to-left page, a link parked far to the left
    becomes 10,000 px of sideways scroll. */
 .skip { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
 .skip:focus { width: auto; height: auto; overflow: visible; clip-path: none; inset-inline-start: 16px; top: 16px; background: var(--gold); color: var(--on-gold); padding: 8px 14px; z-index: 1; }
 
 main, footer { max-width: 960px; margin: 0 auto; padding: 0 20px; }
@@ -169,3 +172,43 @@ html[lang="ar"] .wordmark { font-size: clamp(2rem, 7vw, 3rem); }
 .feast .more h2 { font-size: 1.1rem; margin-bottom: 12px; }
 .days .day-name a { color: inherit; text-decoration-color: rgba(227, 182, 92, 0.7); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 .days .day-name a:hover { text-decoration-color: currentColor; }
+
+/* The hub's gift finder (#gifts, assets/finder.js): chips that toggle, one per row of choices, then the listings. */
+section[hidden] { display: none; }
+.finder fieldset { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
+.finder legend { font-weight: 600; color: var(--text); padding: 0; margin: 0 0 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { font: inherit; font-size: 0.95rem; color: var(--text); background: transparent; border: 1px solid var(--card-border); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+.chips button:hover { border-color: var(--gold-line); }
+.chips button[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--on-gold); font-weight: 600; }
+.narrow { margin: 0 0 18px; }
+.narrow summary { cursor: pointer; color: var(--gold); font-weight: 600; margin: 0 0 14px; }
+.narrow[open] summary { margin-bottom: 16px; }
+.narrow fieldset:last-child { margin-bottom: 0; }
+.ask { margin: 4px 0 18px; }
+.ask label, .name-side label { display: block; font-weight: 600; margin: 0 0 8px; }
+.ask-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.ask input, .name-side input { flex: 1 1 240px; min-width: 0; font: inherit; color: var(--text); background: var(--bg-deep); border: 1px solid var(--card-border); border-radius: 12px; padding: 10px 14px; }
+.ask input:focus-visible, .name-side input:focus-visible { border-color: var(--gold); outline: 2px solid var(--gold); outline-offset: 2px; }
+.ask input::placeholder, .name-side input::placeholder { color: var(--text-dim); opacity: 1; }
+.ask .note { margin: 10px 0 0; }
+.ask button { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+.ask button:disabled { opacity: 0.6; cursor: wait; }
+.finder-status { color: var(--text-mid); margin: 0 0 14px; min-height: 1.6em; }
+.finder-results { margin-bottom: 0; }
+.products .price { display: block; padding: 0 12px 12px; margin-top: -6px; color: var(--gold); font-size: 0.9rem; font-weight: 600; }
+
+/* The hub's name preview (#your-name, assets/name-preview.js): the name ornament's white circle, its navy Coptic and
+   church-red capitals (the shop's light inks, nayrouz-studio-shop merch.LIGHT), beside the box to type in. */
+.name-layout { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
+.ornament { flex: none; width: 240px; height: 240px; margin: 0 auto; border-radius: 50%; background: #fff; box-shadow: 0 0 0 6px rgba(217, 166, 74, 0.35), 0 10px 30px rgba(0, 0, 0, 0.35);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 30px; text-align: center; overflow: hidden; }
+.ornament img { width: 40px; height: 40px; margin-bottom: 8px; }
+.ornament .coptic, .ornament .caps { display: block; width: 100%; }
+.ornament .coptic span { display: block; width: 100%; white-space: nowrap; overflow: hidden; font-family: "NS Coptic", serif; color: #1b2547; line-height: 1.2; }
+.ornament .coptic span.wrap { white-space: normal; overflow-wrap: anywhere; }
+.ornament .caps { white-space: nowrap; overflow: hidden; font-family: var(--title); font-weight: 700; letter-spacing: 0.3em; color: #9b2335; margin-top: 6px; padding-left: 0.3em; }
+.name-side { flex: 1 1 280px; min-width: 0; }
+.name-side input { width: 100%; font-size: 1.1rem; }
+.name-how { color: var(--text); margin: 12px 0 0; min-height: 1.6em; }
+.name-side .note { margin: 8px 0 16px; }

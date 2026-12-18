@@ -13,8 +13,12 @@
 - the feasts-and-fasts page and the hub's season strip match scripts/church_year.py, whose dates all check out,
   and each feast's own page matches scripts/feast_pages.py
 - every page that links assets/site.css asks for the same ?v=, so one bump reaches them all
+- the gift finder's catalog has each listing once, with its picture, and nothing but printables for a child
+- the hub's privacy note, whenever its data-api names somewhere to send visitors' picks, names one of PUBLIC_HOSTS and
+  says that names and typed words are kept
 """
 
+import json
 import re
 import subprocess
 import sys
@@ -83,6 +87,45 @@ def etsy_problem(host: str, path: str) -> bool:
     return False
 
 
+def finder_problems() -> list[str]:
+    """The gift finder's catalog (scripts/catalog.py writes it; this needs no sibling repo): each listing once, with its
+    picture, and nothing but printables offered for a child (the shop's apparel and keepsakes are for adults)."""
+    path = SITE / "assets" / "finder" / "catalog.json"
+    if not path.exists():
+        return []
+    errors, seen = [], set()
+    for it in json.loads(path.read_text())["items"]:
+        lid = it["id"]
+        if lid in seen:
+            errors.append(f"catalog.json: listing {lid} twice")
+        seen.add(lid)
+        if not (SITE / "assets" / "img" / "finder" / f"{lid}.jpg").exists():
+            errors.append(f"catalog.json: listing {lid} has no assets/img/finder/{lid}.jpg")
+        if "child" in it["who"] and it["kind"] != "printable":
+            errors.append(f"catalog.json: listing {lid} ({it['kind']}) is offered for a child")
+    return errors
+
+
+def privacy_problems() -> list[str]:
+    """The hub's privacy note (#privacy) names where the finder and name preview send what visitors pick (data-api).
+    With an address set, it must be one of the studio's public hosts, and the note must say that names and what's typed
+    are kept. Nothing is sent while it's empty. CI runs after Pages has published, so this is a check to run before
+    pushing that commit, not a gate that stops one."""
+    m = re.search(r'<p id="privacy" data-api="([^"]*)">(.*?)</p>', (SITE / "index.html").read_text(), re.DOTALL)
+    if not m:
+        return ['index.html: no <p id="privacy" data-api="..."> in the footer (assets/beacon.js reads it)']
+    api, sentence = m.groups()
+    if not api:
+        return []
+    parts = urlsplit(api)
+    if parts.scheme != "https" or (parts.hostname or "") not in PUBLIC_HOSTS:
+        return [f"index.html: the privacy note's data-api {api!r} is not https on a host in PUBLIC_HOSTS"]
+    if not (re.search(r"\bnames?\b", sentence) and re.search(r"\btyped?\b", sentence)
+            and re.search(r"\b(keep|keeps|kept|store|stores|stored)\b", sentence)):
+        return ["index.html: data-api is set, but the privacy note doesn't say the names and words typed are kept"]
+    return []
+
+
 def main() -> int:
     errors: list[str] = []
     cache: dict[Path, Page] = {}
@@ -141,6 +184,8 @@ def main() -> int:
         errors.append("the church year is wrong or differs from scripts/church_year.py")
     if subprocess.run([sys.executable, str(SITE / "scripts" / "feast_pages.py"), "--check"]).returncode:
         errors.append("the feast pages are wrong or differ from scripts/feast_pages.py")
+
+    errors += finder_problems() + privacy_problems()
 
     versions = {page.relative_to(SITE): set(re.findall(r'site\.css\?v=(\d+)', page.read_text())) for page in html_files()}
     if len(set().union(*versions.values())) > 1:

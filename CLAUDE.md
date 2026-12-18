@@ -6,7 +6,7 @@ Nayrouz Studio's public website: plain static HTML and CSS, no build step, serve
 root of `main`**. A push to `main` is a deploy. The repo is **public**, so nothing private goes in it, and
 that includes this file.
 
-It serves five things at once, and none may break the others:
+It serves six things at once, and none may break the others:
 
 1. **The hub** (`index.html`): it links to the Etsy shop, the Coptic Transliterator app
    (coptic.nayrouzstudio.com) and the live-captions pilot.
@@ -42,19 +42,32 @@ It serves five things at once, and none may break the others:
    them together, and have an Arabic reader look at any new Arabic. The handout is a white print sheet, not a site
    page (its own styles, noindex), sized to print on one page of Letter or A4.
 
+6. **The gift finder and the name preview on the hub** (Dec 18 2026), two `<script type="module">` tools, each hidden
+   as written and shown once its script runs. The **gift finder** (`#gifts`, `assets/finder.js`) picks live listings
+   from `assets/finder/catalog.json` by a few chips. The **name preview** (`#your-name`, `assets/name-preview.js`)
+   writes a typed name in Coptic on a picture of the name ornament, with the app's own engine
+   (`assets/names/coptic-names.js`). Both can report what visitors pick to the studio's Worker (the private sibling
+   `nayrouz-studio-api`, through `assets/beacon.js`). **Nothing is sent while the footer note's `data-api` is empty.**
+
 Every page uses **relative URLs** (`assets/site.css`, not `/assets/site.css`): the same files are served at
 the domain root and under `/nayrouz-studio/` on github.io. The 404 page is the exception and links absolutely.
 
 ## Commands
 
 - `python3 scripts/check.py`: the checks, run by CI on push and PR. Standard library only. It covers local
-  links and assets, `#` targets, alt text and image sizes, the Etsy-address rule, no plain http, and the
-  short-link pages matching `links.py`.
+  links and assets, `#` targets, alt text and image sizes, the Etsy-address rule, no plain http, the
+  short-link pages matching `links.py`, the gift finder's catalog, and the footer's privacy note (below).
 - `python3 scripts/links.py`: rewrite the short-link pages after editing `LINKS`.
 - `python3 scripts/make-images.py`: rebuild `assets/img/` (the featured photos, favicon and og card) from
   nayrouz-studio-shop's photos and brand files. Needs Pillow. Run it after changing the featured six.
 - `python3 scripts/church_year.py`: rewrite the calendar page, the strip's data and the embed card after editing
   `DAYS`/`SEASONS`. Then `python3 scripts/feast_pages.py` for the six feast pages (its `--check` runs in `check.py`).
+- `python3 scripts/catalog.py`: rebuild the gift finder's `assets/finder/catalog.json` and its pictures
+  (`assets/img/finder/`) from nayrouz-studio-shop's newest Etsy backup. Needs Pillow and the network; `--check` (standard
+  library) compares the table with the backup and names live listings missing from it.
+- `python3 scripts/names.py`: rewrite the name preview's `assets/names/coptic-names.js` and `scripts/names-golden.json`
+  from coptic-transliterator-app at the shop's `APP_PIN`. Then `node scripts/names-parity.mjs` (CI runs it), through
+  `direnv exec ../coptic-transliterator-app` locally, since the shell's own node is too old.
 - `scripts/make-qr.py`: the app's QR code (`churches/coptic-transliterator-qr.svg`/`.png`). Needs `segno`; the
   docstring gives the two-line scratch venv.
 - `python3 scripts/make-calendar-card.py`: the year's calendar as a 4:5 post picture in `posts/`, its dates taken
@@ -113,3 +126,24 @@ the domain root and under `/nayrouz-studio/` on github.io. The 404 page is the e
 - **The strip picks its season in the visitor's browser**, from their own date, so it changes with no deploy.
   Without script it shows the static calendar link. Season shop buttons use the shop's section ids, through
   `nayrouzstudio.etsy.com` like every Etsy link.
+- **The gift finder offers what `scripts/catalog.py`'s `FINDER` table says, written by hand**: a short name and line,
+  who it suits and the occasion. Its docstring holds the rules: live listings only, `child` gets printables alone
+  (apparel and keepsakes are for adults, the shop's rule, and `check.py` enforces it), no keepsake line names a saint,
+  and the page builds every Etsy link from a listing id. A new listing gets a row when it goes live; `--check` names
+  the ones without. Re-run the script after a shop backup so prices and pictures follow Etsy.
+- **The name preview spells with the app's code, never its own.** `scripts/names.py` copies names.ts at the commit the
+  shop's keepsake orders print with (`APP_PIN` in nayrouz-studio-shop's name-orders.yml), so the preview and the printed
+  ornament agree. After the shop bumps `APP_PIN`, re-run it. Never edit the module, never show a name list entry's
+  `for` (no keepsake names a saint), and keep the ornament's limits in step with the shop's keepsakes (30 characters,
+  two words on the ornament, three on the print).
+- **Visitors' picks go to the Worker only once the footer says so.** `<p id="privacy" data-api="">` is the one place
+  the Worker's address goes. `check.py` fails a non-empty `data-api` unless it is https on a host in `PUBLIC_HOSTS`
+  (add the Worker's own subdomain in that commit) and the note says names and typed words are kept.
+  **Run `check.py` before pushing that commit:** Pages publishes `main` as it lands, and CI runs beside it, so CI
+  reports a bad note after it is live rather than stopping it. What the Worker keeps is in nayrouz-studio-api's
+  README; the note must stay true to it. The question box carries its own line saying a language model reads it and
+  what is kept, and the name preview sends one word (the given name's spelling key) when the visitor leaves the box or
+  taps to order. No model's words ever reach the page: the typed question gets back listing ids only.
+- **The name preview shows the order buttons only for a name the shop would print without holding it.** Its rules
+  (`MAX_CHARS`, the word limits, letters-only `NAME_CHARS`, the `STOP` words) copy nayrouz-studio-shop's
+  `name_orders.hold_reason`: change them there first, then here.

@@ -5,6 +5,8 @@ https://nayrouzstudio.com (since Dec 2, 2026; the old https://shehatam-dev.githu
 
 - `index.html`: the hub. The shop (featured Etsy listings and its collections), the Coptic Transliterator
   app, and the live-captions pilot.
+- On the hub, the **gift finder** (`assets/finder.js`, its catalog from `scripts/catalog.py`) and the **name preview**
+  (`assets/name-preview.js`, the Coptic Transliterator app's own spelling engine copied by `scripts/names.py`).
 - `churches/`: For Churches, in English and Arabic (`churches/ar/`): the captions pilot, the app's printable
   handout (`churches/handout/`) and QR code, the calendar card for church websites (`coptic-calendar/embed/`),
   and the printables for a whole Sunday school.

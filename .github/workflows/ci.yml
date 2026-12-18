@@ -19,3 +19,9 @@ jobs:
           persist-credentials: false
       # The runner's own python3, standard library only: links, images, alt text, the Etsy-address rule, the short-link pages.
       - run: python3 scripts/check.py
+      # The name preview's engine (assets/names/coptic-names.js, from scripts/names.py) against the app's parity corpus
+      # at the same commit: node 24, no packages.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node scripts/names-parity.mjs
