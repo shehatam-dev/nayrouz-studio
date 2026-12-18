@@ -149,7 +149,11 @@ if (API && form) {
     try {
       const { ids } = await ask('/find', { q, sel: { ...sel } }); // the box's maxlength keeps it to 200
       const byId = new Map(items.map((it) => [it.id, it]));
-      const list = (Array.isArray(ids) ? ids : []).map((id) => byId.get(id)).filter(Boolean).slice(0, MAX);
+      // One listing per design, as the chips show them (the model may offer a tee and its hoodie both).
+      const groups = new Set();
+      const list = (Array.isArray(ids) ? ids : []).map((id) => byId.get(id)).filter(Boolean)
+        .filter((it) => !it.group || (!groups.has(it.group) && groups.add(it.group)))
+        .slice(0, MAX);
       shownBy = 'ask';
       show(list, list.length ? 'Here’s what fits best.' : 'We don’t have that yet. Tell us what you were looking for at hello@nayrouzstudio.com.');
     } catch (err) {

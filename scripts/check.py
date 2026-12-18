@@ -28,7 +28,7 @@ from urllib.parse import urlsplit
 
 SITE = Path(__file__).resolve().parent.parent
 DOMAIN = "nayrouzstudio.com"
-PUBLIC_HOSTS = {DOMAIN, f"www.{DOMAIN}", f"coptic.{DOMAIN}"}
+PUBLIC_HOSTS = {DOMAIN, f"www.{DOMAIN}", f"coptic.{DOMAIN}", f"api.{DOMAIN}"}  # api: the studio's Worker (Dec 18 2026)
 ETSY_SHOP_HOST = "nayrouzstudio.etsy.com"
 ETSY_OWN_PAGES = ("/legal/", "/help/")  # Etsy's policies, linked from the privacy page
 SKIP_DIRS = {".git", "posts", "node_modules"}

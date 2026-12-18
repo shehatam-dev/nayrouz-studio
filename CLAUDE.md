@@ -47,7 +47,8 @@ It serves six things at once, and none may break the others:
    from `assets/finder/catalog.json` by a few chips. The **name preview** (`#your-name`, `assets/name-preview.js`)
    writes a typed name in Coptic on a picture of the name ornament, with the app's own engine
    (`assets/names/coptic-names.js`). Both can report what visitors pick to the studio's Worker (the private sibling
-   `nayrouz-studio-api`, through `assets/beacon.js`). **Nothing is sent while the footer note's `data-api` is empty.**
+   `nayrouz-studio-api`, through `assets/beacon.js`), live at `data-api` since Dec 18 2026. **Nothing is sent while the
+   footer note's `data-api` is empty**, so emptying it (and only it) switches the collection off.
 
 Every page uses **relative URLs** (`assets/site.css`, not `/assets/site.css`): the same files are served at
 the domain root and under `/nayrouz-studio/` on github.io. The 404 page is the exception and links absolutely.
