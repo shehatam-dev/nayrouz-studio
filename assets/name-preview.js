@@ -4,6 +4,7 @@
 // printed ornament agree. Nothing here spells a name itself, and no saint is named: the list's `for` is never shown.
 import { hasOtherScript, looseKey, nameInCoptic } from './names/coptic-names.js';
 import { log } from './beacon.js';
+import { prepareCard, shareCard } from './name-card.js';
 
 // The keepsakes' own rules, so the order buttons show only for a name the shop would print without holding it
 // (nayrouz-studio-shop scripts/name_orders.py hold_reason, MAX_CHARS and STOP; printables/keepsakes.py max_words).
@@ -30,6 +31,9 @@ const how = root.querySelector('.name-how');
 const spoken = root.querySelector('.name-spoken');
 const ornamentLink = root.querySelector('[data-keepsake="ornament"]');
 const printLink = root.querySelector('[data-keepsake="print"]');
+const shareButton = root.querySelector('.share-card');
+const SHARE_LABEL = shareButton.textContent;
+let shareTimer = 0;
 const logged = new Set();
 let speakTimer = 0;
 
@@ -93,6 +97,9 @@ function render() {
   const prints = Boolean(typed) && !note;
   ornamentLink.hidden = Boolean(typed) && !(prints && words <= ORNAMENT_WORDS);
   printLink.hidden = Boolean(typed) && !prints;
+  // The family card is for a name the visitor typed and the shop would print: nothing to send for the example.
+  shareButton.hidden = !prints;
+  if (prints) prepareCard().catch(() => {});
   return prints ? parts : null;
 }
 
@@ -118,6 +125,27 @@ root.querySelectorAll('[data-keepsake]').forEach((a) => a.addEventListener('clic
   logName();
   log({ t: 'click', id: Number(a.dataset.id), from: 'name' });
 }));
+
+// "Send this to the family": the card (assets/name-card.js), and a beacon saying whether it was shared or downloaded.
+shareButton.addEventListener('click', async () => {
+  const parts = render();
+  if (!parts) return;
+  logName();
+  const sound = parts.filter((p) => !p.entry).length;
+  clearTimeout(shareTimer);
+  shareButton.textContent = SHARE_LABEL;
+  shareButton.disabled = true;
+  const outcome = await shareCard(parts.map((p) => p.coptic).join(' '), parts.map((p) => p.input).join(' '),
+    sound === 0 ? 'none' : sound === parts.length ? 'all' : 'some');
+  shareButton.disabled = false;
+  const said = outcome === 'downloaded' ? 'Saved: send it from your photos' : outcome === 'failed' ? 'That didn’t work this time' : '';
+  if (said) {
+    shareButton.textContent = said;
+    spoken.textContent = said;
+    shareTimer = setTimeout(() => { shareButton.textContent = SHARE_LABEL; }, 4000);
+  }
+  if (outcome === 'shared' || outcome === 'downloaded') log({ t: 'share', how: outcome });
+});
 
 root.hidden = false;
 render();

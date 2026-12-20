@@ -22,7 +22,7 @@
 <link rel="icon" type="image/png" href="../assets/img/favicon.png">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=8">
+<link rel="stylesheet" href="../assets/site.css?v=9">
 <!-- Cloudflare Web Analytics: counts visits with no cookies and nothing that identifies a visitor. Its token is
      public (it only says which site a count belongs to). On the visitor pages only: the short links move on at
      once, and the Meta policy pages aren't for visitors. -->
@@ -148,6 +148,45 @@
       <div class="actions">
         <a class="btn btn-gold" href="https://nayrouzstudio.etsy.com/?section_id=61634295">See the servants' shirts</a>
       </div>
+      <!-- The order request: posts to the studio's Worker (nayrouz-studio-api /parish), which emails it to the studio's inbox
+           with Reply-To set to the sender, and keeps only an anonymous count. Without script it is a plain form post, and
+           the Worker answers with churches/sent/. assets/parish.js sends it in place and falls back to an email. Its
+           design and garment values are the Worker's (src/parish.js): change them together. English only until an Arabic
+           reader has looked at an Arabic version (CLAUDE.md). -->
+      <h3 id="order-title">Ordering for your whole team?</h3>
+      <p>Tell us your church, roughly how many shirts and when you need them, and we'll write back to you about your order.</p>
+      <form class="parish-form" action="https://api.nayrouzstudio.com/parish" method="post" aria-labelledby="order-title">
+        <div class="field-row">
+          <label>Your church <input name="church" required maxlength="120" autocomplete="organization"></label>
+          <label>City and state <span class="optional">(optional)</span> <input name="city" maxlength="80" autocomplete="address-level2"></label>
+        </div>
+        <div class="field-row">
+          <label>Your name <input name="name" required maxlength="80" autocomplete="name"></label>
+          <label>Your email <input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+        </div>
+        <fieldset>
+          <legend>Which design?</legend>
+          <label class="choice"><input type="radio" name="design" value="servant" checked> Sunday School Servant</label>
+          <label class="choice"><input type="radio" name="design" value="seal"> The servant seal</label>
+          <label class="choice"><input type="radio" name="design" value="unsure"> Not sure yet</label>
+        </fieldset>
+        <fieldset>
+          <legend>Which garments? <span class="optional">(adult sizes)</span></legend>
+          <label class="choice"><input type="checkbox" name="garments" value="tee"> Tee</label>
+          <label class="choice"><input type="checkbox" name="garments" value="longsleeve"> Long sleeve</label>
+          <label class="choice"><input type="checkbox" name="garments" value="crewneck"> Crewneck sweatshirt</label>
+          <label class="choice"><input type="checkbox" name="garments" value="hoodie"> Hoodie</label>
+        </fieldset>
+        <div class="field-row">
+          <label>About how many shirts? <input name="quantity" type="number" min="1" max="2000" required inputmode="numeric"></label>
+          <label>Needed by <span class="optional">(optional)</span> <input name="needed_by" type="date"></label>
+        </div>
+        <label>Anything else, like your church's name as it should be printed? <span class="optional">(optional)</span> <textarea name="notes" maxlength="1000" rows="3"></textarea></label>
+        <label class="hp" aria-hidden="true">Leave this empty <input name="hp_note" tabindex="-1" autocomplete="off"></label>
+        <p class="note">This goes only to our inbox, and we use it only to answer you.</p>
+        <button type="submit" class="btn btn-gold">Send the request</button>
+        <p class="parish-status" role="status" tabindex="-1"></p>
+      </form>
     </div>
   </section>
 </main>
@@ -163,8 +202,9 @@
     <li><a href="mailto:hello@nayrouzstudio.com">hello@nayrouzstudio.com</a></li>
   </ul>
   <p>Why Nayrouz? It's the Coptic New Year, the feast in September that opens the Church's calendar.</p>
-  <p>We count visits with Cloudflare Web Analytics, which uses no cookies and nothing that identifies you.</p>
+  <p>We count visits with Cloudflare Web Analytics, which uses no cookies and nothing that identifies you. The shirt order form sends what you write to our inbox. For a year the site keeps one anonymous line per request: the design, the garments, a size range, the month it's needed and the country, never your name, church or email.</p>
 </footer>
+<script type="module" src="../assets/parish.js"></script>
 <!-- Copy buttons: hidden as written, shown only where the clipboard can be written, so a button never does nothing. -->
 <script>
 (function () {

@@ -39,7 +39,8 @@ It serves six things at once, and none may break the others:
    parish can use (the captions pilot, the app with a handout and bulletin text, the calendar card, the
    printables for more than one class, the servants' shirts). It offers no "church licence" as a product: the
    listings say "Teaching more than one class? Message us", and the page says the same. The English and Arabic pages say the same things: change
-   them together, and have an Arabic reader look at any new Arabic. The handout is a white print sheet, not a site
+   them together, and have an Arabic reader look at any new Arabic. (One exception, on purpose: the shirt order
+   request form is on the English page only, below.) The handout is a white print sheet, not a site
    page (its own styles, noindex), sized to print on one page of Letter or A4.
 
 6. **The gift finder and the name preview on the hub** (Dec 18 2026), two `<script type="module">` tools, each hidden
@@ -132,6 +133,18 @@ the domain root and under `/nayrouz-studio/` on github.io. The 404 page is the e
   (apparel and keepsakes are for adults, the shop's rule, and `check.py` enforces it), no keepsake line names a saint,
   and the page builds every Etsy link from a listing id. A new listing gets a row when it goes live; `--check` names
   the ones without. Re-run the script after a shop backup so prices and pictures follow Etsy.
+- **The name preview's family card** (`assets/name-card.js`) is the app's share card (its `shareCard.ts`) ported, with
+  the same layout, colours, fonts and cross, pointing at nayrouzstudio.com. It shows only for a name the shop would
+  print. A change to the app's card is worth carrying over.
+- **The shirt order request on churches/** (`#servants`, `assets/parish.js`) posts to the Worker's `/parish`, which emails
+  it to the studio's inbox with Reply-To the sender, and keeps one anonymous row per request (design, garments, size
+  band, month needed, country; never the church, name or email). The footer there says exactly that: keep it true.
+  Its hidden spam field is `hp_note`, a name no browser autofills (a field called `website` can be, and the request
+  would be thanked and silently dropped).
+  Without script it's a plain form post, answered by `churches/sent/` (noindex, out of the sitemap). It promises no
+  price, date or reply time: those are the owner's. **It is on the English page only, on purpose, until an Arabic
+  reader has checked an Arabic version** (the one place the two pages differ). The Arabic page still offers the
+  shirts through the Etsy button.
 - **The name preview spells with the app's code, never its own.** `scripts/names.py` copies names.ts at the commit the
   shop's keepsake orders print with (`APP_PIN` in nayrouz-studio-shop's name-orders.yml), so the preview and the printed
   ornament agree. After the shop bumps `APP_PIN`, re-run it. Never edit the module, never show a name list entry's

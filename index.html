@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Bump ?v= after changing site.css: GitHub Pages lets browsers cache it for 10 minutes. -->
-<link rel="stylesheet" href="assets/site.css?v=8">
+<link rel="stylesheet" href="assets/site.css?v=9">
 <!-- Cloudflare Web Analytics: counts visits with no cookies and nothing that identifies a visitor. Its token is
      public (it only says which site a count belongs to). On the hub and the calendar only: the short links
      move on at once, and the Meta policy pages aren't for visitors. -->
@@ -313,6 +313,7 @@
           <div class="actions">
             <a class="btn btn-gold" data-keepsake="ornament" data-id="4628041708" href="https://nayrouzstudio.etsy.com/listing/4628041708">Order the ornament</a>
             <a class="btn btn-line" data-keepsake="print" data-id="4628030819" href="https://nayrouzstudio.etsy.com/listing/4628030819">Or the 8×10 print</a>
+            <button type="button" class="btn btn-line share-card" hidden>Send this to the family</button>
           </div>
         </div>
       </div>
@@ -359,7 +360,7 @@
   <p>Why Nayrouz? It's the Coptic New Year, the feast in September that opens the Church's calendar.</p>
   <!-- data-api: the studio's Worker, where the gift finder and the name preview send what is picked and typed (assets/beacon.js).
        Set it in the same edit as this sentence, which must then say so: scripts/check.py holds the two together. -->
-  <p id="privacy" data-api="https://api.nayrouzstudio.com">We count visits with Cloudflare Web Analytics, which uses no cookies and nothing that identifies you. The gift finder and the name preview keep what you pick in them, the first names you try and the words you type, for a year, to learn what people look for: with no cookies, and nothing that says who you are.</p>
+  <p id="privacy" data-api="https://api.nayrouzstudio.com">We count visits with Cloudflare Web Analytics, which uses no cookies and nothing that identifies you. The gift finder and the name preview keep what you pick in them, the first names you try, the words you type and whether you share a name card, for a year, to learn what people look for: with no cookies, and nothing that says who you are.</p>
 </footer>
 <script type="module" src="assets/finder.js"></script>
 <script type="module" src="assets/name-preview.js"></script>
