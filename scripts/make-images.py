@@ -10,7 +10,8 @@
   soft shadow kept as grey, shows at once.
 - assets/img/favicon.png: the app's favicon (the gold cross, thickened for small sizes), at 48 px.
 - assets/img/app-our-father.webp is not made here: it is the app itself, coptic.nayrouzstudio.com/library/raising-of-incense/
-  our-father on a 390 px phone at 2x, cut to its top 1,400 px. Take it again when the app's look changes.
+  our-father on a 390 px phone at 2x, cut to its top 1,900 px (the frame on the home page needs 1,886 at its narrowest). Take
+  it again when the app's look changes.
 - assets/img/og.png (1200x630): the card WhatsApp, Messages, Facebook and Instagram show for a shared link.
   The shop's Etsy icon (the gold-outlined cross on the navy), the name in Cinzel, the line under it in
   Cormorant italic: the same marks and faces as the Etsy banner and the app.
