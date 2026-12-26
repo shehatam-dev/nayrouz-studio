@@ -37,7 +37,7 @@ It serves six things at once, and none may break the others:
    `google8dad249e5de990fa.html` is Google Search Console's ownership file (Dec 12 2026); deleting it un-verifies the
    site. The Coptic Transliterator app serves the same file for its own property.
 5. **For churches** (`churches/`, Arabic at `churches/ar/`, the printable `churches/handout/`), Dec 12 2026: what a
-   parish can use (the captions pilot, the app with a handout and bulletin text, the calendar card, the
+   parish can use (the live translation pilot, the app with a handout and bulletin text, the calendar card, the
    printables for more than one class, the servants' shirts). It offers no "church licence" as a product: the
    listings say "Teaching more than one class? Message us", and the page says the same. The English and Arabic pages say the same things: change
    them together, and have an Arabic reader look at any new Arabic. (One exception, on purpose: the shirt order
@@ -64,6 +64,7 @@ the domain root and under `/nayrouz-studio/` on github.io. The 404 page is the e
 - `python3 scripts/links.py`: rewrite the short-link pages after editing `LINKS`.
 - `python3 scripts/frame.py`: rewrite the bar and footer of the pages in `churches/`, after editing them there. The calendar
   and feast pages take theirs from it too, so run `church_year.py` and `feast_pages.py` after it. The home page has its own.
+  Every page's folded menu is `assets/menu.js`; the For Churches phone and copy buttons are `assets/churches.js`.
 - `uv run --with pillow --with numpy --with scipy python scripts/make-images.py --shop`: rebuild the featured photos from
   nayrouz-studio-shop's, cutting out the ones on white. Without `--shop` it makes the favicon and og card too.
 - `uv run --with fonttools --with brotli python scripts/fonts.py`: rebuild the site's fonts (El Messiri and NS Sans, and their
@@ -92,8 +93,8 @@ the domain root and under `/nayrouz-studio/` on github.io. The 404 page is the e
 - **One look** (`assets/studio.css`, Dec 25 2026, the owner's choice from a mock-up): the dyes of Coptic cloth, indigo, madder,
   weld and teal, on plain linen, with El Messiri titles. An inner page opens on linen or on a dye (`data-dye` on `<html>`),
   with a woven border under a dyed top; a feast's page takes its season's dye, as on the ring. Those season colours are the
-  studio's own: never call them the Church's. Cinzel and Cormorant stay only in the name ornament and on the printed
-  handout, which is a white sheet with its own styles. The app's `scripts/make-icons.py` makes the icons and `cross.svg`;
+  studio's own: never call them the Church's. Cinzel and Cormorant stay only in the name ornament, the name
+  card people share and the printed handout, which is a white sheet with its own styles. The app's `scripts/make-icons.py` makes the icons and `cross.svg`;
   copy them here after it changes them.
 - **`studio.css` has a `?v=`** (Pages lets browsers cache it): by hand in `index.html` and the three pages in `churches/`,
   then run `church_year.py` and `feast_pages.py`, which copy the number from `index.html`. `check.py` fails if two differ.

@@ -8,7 +8,7 @@ https://nayrouzstudio.com (since Dec 2, 2026; the old https://shehatam-dev.githu
   `assets/studio.css` (Dec 2026), is every page's; the inner pages' bar and footer come from `scripts/frame.py`.
 - On it, the **gift finder** (`assets/finder.js`, its catalog from `scripts/catalog.py`) and the **name preview**
   (`assets/name-preview.js`, the Coptic Transliterator app's own spelling engine copied by `scripts/names.py`).
-- `churches/`: For Churches, in English and Arabic (`churches/ar/`): the captions pilot, the app's printable
+- `churches/`: For Churches, in English and Arabic (`churches/ar/`): the live sermon translation pilot, the app's printable
   handout (`churches/handout/`) and QR code, the calendar card for church websites (`coptic-calendar/embed/`),
   and the printables for a whole Sunday school.
 - `coptic-calendar/`: the year's feasts and fasts, the card other churches embed, and the JSON the app copies, all

@@ -64,7 +64,7 @@ button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
 /* The focus ring sits outside its button, on whatever is behind it, so its colour goes with the field, never the button. */
 :root { --focus: var(--indigo); }
-.bar, .hero { --focus: var(--ink); }
+.bar, .hero, .top { --focus: var(--ink); }
 .dye-teal, .dye-night, .dye-indigo, .foot { --focus: #f0c868; }
 .menu nav, .leaf, .tool { --focus: var(--indigo); }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
@@ -330,6 +330,7 @@ h1 { font-size: clamp(2.7rem, 5.6vw, 5.1rem); line-height: 1.04; letter-spacing:
 .foot-links ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0 28px; font-weight: 500; }
 .foot-links a { display: block; padding: 10px 0; text-decoration: none; }
 .foot-links li:last-child { grid-column: 1 / -1; }
+@media (min-width: 600px) { .foot-links li:last-child { grid-column: auto / span 2; } }
 #privacy, .fine { padding-block-start: 24px; padding-inline-end: max(0px, 100% - 72em); border-top: 1px solid #4a5486; color: #cdd1e4; font-size: 0.92rem; }
 
 /* ---- The inner pages ---- */
@@ -388,25 +389,27 @@ h3 { font-size: clamp(1.5rem, 2.2vw, 1.9rem); line-height: 1.2; }
 
 /* For Churches. */
 .opening .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 44px 64px; align-items: center; padding-block: clamp(18px, 3vw, 52px) var(--room); }
-@media (min-width: 1000px) { .opening .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); } }
+@media (min-width: 1200px) { .opening .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); } }
 .opening .tag { font-size: 1.15rem; color: var(--indigo); }
 .opening h1, .opening .tagline { color: var(--indigo); }
 .demo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px 22px; align-items: end; }
 @media (min-width: 720px) { .demo { grid-template-columns: minmax(0, 1fr) 248px; } }
 .demo figcaption { padding-top: 14px; font-weight: 600; text-align: center; }
-.demo .screen { min-height: 420px; padding: clamp(20px, 2.4vw, 34px); display: flex; flex-direction: column; justify-content: center; color: #fff; }
+.demo .screen { min-height: 360px; padding: clamp(20px, 2.4vw, 34px); display: flex; flex-direction: column; justify-content: center; color: #fff; }
 .demo .screen > .label:first-child { margin: 0; padding: 0; border: 0; }
 .demo .screen .arabic { font-size: clamp(1.6rem, 2.7vw, 2.5rem); }
 .demo .screen .english { font-size: clamp(1.35rem, 2.1vw, 1.95rem); }
 .hand { width: 248px; justify-self: center; }
-.handset { height: 470px; padding: 18px 12px; border: 8px solid #2b3050; border-radius: 30px; background: var(--night); color: #fff; display: flex; flex-direction: column; justify-content: space-between; }
+.handset { height: 430px; padding: 18px 12px; border: 8px solid #2b3050; border-radius: 30px; background: var(--night); color: #fff; display: flex; flex-direction: column; justify-content: space-between; }
 .picks { display: flex; gap: 4px; }
 .picks button { flex: 1 1 auto; min-height: 44px; padding: 0 6px; border: 0; border-radius: 6px; background: #2b3050; color: #fff; font-size: 14px; font-weight: 600; line-height: 1.2; --focus: #f0c868; }
 .picks button[aria-pressed="true"] { background: var(--weld); color: var(--indigo); }
 .lines { margin-top: auto; padding: 0 4px 6px; display: grid; gap: 16px; font-size: 21px; line-height: 1.45; }
 .lines .english { color: #f0c868; }
 .hand[data-shows="en"] .lines .arabic, .hand[data-shows="ar"] .lines .english { display: none; }
-.steps { display: grid; gap: 32px 48px; margin-top: 18px; }
+.steps { display: grid; gap: 32px 48px; margin-top: 18px; counter-reset: step; }
+.steps li { counter-increment: step; }
+.steps h3::before { content: counter(step) ". "; }
 @media (min-width: 800px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .steps li { border-top: 2px solid currentColor; padding-top: 18px; display: grid; gap: 8px; align-content: start; }
 .offers .wrap { display: grid; gap: 36px; }
@@ -414,6 +417,10 @@ h3 { font-size: clamp(1.5rem, 2.2vw, 1.9rem); line-height: 1.2; }
 .offers .about { display: block; }
 .offers .about > span { display: block; }
 .offers .pic { position: relative; }
+/* The tee's tile stops above the sample church's name: the photo says it is an example lower down, out of the tile. */
+.offers .pic.tee img { width: 107.5%; height: 107.5%; max-width: none; margin-inline: -3.75%; object-position: 50% 0; }
+.worn { display: none; }
+@media (min-width: 900px) { .worn { display: block; margin-top: 18px; padding: 0 24px; border-radius: 6px; background: #23462f; overflow: hidden; } .worn img { display: block; width: min(100%, 440px); height: auto; margin: 0 auto; } }
 .offers .pic.qr { display: grid; place-items: center; }
 .offers .pic.qr img { width: 58%; height: auto; border-radius: 6px; }
 .offers .pic.ringed img { width: 84%; height: 84%; margin: 8%; object-fit: contain; }
@@ -424,6 +431,7 @@ h3 { font-size: clamp(1.5rem, 2.2vw, 1.9rem); line-height: 1.2; }
 @media (max-width: 559px) { .share { grid-template-columns: minmax(0, 1fr); } }
 .copy-label { font-weight: 600; }
 .copybox { padding: 16px 18px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--text); font-size: 0.97rem; }
+.note code { white-space: nowrap; }
 .copybox pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88rem; }
 .copy { min-height: 44px; margin-top: 12px; padding: 0 18px; border: 1.5px solid var(--indigo); border-radius: 6px; background: transparent; color: var(--indigo); font-weight: 600; }

@@ -79,7 +79,10 @@ class Feast:
     def dye(self) -> str:
         """The page's colour: its feast's season's, as on the home page's ring."""
         date = next(d.date for d in cy.DAYS if cy.PAGES.get(d.name) == self.slug)
-        return next((s.dye for s in cy.SEASONS if s.start <= date <= s.end), cy.DYES[0])
+        dye = next((s.dye for s in cy.SEASONS if s.start <= date <= s.end), None)
+        if dye is None:
+            raise SystemExit(f"feast_pages.py: {self.slug} ({date}) falls in none of church_year's seasons, so it has no colour")
+        return dye
 
 
 def day(name: str) -> dt.date:

@@ -73,10 +73,12 @@ def bar(up: str, links: tuple[tuple[str, str], ...] | None = None, here: str = "
 </header>"""
 
 
-def foot(up: str, ar: bool = False, note: str = "") -> str:
+def foot(up: str, ar: bool = False, note: str = "", visits: bool = True) -> str:
+    """`note` follows the line on visits; `visits` is False on a page that carries no Cloudflare script, so counts none."""
     words = (("متجر Etsy", "Coptic Transliterator", "الأعياد والأصوام القبطية", "Instagram", "Facebook") if ar else
              ("Etsy shop", "Coptic Transliterator", "Coptic feasts and fasts", "Instagram", "Facebook"))
     churches = "" if ar else f'\n          <li><a href="{up}churches/">For churches</a></li>'
+    fine = f'    <p class="fine">{VISITS_AR if ar else VISITS}{note}</p>\n' if visits else ""
     return f"""<footer class="foot">
   <div class="wrap">
     <div class="foot-top">
@@ -93,8 +95,7 @@ def foot(up: str, ar: bool = False, note: str = "") -> str:
         </ul>
       </nav>
     </div>
-    <p class="fine">{VISITS_AR if ar else VISITS}{note}</p>
-  </div>
+{fine}  </div>
 </footer>
 <script type="module" src="{up}assets/menu.js"></script>"""
 
@@ -108,7 +109,7 @@ PAGES = {
         bar("../../", CHURCHES_AR, other='<a href="../" hreflang="en" lang="en" dir="ltr">English</a>',
             words=(f'{LINES}<span class="sr-only">في هذه الصفحة</span>', "في هذه الصفحة"), home="الصفحة الرئيسية لـ Nayrouz Studio"),
         foot("../../", ar=True)),
-    "churches/sent/index.html": (bar("../../", here="churches/"), foot("../../")),
+    "churches/sent/index.html": (bar("../../"), foot("../../", visits=False)),
 }
 
 

@@ -284,10 +284,10 @@ def main() -> int:
 
     errors += finder_problems() + home_problems() + privacy_problems()
 
-    versions = {page.relative_to(SITE): set(re.findall(r'studio\.css\?v=(\d+)', page.read_text())) for page in html_files()}
+    versions = {page.relative_to(SITE): set(re.findall(r'studio\.css(?:\?v=(\d+))?"', page.read_text())) for page in html_files()}
     if len(set().union(*versions.values())) > 1:
         errors.append("pages ask for different studio.css versions: " + ", ".join(
-            f"{rel} v{'/'.join(sorted(v))}" for rel, v in versions.items() if v))
+            f"{rel} v{'/'.join(sorted(v)) or 'none'}" for rel, v in versions.items() if v))
 
     for e in errors:
         print("FAIL", e)
