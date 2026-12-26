@@ -3,9 +3,10 @@
 Nayrouz Studio's public site, served by GitHub Pages from `main` (every push deploys) at
 https://nayrouzstudio.com (since Dec 2, 2026; the old https://shehatam-dev.github.io/nayrouz-studio/ URLs redirect there).
 
-- `index.html`: the hub. The shop (featured Etsy listings and its collections), the Coptic Transliterator
-  app, and the live-captions pilot.
-- On the hub, the **gift finder** (`assets/finder.js`, its catalog from `scripts/catalog.py`) and the **name preview**
+- `index.html`: the home page. A ring of the Church's year turned to today (`assets/year.js`), the shop, and the studio's
+  three tools: a name in Coptic, the Coptic Transliterator app and live sermon translation. Its look is
+  `assets/studio.css` (Dec 2026); the other pages still use `assets/site.css`.
+- On it, the **gift finder** (`assets/finder.js`, its catalog from `scripts/catalog.py`) and the **name preview**
   (`assets/name-preview.js`, the Coptic Transliterator app's own spelling engine copied by `scripts/names.py`).
 - `churches/`: For Churches, in English and Arabic (`churches/ar/`): the captions pilot, the app's printable
   handout (`churches/handout/`) and QR code, the calendar card for church websites (`coptic-calendar/embed/`),
@@ -23,4 +24,5 @@ https://nayrouzstudio.com (since Dec 2, 2026; the old https://shehatam-dev.githu
   post's picture from a public URL, and these files are that URL. Each is referenced by a `posts/<slug>.toml`
   in nayrouz-studio-shop. Never replace a picture in place once its post is up; add a new file.
 
-Checks: `python3 scripts/check.py` (CI runs it). Pictures: `python3 scripts/make-images.py`.
+Checks: `python3 scripts/check.py` and `node --test scripts/church-year.test.mjs` (CI runs both). Pictures:
+`scripts/make-images.py`. Fonts: `scripts/fonts.py`. Each script's docstring says how to run it.

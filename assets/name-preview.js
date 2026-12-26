@@ -1,5 +1,5 @@
-// The hub's name preview (#your-name): a name typed in English letters, written in Coptic on a picture of the name
-// ornament, with links to order it. The spelling is the Coptic Transliterator app's own engine at the commit the
+// The home page's name preview (#your-name): a name typed in English letters, written large in Coptic and on a picture of
+// the name ornament, with links to order it. The spelling is the Coptic Transliterator app's own engine at the commit the
 // shop's keepsake orders print with (assets/names/coptic-names.js, from scripts/names.py), so the preview and the
 // printed ornament agree. Nothing here spells a name itself, and no saint is named: the list's `for` is never shown.
 import { hasOtherScript, looseKey, nameInCoptic } from './names/coptic-names.js';
@@ -24,6 +24,7 @@ const EXAMPLE = 'Mariam';
 
 const root = document.getElementById('your-name');
 const input = root.querySelector('#name-input');
+const big = root.querySelector('.name-big');
 const coptic = root.querySelector('.ornament .coptic');
 const caps = root.querySelector('.ornament .caps');
 const ornament = root.querySelector('.ornament');
@@ -48,24 +49,52 @@ function source(part) {
 
 // Why the shop would hold this name instead of printing it, or '' if it would print it as typed.
 function holdNote(text, words) {
-  if (hasOtherScript(text)) return 'Type the name in English letters, and we’ll write it in Coptic.';
-  if (!NAME_CHARS.test(text) || text.normalize('NFKC') !== text || /\p{M}/u.test(text)) return 'Letters only, please: we print the name just as it’s typed, so leave out numbers and other marks.';
-  if (!words) return 'Type a name in letters, and we’ll write it in Coptic.';
-  if (text.length > MAX_CHARS || words > PRINT_WORDS) return 'That’s longer than our keepsakes take: up to three words and 30 characters.';
+  if (hasOtherScript(text)) return "Type the name in English letters, and we'll write it in Coptic.";
+  if (!NAME_CHARS.test(text) || text.normalize('NFKC') !== text || /\p{M}/u.test(text)) return "Letters only, please: we print the name just as it's typed, so leave out numbers and other marks.";
+  if (!words) return "Type a name in letters, and we'll write it in Coptic.";
+  if (text.length > MAX_CHARS || words > PRINT_WORDS) return "That's longer than our keepsakes take: up to three words and 30 characters.";
   if (text.split(/[\s-]+/).some((w) => STOP.has(w.toLowerCase()))) return 'Just the name, please: the box on Etsy takes the name to print and nothing else.';
   return '';
 }
 
-// Shrinks a line until it fits the circle, as the print file's own fit does; a very long word then wraps.
-function fit(el, start) {
-  el.classList.remove('wrap');
-  el.style.fontSize = start + 'px';
-  let size = start;
-  while (el.scrollWidth > el.clientWidth && size > 12) {
-    size -= 2;
-    el.style.fontSize = size + 'px';
-  }
-  if (el.scrollWidth > el.clientWidth) el.classList.add('wrap');
+// What one word's spelling rests on, as a sentence of its own; two or three words get "Mary: ..." each.
+const ALONE = {
+  'the Church’s spelling': "This is the Church's spelling.",
+  'from the Greek': 'This one is spelled from the Greek.',
+  'spelled by sound': 'This one is spelled by sound.',
+};
+const sources = (parts) => (parts.length === 1 ? ALONE[source(parts[0])] : parts.map((p) => `${p.input}: ${source(p)}.`).join(' '));
+
+// Shrinks a line from its full size (studio.css) until it fits its box, as the print file's own fit does; on the ornament
+// a very long word then wraps.
+function fit(el, least = 0) {
+  el.style.fontSize = '';
+  el.classList.remove('wrap-long');
+  const full = parseFloat(getComputedStyle(el).fontSize);
+  if (el.scrollWidth <= el.clientWidth) return;
+  const size = Math.max(least, Math.floor((full * el.clientWidth) / el.scrollWidth));
+  el.style.fontSize = size + 'px';
+  if (least && el.scrollWidth > el.clientWidth) el.classList.add('wrap-long');
+}
+
+// The large Coptic: as big as its box allows, its words side by side or one above another, whichever is larger.
+function fitBig() {
+  big.style.fontSize = '';
+  big.classList.remove('stacked');
+  const full = parseFloat(getComputedStyle(big).fontSize);
+  const words = [...big.children].map((word) => word.getBoundingClientRect().width / full); // each one's width, in ems
+  if (!words.length) return;
+  const across = big.clientWidth / (words.reduce((sum, w) => sum + w, 0) + 0.28 * (words.length - 1));
+  const down = Math.min(big.clientWidth / Math.max(...words), big.clientHeight / (1.1 * words.length));
+  const stacked = words.length > 1 && down > across;
+  big.classList.toggle('stacked', stacked);
+  big.style.fontSize = Math.floor(Math.min(full, stacked ? down : across)) + 'px';
+}
+
+function fitAll() {
+  fitBig();
+  coptic.querySelectorAll('span').forEach((line) => fit(line, 12));
+  fit(caps, 8);
 }
 
 function render() {
@@ -74,6 +103,12 @@ function render() {
   const words = typed ? parts.length : 0;
   const note = typed ? holdNote(typed, words) : '';
 
+  big.replaceChildren(...parts.slice(0, PRINT_WORDS).flatMap((p, i) => {
+    const word = document.createElement('span');
+    word.textContent = p.coptic;
+    return i ? [' ', word] : [word]; // the space is for reading aloud and copying; the layout has its own
+  }));
+  ornament.dataset.lines = String(Math.min(parts.length, PRINT_WORDS));
   coptic.replaceChildren(...parts.slice(0, PRINT_WORDS).map((p) => {
     const line = document.createElement('span');
     line.textContent = p.coptic;
@@ -83,15 +118,12 @@ function render() {
   ornament.setAttribute('aria-label', parts.length
     ? `An ornament with ${parts.map((p) => p.input).join(' ')} written in Coptic letters: ${parts.map((p) => p.coptic).join(' ')}`
     : 'An ornament');
-  const one = parts.length <= 1;
-  coptic.querySelectorAll('span').forEach((line) => fit(line, one ? 46 : 32));
-  fit(caps, one ? 15 : 13);
+  fitAll();
 
   let line;
-  if (!typed) line = 'For example, Mariam. Type a first name to see yours.';
+  if (!typed) line = 'For example, Mariam.';
   else if (note) line = note;
-  else if (words > ORNAMENT_WORDS) line = 'Three words fit the print, but the ornament takes two. ' + parts.map((p) => `${p.input}: ${source(p)}.`).join(' ');
-  else line = parts.map((p) => `${p.input}: ${source(p)}.`).join(' ');
+  else line = (words > ORNAMENT_WORDS ? 'Three words fit the print, but the ornament takes two. ' : '') + sources(parts);
   how.textContent = line;
 
   const prints = Boolean(typed) && !note;
@@ -138,7 +170,7 @@ shareButton.addEventListener('click', async () => {
   const outcome = await shareCard(parts.map((p) => p.coptic).join(' '), parts.map((p) => p.input).join(' '),
     sound === 0 ? 'none' : sound === parts.length ? 'all' : 'some');
   shareButton.disabled = false;
-  const said = outcome === 'downloaded' ? 'Saved: send it from your photos' : outcome === 'failed' ? 'That didn’t work this time' : '';
+  const said = outcome === 'downloaded' ? 'Saved: send it from your photos' : outcome === 'failed' ? "That didn't work this time" : '';
   if (said) {
     shareButton.textContent = said;
     spoken.textContent = said;
@@ -147,7 +179,14 @@ shareButton.addEventListener('click', async () => {
   if (outcome === 'shared' || outcome === 'downloaded') log({ t: 'share', how: outcome });
 });
 
-root.hidden = false;
+root.querySelector('.name-try').hidden = false;
 render();
-// The Coptic face loads on demand: fit again once it has, since its letters are wider than the fallback's.
-document.fonts.load('46px "NS Coptic"', 'Ⲙⲁⲣⲓⲁⲙ').then(render, () => {});
+// The faces load on demand: fit again once they have, since their letters are wider than the fallbacks', and whenever the
+// page changes width.
+Promise.all([document.fonts.load('46px "NS Coptic"', 'Ⲙⲁⲣⲓⲁⲙ'), document.fonts.load('700 20px "NS Cinzel"', 'MARIAM')]).then(fitAll, () => {});
+let width = window.innerWidth;
+window.addEventListener('resize', () => {
+  if (window.innerWidth === width) return; // a phone's address bar coming and going changes only the height
+  width = window.innerWidth;
+  fitAll();
+});

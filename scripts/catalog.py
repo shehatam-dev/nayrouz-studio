@@ -20,7 +20,7 @@ Rules the table keeps:
   every link starts with the shop's address (Share & Save) and nothing in the JSON is a URL.
 - `group` folds listings that are one design in several garments into one result (the first row of the group,
   which is put first on purpose), so six results aren't three shirts.
-- `who` and `when` keys are the page's chips (assets/finder.js says what each one reads as). `anytime` items also
+- `who` and `when` keys are the page's choices (index.html says what each one reads as; check.py holds the two together). `anytime` items also
   answer Christmas, Lent and Easter, Nayrouz and thank-you gifts (after exact matches), never baptism or a wedding.
 """
 

@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nayrouz Studio · Coptic faith &amp; Egyptian heritage</title>
-<meta name="description" content="Coptic Orthodox apparel, keepsakes and kids' printables, the free Coptic Transliterator app, and a live sermon-captions pilot for churches. From a Coptic family in New Jersey.">
+<meta name="description" content="Coptic Orthodox apparel, keepsakes and kids' printables, the free Coptic Transliterator app, and live sermon translation for churches, in a pilot. From a Coptic family in New Jersey.">
 <link rel="canonical" href="https://nayrouzstudio.com/">
-<meta name="theme-color" content="#151a2c">
+<meta name="theme-color" content="#1a2350">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nayrouz Studio">
 <meta property="og:title" content="Nayrouz Studio · Coptic faith &amp; Egyptian heritage">
-<meta property="og:description" content="Coptic Orthodox apparel and printables, the free Coptic Transliterator app, and a live-captions pilot for churches.">
+<meta property="og:description" content="Coptic Orthodox apparel and printables, the free Coptic Transliterator app, and live sermon translation for churches, in a pilot.">
 <meta property="og:url" content="https://nayrouzstudio.com/">
 <meta property="og:image" content="https://nayrouzstudio.com/assets/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -19,9 +19,18 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
-<!-- Bump ?v= after changing site.css: GitHub Pages lets browsers cache it for 10 minutes. -->
-<link rel="stylesheet" href="assets/site.css?v=9">
+<link rel="preload" href="assets/fonts/ElMessiri.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/StudioSans.woff2" as="font" type="font/woff2" crossorigin>
+<!-- church-dye: the season's colour, written by scripts/church_year.py -->
+<script>
+(function () {
+  var d = new Date(), t = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  [["2026-11-25", "2027-01-06", "indigo"], ["2027-01-07", "2027-01-21", "water"], ["2027-02-22", "2027-02-25", "lent"], ["2027-03-08", "2027-05-01", "lent"], ["2027-05-02", "2027-06-20", "weld"], ["2027-06-21", "2027-07-12", "green"], ["2027-08-07", "2027-08-22", "blue"], ["2027-09-12", "2027-09-28", "madder"], ["2027-11-26", "2028-01-06", "indigo"]].forEach(function (s) { if (s[0] <= t && t <= s[1]) document.documentElement.setAttribute("data-dye", s[2]); });
+})();
+</script>
+<!-- /church-dye -->
+<!-- Bump ?v= after changing studio.css: GitHub Pages lets browsers cache it for 10 minutes. -->
+<link rel="stylesheet" href="assets/studio.css?v=1">
 <!-- Cloudflare Web Analytics: counts visits with no cookies and nothing that identifies a visitor. Its token is
      public (it only says which site a count belongs to). On the hub and the calendar only: the short links
      move on at once, and the Meta policy pages aren't for visitors. -->
@@ -45,361 +54,420 @@
 </head>
 <body>
 <a class="skip" href="#shop">Skip to the shop</a>
-<main>
-  <header class="masthead">
-    <img class="cross" src="assets/img/cross.svg" alt="" width="88" height="88">
-    <h1 class="wordmark">Nayrouz Studio</h1>
-    <p class="tagline">Coptic faith &amp; Egyptian heritage</p>
-    <hr class="rule">
-    <p class="lede">We're a Coptic Egyptian family in New Jersey, making things for the Church's seasons: apparel, keepsakes and kids' printables in our shop, and tools for following the services.</p>
-    <!-- A sale: hidden as written, shown by the script at the foot of the page through its last day (data-last, by the
-         visitor's own date), so it takes itself down. Reuse it for the next sale: the words, the date. -->
-    <p class="sale" id="sale" data-last="2026-12-21" hidden><a href="https://nayrouzstudio.etsy.com/">Christmas sale in the shop: 15% off through December 21</a></p>
-    <nav aria-label="On this page">
-      <ul class="jump">
-        <li id="jump-gifts" hidden><a href="#gifts">Find a gift</a></li>
-        <li><a href="#shop">The shop</a></li>
-        <li><a href="#season">Feasts &amp; fasts</a></li>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <img src="assets/img/cross.svg" alt="" width="44" height="44">
+      <span>Nayrouz Studio</span>
+    </a>
+    <!-- The same six links twice: a row on a wide screen, a menu on a small one (studio.css shows one or the other). They
+         carry the sections' own names, so change the two together. -->
+    <nav class="links" aria-label="Main">
+      <ul>
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#your-name">Your name in Coptic</a></li>
         <li><a href="#transliterator">Coptic Transliterator</a></li>
-        <li><a href="#captions">Live captions</a></li>
+        <li><a href="#captions">Live sermon translation</a></li>
         <li><a href="churches/">For churches</a></li>
+        <li><a href="#family">Who we are</a></li>
       </ul>
     </nav>
-  </header>
+    <details class="menu">
+      <summary>Menu</summary>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#shop">Shop</a></li>
+          <li><a href="#your-name">Your name in Coptic</a></li>
+          <li><a href="#transliterator">Coptic Transliterator</a></li>
+          <li><a href="#captions">Live sermon translation</a></li>
+          <li><a href="churches/">For churches</a></li>
+          <li><a href="#family">Who we are</a></li>
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
 
-  <!-- church-year: written by scripts/church_year.py from its table; edit there and run it. The strip shows the
-       Church's season now, or the next one if it's near (the script at the foot of this page picks it). Without
-       script, or between seasons, it stays as written here: a link to the year's calendar. -->
-  <section id="season" class="season" aria-labelledby="season-title">
-    <div class="card">
-      <p class="kicker" id="season-kicker">The Church's year</p>
-      <h2 id="season-title">Coptic feasts and fasts 2027</h2>
-      <p id="season-line">The major feasts and fasts of 2027, with their Coptic dates.</p>
-      <div class="actions">
-        <a class="btn btn-gold" id="season-shop" href="https://nayrouzstudio.etsy.com/?section_id=61491922" hidden>Shop the season</a>
-        <a class="btn btn-line" href="coptic-calendar/">See the whole year</a>
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-words">
+        <h1>Made by a Coptic family, for every season of the Church</h1>
+        <p class="lede">Shirts and hoodies, keepsakes with a name in Coptic, printables for little ones, and a free app for reading the hymns. Designed at home in New Jersey.</p>
+        <!-- A sale: hidden as written, shown by assets/home.js through its last day (data-last, by the visitor's own date),
+             so it takes itself down. Reuse it for the next sale: the words, the date. -->
+        <p class="sale" id="sale" data-last="2026-12-21" hidden><a href="https://nayrouzstudio.etsy.com/">Christmas sale in the shop: 15% off through December 21</a></p>
+        <div class="actions">
+          <a class="btn btn-season" id="season-shop" href="https://nayrouzstudio.etsy.com/">Visit the shop</a>
+          <a class="btn btn-line" href="#your-name">See your name in Coptic</a>
+        </div>
+      </div>
+      <!-- church-year: written by scripts/church_year.py from its table; edit there and run it. assets/year.js weaves the
+           ring and turns it to today. Without script it stays as written here: the months, and a link to the calendar. -->
+      <section id="season" class="year" aria-labelledby="season-title">
+        <div class="ring">
+          <svg class="ring-cloth" viewBox="0 0 1000 1000" aria-hidden="true"><circle class="ring-ground" cx="500" cy="500" r="375"/><path class="ring-plain"/><path class="ring-fast"/><path class="ring-now"/><path class="ring-feast"/><g class="ring-months"><text x="500" y="50" transform="rotate(14.8 500 500)">Tout</text><text x="500" y="50" transform="rotate(44.3 500 500)">Baba</text><text x="500" y="50" transform="rotate(73.8 500 500)">Hatour</text><text x="500" y="50" transform="rotate(103.3 500 500)">Kiahk</text><text x="500" y="50" transform="rotate(132.8 500 500)">Toba</text><text x="500" y="50" transform="rotate(162.3 500 500)">Amshir</text><text x="500" y="50" transform="rotate(191.8 500 500)">Baramhat</text><text x="500" y="50" transform="rotate(221.3 500 500)">Baramouda</text><text x="500" y="50" transform="rotate(250.8 500 500)">Bashans</text><text x="500" y="50" transform="rotate(280.3 500 500)">Paona</text><text x="500" y="50" transform="rotate(309.8 500 500)">Abib</text><text x="500" y="50" transform="rotate(339.3 500 500)">Mesra</text><text x="500" y="50" transform="rotate(357.0 500 500)" class="little">Nasie</text></g></svg>
+          <svg class="ring-pointer" viewBox="0 0 1000 1000" aria-hidden="true"><path d="M500 60V204"/><path d="M500 204l11 22-11 22-11-22z"/></svg>
+          <div class="ring-words">
+            <p class="ring-letters" lang="cop" hidden></p>
+            <p class="ring-date">2027</p>
+            <p class="ring-when" hidden></p>
+            <h2 class="ring-name" id="season-title">Coptic feasts and fasts</h2>
+            <p class="ring-line">The Church's year</p>
+          </div>
+        </div>
+        <div class="ring-steps" role="group" aria-label="Step through the Church's year">
+          <button type="button" class="step" data-step="-1" hidden>Previous</button>
+          <button type="button" class="step" data-step="0" hidden>Today</button>
+          <button type="button" class="step" data-step="1" aria-label="Next feast or fast" hidden>Next<span class="wide"> feast or fast</span></button>
+          <a href="coptic-calendar/">See the whole year</a>
+        </div>
+        <p class="year-about" id="season-line">The major feasts and fasts of 2027, with their Coptic dates.</p>
+        <script type="application/json" id="seasons">
+{"lookahead": 30, "months": ["Tout", "Baba", "Hatour", "Kiahk", "Toba", "Amshir", "Baramhat", "Baramouda", "Bashans", "Paona", "Abib", "Mesra", "Nasie"], "letters": {"4": "Ⲭⲟⲓⲁⲕ"},
+ "days": [
+  {"date": "2026-11-25", "name": "The Nativity Fast begins", "kind": "Fast", "note": "Forty-three days, to January 6", "to": "2027-01-06"},
+  {"date": "2026-12-10", "name": "The month of Kiahk begins", "kind": "Season", "note": "The month of the midnight praises"},
+  {"date": "2027-01-06", "name": "Paramoun of the Nativity", "kind": "Fast", "note": "The last day of the Nativity Fast", "to": "2027-01-06"},
+  {"date": "2027-01-07", "name": "The Nativity of Christ", "kind": "Major feast", "short": "the Nativity"},
+  {"date": "2027-01-14", "name": "The Circumcision", "kind": "Minor feast"},
+  {"date": "2027-01-18", "name": "Paramoun of Theophany", "kind": "Fast", "to": "2027-01-18"},
+  {"date": "2027-01-19", "name": "Theophany", "kind": "Major feast", "note": "The Baptism of Christ in the Jordan", "short": "Theophany"},
+  {"date": "2027-01-21", "name": "The Wedding at Cana", "kind": "Minor feast"},
+  {"date": "2027-02-15", "name": "The Entrance of the Lord into the Temple", "kind": "Minor feast"},
+  {"date": "2027-02-22", "name": "Jonah's Fast begins", "kind": "Fast", "note": "Three days, to February 24", "short": "Jonah's Fast", "to": "2027-02-24"},
+  {"date": "2027-02-25", "name": "Jonah's Pascha", "kind": "Feast"},
+  {"date": "2027-03-08", "name": "Great Lent begins", "kind": "Fast", "note": "Fifty-five days, to May 1, with Holy Week", "short": "Great Lent", "to": "2027-05-01"},
+  {"date": "2027-04-07", "name": "The Annunciation", "kind": "Major feast", "short": "the Annunciation"},
+  {"date": "2027-04-24", "name": "Lazarus Saturday", "kind": "Holy Week"},
+  {"date": "2027-04-25", "name": "Palm Sunday", "kind": "Major feast", "short": "Palm Sunday"},
+  {"date": "2027-04-29", "name": "Covenant Thursday", "kind": "Minor feast"},
+  {"date": "2027-04-30", "name": "Good Friday", "kind": "Holy Week"},
+  {"date": "2027-05-01", "name": "Joyous Saturday", "kind": "Holy Week"},
+  {"date": "2027-05-02", "name": "Pascha, the Feast of the Resurrection", "kind": "Major feast", "note": "The Holy Fifty Days begin: no fasting until Pentecost", "short": "Pascha"},
+  {"date": "2027-05-09", "name": "Thomas Sunday", "kind": "Minor feast"},
+  {"date": "2027-06-01", "name": "The Entry of the Lord into Egypt", "kind": "Minor feast"},
+  {"date": "2027-06-10", "name": "The Ascension", "kind": "Major feast", "short": "the Ascension"},
+  {"date": "2027-06-20", "name": "Pentecost", "kind": "Major feast", "short": "Pentecost"},
+  {"date": "2027-06-21", "name": "The Apostles' Fast begins", "kind": "Fast", "note": "Twenty-one days, to July 11", "short": "the Apostles' Fast", "to": "2027-07-11"},
+  {"date": "2027-07-12", "name": "The Feast of the Apostles Peter and Paul", "kind": "Feast", "short": "the Feast of the Apostles"},
+  {"date": "2027-08-07", "name": "The Fast of the Virgin Mary begins", "kind": "Fast", "note": "Fifteen days, to August 21", "short": "the Fast of the Virgin Mary", "to": "2027-08-21"},
+  {"date": "2027-08-19", "name": "The Transfiguration", "kind": "Minor feast"},
+  {"date": "2027-08-22", "name": "The Assumption of the Virgin Mary", "kind": "Feast", "short": "the Feast of the Assumption"},
+  {"date": "2027-09-12", "name": "Nayrouz, the Coptic New Year", "kind": "Feast", "note": "The year 1744 of the Martyrs begins", "short": "Nayrouz"},
+  {"date": "2027-09-28", "name": "The Feast of the Cross", "kind": "Feast", "short": "the Feast of the Cross"},
+  {"date": "2027-11-26", "name": "The Nativity Fast begins", "kind": "Fast", "note": "Forty-two days, to January 6; the Nativity is on January 7, 2028", "short": "the Nativity Fast", "to": "2028-01-06"},
+  {"date": "2027-12-11", "name": "The month of Kiahk begins", "kind": "Season", "note": "The month of the midnight praises"}
+ ],
+ "seasons": [
+  {"start": "2026-11-25", "end": "2027-01-06", "name": "The Nativity Fast", "when": "November 25 to January 6", "line": "Forty-three days, to January 6; the Nativity follows on January 7. Kiahk, the month of the midnight praises, runs from December 10.", "dye": "indigo", "shop": {"label": "Shop Kiahk and the Nativity", "href": "https://nayrouzstudio.etsy.com/?section_id=61491922"}},
+  {"start": "2027-01-07", "end": "2027-01-21", "name": "The Nativity and Theophany", "when": "January 7 to 21", "line": "The Nativity on January 7, the Circumcision on January 14, Theophany on January 19 and the Wedding at Cana on January 21.", "dye": "water", "shop": {"label": "Shop the feasts", "href": "https://nayrouzstudio.etsy.com/?section_id=61491922"}},
+  {"start": "2027-02-22", "end": "2027-02-25", "name": "Jonah's Fast", "when": "February 22 to 25", "line": "Three days, to February 24, for the repentance of Nineveh; Jonah's Pascha follows on February 25. Great Lent begins on March 8.", "dye": "lent"},
+  {"start": "2027-03-08", "end": "2027-05-01", "name": "Great Lent and Holy Week", "when": "March 8 to May 1", "line": "Fifty-five days, to May 1: the Holy Forty Days, then Palm Sunday on April 25 and Holy Week.", "dye": "lent", "shop": {"label": "Shop scripture and prayer", "href": "https://nayrouzstudio.etsy.com/?section_id=61506307"}},
+  {"start": "2027-05-02", "end": "2027-06-20", "name": "The Holy Fifty Days", "when": "May 2 to June 20", "line": "Christ is risen! Pascha on May 2, the Ascension on June 10 and Pentecost on June 20.", "dye": "weld", "shop": {"label": "Shop the Coptic cross", "href": "https://nayrouzstudio.etsy.com/?section_id=61491928"}},
+  {"start": "2027-06-21", "end": "2027-07-12", "name": "The Apostles' Fast", "when": "June 21 to July 12", "line": "Twenty-one days, to July 11, from the day after Pentecost; the Feast of the Apostles Peter and Paul follows on July 12.", "dye": "green"},
+  {"start": "2027-08-07", "end": "2027-08-22", "name": "The Fast of the Virgin Mary", "when": "August 7 to 22", "line": "Fifteen days, to August 21; the Feast of the Assumption follows on August 22. The Transfiguration falls on August 19.", "dye": "blue"},
+  {"start": "2027-09-12", "end": "2027-09-28", "name": "Nayrouz", "when": "September 12 to 28", "line": "The Coptic New Year: the year 1744 of the Martyrs begins on September 12, and the Feast of the Cross follows on September 28.", "dye": "madder", "shop": {"label": "Shop Coptic heritage", "href": "https://nayrouzstudio.etsy.com/?section_id=61491930"}},
+  {"start": "2027-11-26", "end": "2028-01-06", "name": "The Nativity Fast", "when": "November 26 to January 6", "line": "Forty-two days, to January 6; the Nativity follows on January 7. Kiahk, the month of the midnight praises, runs from December 11.", "dye": "indigo", "shop": {"label": "Shop Kiahk and the Nativity", "href": "https://nayrouzstudio.etsy.com/?section_id=61491922"}}
+ ]}
+        </script>
+      </section>
+      <!-- /church-year -->
+    </div>
+  </div>
+
+  <!-- Every Etsy link starts with the shop's own address (nayrouzstudio.etsy.com): Etsy's Share & Save only credits those,
+       and they keep a ?section_id= through Etsy's redirect. scripts/check.py enforces it, and holds every price here to
+       the gift finder's catalog. A tile with data-until bows out after that day, for the one after it with data-from
+       (assets/home.js), so a season's piece never outstays its season. -->
+  <section id="shop" class="shop" aria-labelledby="shop-title">
+    <div class="wrap">
+      <div class="shop-top">
+        <h2 id="shop-title">From the shop</h2>
+        <p>We design every piece. Apparel is printed to order by our print partner, Printify, and shipped to you; printables are PDFs you download straight away. You order and pay on Etsy.</p>
+      </div>
+      <div class="pieces">
+        <a class="piece lead" href="https://nayrouzstudio.etsy.com/listing/4619708338" data-until="2027-01-06">
+          <span class="pic"><img src="assets/img/shop/kiahk-tasbeha-hoodie-1240.jpg" srcset="assets/img/shop/kiahk-tasbeha-hoodie-700.jpg 700w, assets/img/shop/kiahk-tasbeha-hoodie-1240.jpg 1240w" sizes="(min-width: 1000px) 45vw, 92vw" width="1240" height="1240" loading="lazy" alt="A black hoodie, worn: TASBEHA CREW above a gold Coptic cross and the word KIAHK."></span>
+          <span class="about"><span class="name">Kiahk Tasbeha Crew</span> <span class="price" data-id="4619708338">$36 to $56</span> <span class="what wide">For the month of the midnight praises. Hoodie or long sleeve.</span></span>
+        </a>
+        <a class="piece lead" href="https://nayrouzstudio.etsy.com/listing/4609023303" data-from="2027-01-07" style="--pic: var(--weld)" hidden>
+          <span class="pic"><img src="assets/img/shop/church-of-the-martyrs-1000.webp" srcset="assets/img/shop/church-of-the-martyrs-700.webp 700w, assets/img/shop/church-of-the-martyrs-1000.webp 1000w" sizes="(min-width: 1000px) 45vw, 92vw" width="1000" height="1000" loading="lazy" alt="A black sweatshirt, worn: CHURCH OF THE MARTYRS arched over a gold Coptic cross, then ANNO MARTYRUM, the era of the martyrs, from A.D. 284."></span>
+          <span class="about"><span class="name">Church of the Martyrs</span> <span class="price" data-id="4609023303">$32 to $56</span> <span class="what wide">The era our calendar counts from. Tee, sweatshirt or hoodie.</span></span>
+        </a>
+        <div class="four">
+          <a class="piece narrow-pic" href="https://nayrouzstudio.etsy.com/listing/4605763001" style="--pic: #8f1f32">
+            <span class="pic"><img src="assets/img/shop/coptic-cross-tee-640.webp" width="640" height="767" loading="lazy" alt="The back of a cream tee, worn: a large gold Coptic cross with Coptic letters around it."></span>
+            <span class="about"><span class="name">Coptic Cross Tee</span> <span class="price" data-id="4605763001">$38 to $42</span></span>
+          </a>
+          <a class="piece inset" href="https://nayrouzstudio.etsy.com/listing/4640160379" style="--pic: var(--weld)">
+            <span class="pic"><img src="assets/img/shop/coptic-cross-blanket-720.webp" width="720" height="740" loading="lazy" alt="A woven throw over a chair: a gold Coptic cross on navy in an oval, with small crosses in the border."></span>
+            <span class="about"><span class="name">Coptic Cross Blanket</span> <span class="price" data-id="4640160379">$59 to $119</span></span>
+          </a>
+          <a class="piece" href="https://nayrouzstudio.etsy.com/listing/4614128909" style="--pic: #24357a">
+            <span class="pic"><img src="assets/img/shop/rabbena-mawgood-700.webp" width="700" height="700" loading="lazy" alt="An ivory tee, worn: a small Coptic cross above three lines in Arabic, rabbena mawgood, kollo lel-kheir, mesirha tentehi (God is with us, all is for good, this too shall pass), and POPE SHENOUDA III."></span>
+            <span class="about"><span class="name">Rabbena Mawgood</span> <span class="price" data-id="4614128909">$32 to $56</span></span>
+          </a>
+          <a class="piece" href="https://nayrouzstudio.etsy.com/listing/4604250302" data-until="2027-01-06">
+            <span class="pic"><img src="assets/img/shop/nativity-fast-countdown-700.jpg" width="700" height="700" loading="lazy" alt="Nativity Fast Countdown, a printable for ages 3 to 7: a page of numbered stars to color, one for each day of the fast, beside a page of paper-chain strips."></span>
+            <span class="about"><span class="name">Nativity Fast Countdown</span> <span class="price" data-id="4604250302">$5.50</span></span>
+          </a>
+          <a class="piece" href="https://nayrouzstudio.etsy.com/listing/4605127312" data-from="2027-01-07" hidden>
+            <span class="pic"><img src="assets/img/shop/my-coptic-alphabet-700.jpg" width="700" height="700" loading="lazy" alt="My Coptic Alphabet, a printable for ages 3 to 8: a chart of the 32 letters beside a page of letter cards."></span>
+            <span class="about"><span class="name">My Coptic Alphabet</span> <span class="price" data-id="4605127312">$4</span></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- The gift finder: hidden as written and shown by assets/finder.js (and hidden again if its catalog,
+           assets/finder/catalog.json from scripts/catalog.py, won't load), so without script nothing here is half-working. The choices' keys are catalog.py's.
+           It opens on an example, a godparent and a baptism, which is never counted as something a visitor picked. -->
+      <section id="gifts" class="finder" aria-labelledby="gifts-title" hidden>
+        <div class="sentence">
+          <h3 id="gifts-title">I'm looking for a gift</h3>
+          <label><span id="gift-for">for</span> <select id="gift-who" data-key="who" autocomplete="off" aria-labelledby="gifts-title gift-for">
+            <option value="">anyone</option>
+            <option value="me">myself</option>
+            <option value="godparent" selected>a godparent</option>
+            <option value="servant">a Sunday school servant</option>
+            <option value="deacon-mom">a deacon's mom</option>
+            <option value="couple">a couple</option>
+            <option value="baby-family">a family with a new baby</option>
+            <option value="child">a child, ages 2 to 8</option>
+            <option value="friend">a friend or relative</option>
+          </select></label>
+          <label><span id="gift-on">and the occasion is</span> <select id="gift-when" data-key="when" autocomplete="off" aria-labelledby="gifts-title gift-on">
+            <option value="">any occasion</option>
+            <option value="christmas">Kiahk and Christmas</option>
+            <option value="baptism" selected>a baptism</option>
+            <option value="wedding">a wedding</option>
+            <option value="lent-easter">Lent and Easter</option>
+            <option value="nayrouz">Nayrouz</option>
+            <option value="thanks">a thank-you</option>
+            <option value="anytime">just because</option>
+          </select></label>
+        </div>
+        <div class="found">
+          <p class="finder-status"></p>
+          <ul class="finder-results"></ul>
+        </div>
+        <div class="more">
+          <details class="narrow">
+            <summary>Narrow it down<span class="wide">: the kind of thing, a budget</span><span class="narrow-count"></span></summary>
+            <fieldset>
+              <legend>What kind of thing?</legend>
+              <div class="chips" data-key="kind">
+                <button type="button" aria-pressed="false" data-value="apparel">Something to wear</button>
+                <button type="button" aria-pressed="false" data-value="mug">A mug</button>
+                <button type="button" aria-pressed="false" data-value="keepsake">A keepsake with a name</button>
+                <button type="button" aria-pressed="false" data-value="home">For the home</button>
+                <button type="button" aria-pressed="false" data-value="printable">A printable activity</button>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Budget</legend>
+              <div class="chips" data-key="budget">
+                <button type="button" aria-pressed="false" data-value="under-25">Under $25</button>
+                <button type="button" aria-pressed="false" data-value="25-40">$25 to $40</button>
+                <button type="button" aria-pressed="false" data-value="over-40">Over $40</button>
+              </div>
+            </fieldset>
+          </details>
+          <form class="ask" hidden>
+            <label for="ask-input">Or tell us in your own words</label>
+            <div class="ask-row">
+              <input id="ask-input" type="text" maxlength="200" autocomplete="off" placeholder="A baptism gift for the godfather">
+              <button type="submit" class="btn btn-indigo">Find it</button>
+            </div>
+            <p class="note">A language model reads your words to pick from our listings, and we keep what you type (with nothing
+              that says who you are) to learn what people look for. Please leave out names and contact details.</p>
+          </form>
+        </div>
+      </section>
+
+      <div class="shelves">
+        <a class="btn btn-indigo" href="https://nayrouzstudio.etsy.com/">See everything on Etsy</a>
+        <a class="wide" href="https://nayrouzstudio.etsy.com/?section_id=61491922">Feasts and fasts</a>
+        <a class="wide" href="https://nayrouzstudio.etsy.com/?section_id=61491928">Coptic cross</a>
+        <a class="wide" href="https://nayrouzstudio.etsy.com/?section_id=61491930">Coptic heritage</a>
+        <a class="wide" href="https://nayrouzstudio.etsy.com/?section_id=61506307">Scripture and prayer</a>
+        <a class="wide" href="https://nayrouzstudio.etsy.com/?section_id=61506305">Pope Shenouda</a>
+        <a class="wide" href="https://nayrouzstudio.etsy.com/?section_id=61634295">Sunday school servants</a>
+        <a class="wide" href="https://nayrouzstudio.etsy.com/?section_id=61899853">Church family gifts</a>
+        <a class="wide" href="https://nayrouzstudio.etsy.com/?section_id=61724018">Coptic name keepsakes</a>
+        <a class="wide" href="https://nayrouzstudio.etsy.com/?section_id=61506301">Kids' printables</a>
       </div>
     </div>
-    <script type="application/json" id="seasons">
-{
- "lookahead": 30,
- "seasons": [
-  {
-   "start": "2026-11-25",
-   "end": "2027-01-06",
-   "name": "The Nativity Fast",
-   "when": "November 25 to January 6",
-   "line": "Forty-three days, to January 6; the Nativity follows on January 7. Kiahk, the month of the midnight praises, runs from December 10.",
-   "shop": {
-    "label": "Shop Kiahk and the Nativity",
-    "href": "https://nayrouzstudio.etsy.com/?section_id=61491922"
-   }
-  },
-  {
-   "start": "2027-01-07",
-   "end": "2027-01-21",
-   "name": "The Nativity and Theophany",
-   "when": "January 7 to 21",
-   "line": "The Nativity on January 7, the Circumcision on January 14, Theophany on January 19 and the Wedding at Cana on January 21.",
-   "shop": {
-    "label": "Shop the feasts",
-    "href": "https://nayrouzstudio.etsy.com/?section_id=61491922"
-   }
-  },
-  {
-   "start": "2027-02-22",
-   "end": "2027-02-25",
-   "name": "Jonah's Fast",
-   "when": "February 22 to 25",
-   "line": "Three days, to February 24, for the repentance of Nineveh; Jonah's Pascha follows on February 25. Great Lent begins on March 8."
-  },
-  {
-   "start": "2027-03-08",
-   "end": "2027-05-01",
-   "name": "Great Lent and Holy Week",
-   "when": "March 8 to May 1",
-   "line": "Fifty-five days, to May 1: the Holy Forty Days, then Palm Sunday on April 25 and Holy Week.",
-   "shop": {
-    "label": "Shop scripture and prayer",
-    "href": "https://nayrouzstudio.etsy.com/?section_id=61506307"
-   }
-  },
-  {
-   "start": "2027-05-02",
-   "end": "2027-06-20",
-   "name": "The Holy Fifty Days",
-   "when": "May 2 to June 20",
-   "line": "Christ is risen! Pascha on May 2, the Ascension on June 10 and Pentecost on June 20.",
-   "shop": {
-    "label": "Shop the Coptic cross",
-    "href": "https://nayrouzstudio.etsy.com/?section_id=61491928"
-   }
-  },
-  {
-   "start": "2027-06-21",
-   "end": "2027-07-12",
-   "name": "The Apostles' Fast",
-   "when": "June 21 to July 12",
-   "line": "Twenty-one days, to July 11, from the day after Pentecost; the Feast of the Apostles Peter and Paul follows on July 12."
-  },
-  {
-   "start": "2027-08-07",
-   "end": "2027-08-22",
-   "name": "The Fast of the Virgin Mary",
-   "when": "August 7 to 22",
-   "line": "Fifteen days, to August 21; the Feast of the Assumption follows on August 22. The Transfiguration falls on August 19."
-  },
-  {
-   "start": "2027-09-12",
-   "end": "2027-09-28",
-   "name": "Nayrouz",
-   "when": "September 12 to 28",
-   "line": "The Coptic New Year: the year 1744 of the Martyrs begins on September 12, and the Feast of the Cross follows on September 28.",
-   "shop": {
-    "label": "Shop Coptic heritage",
-    "href": "https://nayrouzstudio.etsy.com/?section_id=61491930"
-   }
-  },
-  {
-   "start": "2027-11-26",
-   "end": "2028-01-06",
-   "name": "The Nativity Fast",
-   "when": "November 26 to January 6",
-   "line": "Forty-two days, to January 6; the Nativity follows on January 7. Kiahk, the month of the midnight praises, runs from December 11.",
-   "shop": {
-    "label": "Shop Kiahk and the Nativity",
-    "href": "https://nayrouzstudio.etsy.com/?section_id=61491922"
-   }
-  }
- ]
-}
-    </script>
-  </section>
-  <!-- /church-year -->
-  <!-- The gift finder: hidden as written, shown by assets/finder.js once its catalog (assets/finder/catalog.json, from
-       scripts/catalog.py) loads, so without script nothing here is half-working. The chips' keys are catalog.py's. -->
-  <section id="gifts" class="finder" aria-labelledby="gifts-title" hidden>
-    <h2 id="gifts-title">Find a gift</h2>
-    <p class="kicker">A few taps, and we'll show you what fits</p>
-    <div class="card">
-      <fieldset>
-        <legend>Who's it for?</legend>
-        <div class="chips" data-key="who">
-          <button type="button" aria-pressed="false" data-value="me">Myself</button>
-          <button type="button" aria-pressed="false" data-value="godparent">A godparent</button>
-          <button type="button" aria-pressed="false" data-value="servant">A Sunday school servant</button>
-          <button type="button" aria-pressed="false" data-value="deacon-mom">A deacon's mom</button>
-          <button type="button" aria-pressed="false" data-value="couple">A couple</button>
-          <button type="button" aria-pressed="false" data-value="baby-family">A family with a new baby</button>
-          <button type="button" aria-pressed="false" data-value="child">A child, ages 2 to 8</button>
-          <button type="button" aria-pressed="false" data-value="friend">A friend or relative</button>
-        </div>
-      </fieldset>
-      <fieldset>
-        <legend>What's the occasion?</legend>
-        <div class="chips" data-key="when">
-          <button type="button" aria-pressed="false" data-value="christmas">Kiahk and Christmas</button>
-          <button type="button" aria-pressed="false" data-value="baptism">A baptism</button>
-          <button type="button" aria-pressed="false" data-value="wedding">A wedding</button>
-          <button type="button" aria-pressed="false" data-value="lent-easter">Lent and Easter</button>
-          <button type="button" aria-pressed="false" data-value="nayrouz">Nayrouz</button>
-          <button type="button" aria-pressed="false" data-value="thanks">A thank-you</button>
-          <button type="button" aria-pressed="false" data-value="anytime">Just because</button>
-        </div>
-      </fieldset>
-      <!-- Folded on purpose: on a phone, four rows of chips push the ideas below the fold. -->
-      <details class="narrow">
-        <summary>Narrow it down: the kind of thing, a budget<span class="narrow-count"></span></summary>
-      <fieldset>
-        <legend>What kind of thing?</legend>
-        <div class="chips" data-key="kind">
-          <button type="button" aria-pressed="false" data-value="apparel">Something to wear</button>
-          <button type="button" aria-pressed="false" data-value="mug">A mug</button>
-          <button type="button" aria-pressed="false" data-value="keepsake">A keepsake with a name</button>
-          <button type="button" aria-pressed="false" data-value="home">For the home</button>
-          <button type="button" aria-pressed="false" data-value="printable">A printable activity</button>
-        </div>
-      </fieldset>
-      <fieldset>
-        <legend>Budget</legend>
-        <div class="chips" data-key="budget">
-          <button type="button" aria-pressed="false" data-value="under-25">Under $25</button>
-          <button type="button" aria-pressed="false" data-value="25-40">$25 to $40</button>
-          <button type="button" aria-pressed="false" data-value="over-40">Over $40</button>
-        </div>
-      </fieldset>
-      </details>
-      <form class="ask" hidden>
-        <label for="ask-input">Or tell us in your own words</label>
-        <div class="ask-row">
-          <input id="ask-input" type="text" maxlength="200" autocomplete="off" placeholder="A baptism gift for the godfather">
-          <button type="submit" class="btn btn-gold">Find it</button>
-        </div>
-        <p class="note">A language model reads your words to pick from our listings, and we keep what you type (with nothing
-          that says who you are) to learn what people look for. Please leave out names and contact details.</p>
-      </form>
-      <p class="finder-status"></p>
-      <ul class="products finder-results"></ul>
-    </div>
   </section>
 
-  <!-- Every Etsy link starts with the shop's own address (nayrouzstudio.etsy.com): Etsy's Share & Save only
-       credits those, and they keep a ?section_id= through Etsy's redirect. scripts/check.py enforces it. -->
-  <section id="shop" aria-labelledby="shop-title">
-    <h2 id="shop-title">The shop</h2>
-    <p class="kicker">On Etsy</p>
-    <p>Coptic cross and scripture apparel, Coptic name keepsakes, and activity packs for little ones. Apparel is printed to order by our print partner, Printify, and shipped to you; printables are instant PDF downloads.</p>
-
-    <ul class="products">
-      <li><a href="https://nayrouzstudio.etsy.com/listing/4605763001">
-        <img src="assets/img/shop/coptic-cross-tee.jpg" width="640" height="640" loading="lazy" alt="The back of a cream tee, worn: a large gold Coptic cross with Coptic letters around it.">
-        <span class="name">Coptic Cross Tee</span><span class="what">Front and back cross</span></a></li>
-      <li><a href="https://nayrouzstudio.etsy.com/listing/4619708338">
-        <img src="assets/img/shop/kiahk-tasbeha-hoodie.jpg" width="640" height="640" loading="lazy" alt="A black hoodie, worn: TASBEHA CREW above a gold Coptic cross and the word KIAHK.">
-        <span class="name">Kiahk Tasbeha Crew</span><span class="what">Hoodie or long sleeve</span></a></li>
-      <li><a href="https://nayrouzstudio.etsy.com/listing/4628041708">
-        <img src="assets/img/shop/coptic-name-ornament.jpg" width="640" height="640" loading="lazy" alt="A round white ornament on a gold string, the name Mariam written on it in Coptic letters with MARIAM beneath.">
-        <span class="name">Coptic Name Ornament</span><span class="what">Your name in Coptic letters</span></a></li>
-      <li><a href="https://nayrouzstudio.etsy.com/listing/4614167443">
-        <img src="assets/img/shop/god-is-with-us.jpg" width="640" height="640" loading="lazy" alt="A black hoodie up close: a gold Coptic cross above 'God is with us. All things work for good. This too shall pass.' and POPE SHENOUDA III.">
-        <span class="name">God Is With Us</span><span class="what">Pope Shenouda III's words</span></a></li>
-      <li><a href="https://nayrouzstudio.etsy.com/listing/4614128909">
-        <img src="assets/img/shop/rabbena-mawgood.jpg" width="640" height="640" loading="lazy" alt="An ivory tee, worn: a small Coptic cross above three lines in Arabic, rabbena mawgood, kollo lel-kheir, mesirha tentehi (God is with us, all is for good, this too shall pass), and POPE SHENOUDA III.">
-        <span class="name">Rabbena Mawgood</span><span class="what"><bdi lang="ar" dir="rtl">ربنا موجود</bdi>, in Pope Shenouda's Arabic</span></a></li>
-      <li><a href="https://nayrouzstudio.etsy.com/listing/4609023303">
-        <img src="assets/img/shop/church-of-the-martyrs.jpg" width="640" height="640" loading="lazy" alt="A black sweatshirt, worn: CHURCH OF THE MARTYRS arched over a gold Coptic cross, then ANNO MARTYRUM, the era of the martyrs, from A.D. 284.">
-        <span class="name">Church of the Martyrs</span><span class="what">Tee, sweatshirt or hoodie</span></a></li>
-      <li><a href="https://nayrouzstudio.etsy.com/listing/4623948272">
-        <img src="assets/img/shop/sunday-school-servant.jpg" width="640" height="640" loading="lazy" alt="A black shirt up close: a gold Coptic cross above SUNDAY SCHOOL SERVANT.">
-        <span class="name">Sunday School Servant</span><span class="what">For the servants in your life</span></a></li>
-      <li><a href="https://nayrouzstudio.etsy.com/listing/4604250302">
-        <img src="assets/img/shop/nativity-fast-countdown.jpg" width="640" height="640" loading="lazy" alt="Nativity Fast Countdown, a printable for ages 3 to 7: a page of numbered stars to color, one for each day of the fast, beside a page of paper-chain strips.">
-        <span class="name">Nativity Fast Countdown</span><span class="what">A printable for ages 3–7</span></a></li>
-    </ul>
-
-    <h3 class="collections-title">Browse by collection</h3>
-    <ul class="collections">
-      <li><a href="https://nayrouzstudio.etsy.com/?section_id=61491922">Feasts and Fasts</a></li>
-      <li><a href="https://nayrouzstudio.etsy.com/?section_id=61506301">Kids Printables</a></li>
-      <li><a href="https://nayrouzstudio.etsy.com/?section_id=61491928">Coptic Cross</a></li>
-      <li><a href="https://nayrouzstudio.etsy.com/?section_id=61491930">Coptic Heritage</a></li>
-      <li><a href="https://nayrouzstudio.etsy.com/?section_id=61506305">Pope Shenouda</a></li>
-      <li><a href="https://nayrouzstudio.etsy.com/?section_id=61506307">Scripture and Prayer</a></li>
-      <li><a href="https://nayrouzstudio.etsy.com/?section_id=61634295">Sunday School Servants</a></li>
-      <li><a href="https://nayrouzstudio.etsy.com/?section_id=61899853">Church Family Gifts</a></li>
-      <li><a href="https://nayrouzstudio.etsy.com/?section_id=61724018">Coptic Name Keepsakes</a></li>
-    </ul>
-    <div class="actions"><a class="btn btn-gold" href="https://nayrouzstudio.etsy.com/">Visit the shop on Etsy</a></div>
+  <!-- The three tools are easy to run together (two of them put Coptic beside English), so each keeps to one dye, one object
+       and one job, here and in its own section below: gold and an ornament, teal and a phone, night and a church's screen. -->
+  <section id="tools" class="tools" aria-labelledby="tools-title">
+    <div class="wrap"><div>
+      <h2 id="tools-title">Three tools for the languages of our Church</h2>
+      <ul class="three">
+        <li><a class="tool dye-weld" href="#your-name">
+          <span class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.6C9.5 5.4 9.9 1.8 12 1.8s2.5 3.6 0 5.8"/><circle cx="12" cy="14.8" r="7.2"/><path d="M12 12v5.6M9.2 14.8h5.6"/></svg>Keepsake</span>
+          <span class="from-to"><span>Mariam</span> <svg viewBox="0 0 30 20" role="img" aria-label="becomes"><path d="M2 10H27M19 3l8 7-8 7"/></svg> <span lang="cop">Ⲙⲁⲣⲓⲁⲙ</span></span>
+          <strong>Your name in Coptic</strong>
+          <span class="wide">See any first name in Coptic letters, then order it on an ornament or a print.</span>
+          <span class="go wide">Try a name</span>
+        </a></li>
+        <li><a class="tool dye-teal" href="#transliterator">
+          <span class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.4" width="12" height="19.2" rx="2.6"/><path d="M10.6 18.4h2.8"/></svg>Free app</span>
+          <span class="from-to"><span lang="cop">Ⲡⲉⲛⲓⲱⲧ</span> <svg viewBox="0 0 30 20" role="img" aria-label="is said"><path d="M2 10H27M19 3l8 7-8 7"/></svg> <span>peniot</span></span>
+          <strong>Coptic Transliterator</strong>
+          <span class="wide">Shows you how to say the Coptic in hymns and prayers, in English letters.</span>
+          <span class="go wide">Try a prayer</span>
+        </a></li>
+        <li><a class="tool dye-night" href="#captions">
+          <span class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.2" y="3.8" width="19.6" height="12.8" rx="1.6"/><path d="M12 16.6v3.8M8 20.4h8M6.4 8.4h11.2M6.4 12.2h7"/></svg>For churches, in a pilot</span>
+          <span class="from-to"><bdi lang="ar" dir="rtl">ربنا موجود</bdi> <svg viewBox="0 0 30 20" role="img" aria-label="means"><path d="M2 10H27M19 3l8 7-8 7"/></svg> <span class="gold">God is with us</span></span>
+          <strong>Live sermon translation</strong>
+          <span class="wide">Puts an Arabic sermon into English, or an English one into Arabic, as it's preached.</span>
+          <span class="go wide">See an example</span>
+        </a></li>
+      </ul>
+    </div></div>
   </section>
 
-  <!-- The name preview: hidden as written, shown by assets/name-preview.js. Its spelling is the app's own engine at the
-       commit the shop's keepsake orders use (scripts/names.py), so what it shows is what the ornament prints. -->
-  <section id="your-name" class="name-preview" aria-labelledby="your-name-title" hidden>
-    <h2 id="your-name-title">A name in Coptic</h2>
-    <p class="kicker">On an ornament or a print, made to order</p>
-    <div class="card">
-      <div class="name-layout">
-        <div class="ornament" role="img" aria-label="An ornament">
-          <img src="assets/img/cross.svg" alt="" width="40" height="40">
-          <span class="coptic" lang="cop"></span>
-          <span class="caps"></span>
+  <!-- The name preview (assets/name-preview.js). As written it shows the example; the script adds the box to type in. Its
+       spelling is the app's own engine at the commit the shop's keepsake orders use (scripts/names.py), so what it shows
+       is what the ornament prints. -->
+  <section id="your-name" class="band name-band dye-weld" aria-labelledby="your-name-title">
+    <div class="wrap">
+      <div class="telling">
+        <p class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.6C9.5 5.4 9.9 1.8 12 1.8s2.5 3.6 0 5.8"/><circle cx="12" cy="14.8" r="7.2"/><path d="M12 12v5.6M9.2 14.8h5.6"/></svg>Keepsake</p>
+        <h2 id="your-name-title">Your name in Coptic</h2>
+        <p class="promise">Type a first name in English and see it in Coptic letters.</p>
+        <div class="name-try" hidden>
+          <label for="name-input">First name</label>
+          <input id="name-input" class="name-input" type="text" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Mariam">
         </div>
-        <div class="name-side">
-          <label for="name-input">Type a first name</label>
-          <input id="name-input" type="text" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Mariam">
-          <p class="name-how"></p>
+        <div class="name-out">
+          <span>In Coptic letters</span>
+          <p class="name-big" lang="cop"><span>Ⲙⲁⲣⲓⲁⲙ</span></p>
+          <p class="name-how">For example, Mariam.</p>
           <p class="sr-only name-spoken" aria-live="polite"></p>
-          <p class="note">Spelled from the same list our ornaments are printed with, from our free Coptic Transliterator app: the Church's spelling where its texts give one, the Greek for a few saints' names they don't, and by sound for every other name.</p>
-          <div class="actions">
-            <a class="btn btn-gold" data-keepsake="ornament" data-id="4628041708" href="https://nayrouzstudio.etsy.com/listing/4628041708">Order the ornament</a>
-            <a class="btn btn-line" data-keepsake="print" data-id="4628030819" href="https://nayrouzstudio.etsy.com/listing/4628030819">Or the 8×10 print</a>
-            <button type="button" class="btn btn-line share-card" hidden>Send this to the family</button>
+        </div>
+        <div class="actions">
+          <a class="btn btn-indigo" data-keepsake="ornament" data-id="4628041708" href="https://nayrouzstudio.etsy.com/listing/4628041708">Order the ornament,&nbsp;<span class="price" data-id="4628041708">$24</span></a>
+          <a class="btn btn-line" data-keepsake="print" data-id="4628030819" href="https://nayrouzstudio.etsy.com/listing/4628030819">Order the 8×10 print,&nbsp;<span class="price" data-id="4628030819">$29</span></a>
+          <button type="button" class="btn btn-line share-card" hidden>Send this to the family</button>
+        </div>
+      </div>
+      <div class="hanging">
+        <span class="thread" aria-hidden="true"></span>
+        <div class="ornament" role="img" aria-label="An ornament with Mariam written in Coptic letters">
+          <div class="face">
+            <img src="assets/img/cross.svg" alt="" width="60" height="60" loading="lazy">
+            <span class="coptic" lang="cop"><span>Ⲙⲁⲣⲓⲁⲙ</span></span>
+            <span class="caps">MARIAM</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="tools">
-    <section id="transliterator" aria-labelledby="transliterator-title">
-      <div class="card">
-        <span class="status">Free app</span>
+  <!-- The prayers are the Coptic Transliterator app's own everyday responses (its texts/library.json), each cut at a phrase,
+       with the reading its engine gives. Never write a reading or a spelling here by hand. -->
+  <section id="transliterator" class="band app-band dye-teal" aria-labelledby="transliterator-title">
+    <div class="wrap">
+      <div class="telling">
+        <p class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.4" width="12" height="19.2" rx="2.6"/><path d="M10.6 18.4h2.8"/></svg>Free app</p>
         <h2 id="transliterator-title">Coptic Transliterator</h2>
-        <p>Read Coptic in Latin letters and follow along with the services: paste any text, or open a hymn from the Library. Type a name to see it written in Coptic letters. No account, and it works offline.</p>
+        <p class="promise">Follow the hymns and prayers, even if you can't read Coptic. The app writes how to say each word right under it.</p>
+        <div class="leaf">
+          <div class="prayers" role="group" aria-label="Choose a prayer" hidden>
+            <button type="button" aria-pressed="true" data-coptic="Ϫⲉ Ⲡⲉⲛⲓⲱⲧ ⲉⲧϧⲉⲛ ⲛⲓⲫⲏⲟⲩⲓ" data-say="je peniot etkhen nifioui" data-means="Our Father who art in heaven">Our Father</button>
+            <button type="button" aria-pressed="false" data-coptic="Ⲁ̀ⲅⲓⲟⲥ ⲟ̀ Ⲑⲉⲟⲥ" data-say="agios o theos" data-means="Holy God">Holy God</button>
+            <button type="button" aria-pressed="false" data-coptic="Ⲕⲩⲣⲓⲉ ⲉ̀ⲗⲉⲏ̀ⲥⲟⲛ" data-say="kyrie eleison" data-means="Lord, have mercy">Lord, have mercy</button>
+            <button type="button" aria-pressed="false" data-coptic="Ⲡⲓⲭ̀ⲣⲓⲥⲧⲟⲥ ⲁϥⲧⲱⲛϥ" data-say="piekhristos aftonf" data-means="Christ is risen">Christ is risen</button>
+          </div>
+          <dl>
+            <div><dt>In Coptic</dt><dd class="in-coptic" lang="cop">Ϫⲉ Ⲡⲉⲛⲓⲱⲧ ⲉⲧϧⲉⲛ ⲛⲓⲫⲏⲟⲩⲓ</dd></div>
+            <div><dt>How to say it</dt><dd class="say">je peniot etkhen nifioui</dd></div>
+            <div><dt>What it means</dt><dd class="means">Our Father who art in heaven</dd></div>
+          </dl>
+        </div>
         <div class="actions">
-          <a class="btn btn-gold" href="https://coptic.nayrouzstudio.com/">Open the app</a>
-          <a class="btn btn-line" href="https://coptic.nayrouzstudio.com/names">See your name in Coptic</a>
+          <a class="btn btn-weld" href="https://coptic.nayrouzstudio.com/">Open the free app</a>
+          <span>No account needed, and it works offline.</span>
         </div>
       </div>
-    </section>
+      <div class="phone wide">
+        <img src="assets/img/app-our-father.webp" width="780" height="1400" loading="lazy" alt="The Coptic Transliterator app open at Our Father: each Coptic word has its reading in English letters under it, with the English meaning below.">
+      </div>
+    </div>
+  </section>
 
-    <section id="captions" aria-labelledby="captions-title">
-      <div class="card">
-        <span class="status">In a pilot</span>
-        <h2 id="captions-title">Live captions</h2>
-        <p>The sermon, captioned live in Egyptian Arabic and English, on the church's big screen and on phones in the pews, so everyone can follow whichever language is preached. We're trying it out at a parish in New Jersey now. If your church would like to hear when it's ready, write to us.</p>
-        <div class="actions">
-          <a class="btn btn-gold" href="churches/#live-translation">How it works</a>
-          <a class="btn btn-line" href="mailto:hello@nayrouzstudio.com?subject=Live%20captions">Email us about captions</a>
+  <section id="captions" class="band live-band dye-night" aria-labelledby="captions-title">
+    <div class="wrap">
+      <div class="live-top">
+        <div class="telling">
+          <p class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.2" y="3.8" width="19.6" height="12.8" rx="1.6"/><path d="M12 16.6v3.8M8 20.4h8M6.4 8.4h11.2M6.4 12.2h7"/></svg>For churches, in a pilot</p>
+          <h2 id="captions-title">Live sermon translation</h2>
+          <p class="promise">The sermon is in Arabic. You read it in English while it's being preached, on the church's screen or on your phone.</p>
+        </div>
+        <div class="aside">
+          <p>English sermons go into Arabic the same way. We're trying it at one parish in New Jersey, and it isn't ready for other churches yet. The example is a saying of Pope Shenouda III, not a real sermon.</p>
+          <a class="btn btn-weld" href="churches/#live-translation">See how it works for a church</a>
         </div>
       </div>
-    </section>
-  </div>
+      <!-- Shown whole as written; assets/home.js plays it a sentence at a time, the Arabic and then its English. -->
+      <div class="screen">
+        <div class="heard">
+          <span><svg class="wave" viewBox="0 0 34 24" aria-hidden="true"><path d="M3 9v6"/><path d="M10 4v16"/><path d="M17 8v8"/><path d="M24 2v20"/><path d="M31 9v6"/></svg>The sermon, in Arabic</span>
+          <button type="button" class="play" hidden><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M1 1v16l14-8z"/></svg>Play the example</button>
+        </div>
+        <p class="arabic" lang="ar" dir="rtl"><span>ربنا موجود.</span> <span>كله للخير.</span> <span>مسيرها تنتهي.</span></p>
+        <span class="label">The same words, in English</span>
+        <p class="english"><span>God is with us.</span> <span>All things work for good.</span> <span>This too shall pass.</span></p>
+      </div>
+    </div>
+    <img class="pews" src="assets/img/congregation.svg" alt="" width="1600" height="230" loading="lazy">
+  </section>
+
+  <section id="family" class="family" aria-labelledby="family-title">
+    <div class="wrap">
+      <div class="telling">
+        <h2 id="family-title">We made what we couldn't find for our own kids</h2>
+        <p>We're a Coptic Egyptian family in New Jersey raising two little ones. We wanted the Nativity in the cave, Kiahk praises, Coptic Christmas on January 7, and Arabic the way Teta speaks it. So we started making our own, and the shirts came next.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>The dates</dt><dd>Feasts and fasts are worked out from the Coptic calendar, then checked against copticchurch.net's list for the year.</dd></div>
+        <div><dt>The Coptic</dt><dd>Names take the Church's spelling where its texts give one. The spelling you see here is the one we print.</dd></div>
+        <div><dt>The printables</dt><dd>Each pack is checked for Coptic Orthodox accuracy and natural Egyptian Arabic before it's listed.</dd></div>
+        <div><dt>Your order</dt><dd>If anything isn't right, message us and we'll make it right: <a href="mailto:hello@nayrouzstudio.com">hello@nayrouzstudio.com</a></dd></div>
+      </dl>
+    </div>
+  </section>
 </main>
 
-<footer>
-  <ul>
-    <li><a href="https://nayrouzstudio.etsy.com/">Etsy shop</a></li>
-    <li><a href="https://www.instagram.com/nayrouzstudio/">Instagram</a></li>
-    <li><a href="https://www.facebook.com/people/Nayrouz-Studio/61596576921945/">Facebook</a></li>
-    <li><a href="https://coptic.nayrouzstudio.com/">Coptic Transliterator</a></li>
-    <li><a href="coptic-calendar/">Coptic feasts and fasts</a></li>
-    <li><a href="churches/">For churches</a></li>
-    <li><a href="mailto:hello@nayrouzstudio.com">hello@nayrouzstudio.com</a></li>
-  </ul>
-  <p>Why Nayrouz? It's the Coptic New Year, the feast in September that opens the Church's calendar.</p>
-  <!-- data-api: the studio's Worker, where the gift finder and the name preview send what is picked and typed (assets/beacon.js).
-       Set it in the same edit as this sentence, which must then say so: scripts/check.py holds the two together. -->
-  <p id="privacy" data-api="https://api.nayrouzstudio.com">We count visits with Cloudflare Web Analytics, which uses no cookies and nothing that identifies you. The gift finder and the name preview keep what you pick in them, the first names you try, the words you type and whether you share a name card, for a year, to learn what people look for: with no cookies, and nothing that says who you are.</p>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="why">Nayrouz is the Coptic New Year, the feast in September that opens the Church's calendar.</p>
+      <nav class="foot-links" aria-label="Footer">
+        <ul>
+          <li><a href="https://nayrouzstudio.etsy.com/">Etsy shop</a></li>
+          <li><a href="https://coptic.nayrouzstudio.com/">Coptic Transliterator</a></li>
+          <li><a href="coptic-calendar/">Coptic feasts and fasts</a></li>
+          <li><a href="churches/">For churches</a></li>
+          <li><a href="https://www.instagram.com/nayrouzstudio/">Instagram</a></li>
+          <li><a href="https://www.facebook.com/people/Nayrouz-Studio/61596576921945/">Facebook</a></li>
+          <li><a href="mailto:hello@nayrouzstudio.com">hello@nayrouzstudio.com</a></li>
+        </ul>
+      </nav>
+    </div>
+    <!-- data-api: the studio's Worker, where the gift finder and the name preview send what is picked and typed (assets/beacon.js).
+         Set it in the same edit as this sentence, which must then say so: scripts/check.py holds the two together. -->
+    <p id="privacy" data-api="https://api.nayrouzstudio.com">We count visits with Cloudflare Web Analytics, which uses no cookies and nothing that identifies you. The gift finder and the name preview keep what you pick in them, the first names you try, the words you type and whether you share a name card, for a year, to learn what people look for: with no cookies, and nothing that says who you are.</p>
+  </div>
 </footer>
+<script type="module" src="assets/year.js"></script>
+<script type="module" src="assets/home.js"></script>
 <script type="module" src="assets/finder.js"></script>
 <script type="module" src="assets/name-preview.js"></script>
-<!-- Shows the sale line through its last day, by the visitor's own date. -->
-<script>
-(function () {
-  "use strict";
-  var sale = document.getElementById("sale");
-  var now = new Date();
-  var today = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
-  if (sale && today <= sale.getAttribute("data-last")) sale.hidden = false;
-})();
-</script>
-<!-- Picks the strip's season (the church-year block above) by the visitor's own date. -->
-<script>
-(function () {
-  "use strict";
-  var data;
-  try { data = JSON.parse(document.getElementById("seasons").textContent); } catch (e) { return; }
-  function day(d) {   // the visitor's own calendar day, as YYYY-MM-DD
-    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-  }
-  var now = new Date();
-  var today = day(now);
-  var soon = day(new Date(now.getFullYear(), now.getMonth(), now.getDate() + data.lookahead));
-  var pick = null, kicker = "";
-  data.seasons.forEach(function (s) {
-    if (!pick && s.start <= today && today <= s.end) { pick = s; kicker = "This season · " + s.when; }
-  });
-  data.seasons.forEach(function (s) {
-    if (!pick && today < s.start && s.start <= soon) { pick = s; kicker = "Coming up · " + s.when; }
-  });
-  if (!pick) return;
-  document.getElementById("season-kicker").textContent = kicker;
-  document.getElementById("season-title").textContent = pick.name;
-  document.getElementById("season-line").textContent = pick.line;
-  var shop = document.getElementById("season-shop");
-  if (pick.shop) { shop.href = pick.shop.href; shop.textContent = pick.shop.label; shop.hidden = false; }
-})();
-</script>
 </body>
 </html>

@@ -1,7 +1,7 @@
-"""The Church's year on the site: the feasts-and-fasts page and the hub's "this season" strip, from one table.
+"""The Church's year on the site: the feasts-and-fasts page and the home page's ring of the year, from one table.
 
     python3 scripts/church_year.py           # writes coptic-calendar/index.html, its church-year.json, the embed card
-                                             # other churches show (coptic-calendar/embed/), and the strip in index.html
+                                             # other churches show (coptic-calendar/embed/), and the ring in index.html
     python3 scripts/church_year.py --check   # fails if a date is wrong or either file differs from what this makes
 
 (Not calendar.py: that name would shadow Python's own calendar module for anything this script imports.)
@@ -26,9 +26,16 @@ coptic-calendar/church-year.json is the same table as data (no shop links): the 
 (coptic-transliterator-app) keeps a copy of it for its Calendar tab, refreshed with that repo's
 scripts/sync-church-year.mjs. Change its shape and the app's churchYear.ts with it; `version` says which shape.
 
-SEASONS feed the hub's strip: the season a visitor is in, or the next one if it starts within LOOKAHEAD days.
-Each season's start and end must be dates the table knows. A shop link uses a section id from
-nayrouz-studio-shop's sections.toml, through the shop's own address (Etsy's Share & Save credits only those).
+SEASONS colour the home page: the season a visitor is in gives the page its `dye` (assets/studio.css), its shop button and
+the line under the ring; a season that starts within LOOKAHEAD days gives the button and the line early, never the
+colour. The dyes are the studio's own choice, not the Church's: Coptic services have no Western scheme of colours, so
+never describe them as liturgical. Each season's start and end must be dates the table knows. A shop link uses a section
+id from nayrouz-studio-shop's sections.toml, through the shop's own address (Etsy's Share & Save credits only those).
+
+THE RING (assets/church-year.js works it out, assets/year.js draws it) steps through BEFORE and DAYS. A fast is drawn from
+its first day to the day its note counts to ("N days, to Month D"), so that sentence is data too. `short` is a day's
+name in a countdown ("13 days to the Nativity"); only the days worth counting to have one. COPTIC_LETTERS holds a
+month's name in Coptic only once a Coptic teacher has checked it: the ring shows no unchecked spelling.
 """
 
 from __future__ import annotations
@@ -46,6 +53,8 @@ PAGE = SITE / "coptic-calendar" / "index.html"
 DATA = SITE / "coptic-calendar" / "church-year.json"
 EMBED = SITE / "coptic-calendar" / "embed" / "index.html"
 HUB = SITE / "index.html"
+CHURCHES = SITE / "churches" / "index.html"
+LOOK = SITE / "assets" / "studio.css"
 YEAR = 2027
 LOOKAHEAD = 30
 WARN_DAYS = 60
@@ -57,6 +66,11 @@ FEASTS_AND_FASTS = SHOP + "?section_id=61491922"
 SCRIPTURE = SHOP + "?section_id=61506307"
 COPTIC_CROSS = SHOP + "?section_id=61491928"
 HERITAGE = SHOP + "?section_id=61491930"
+# Month number: its name in Coptic letters. Kiahk is as church books spell it and as the shop's shirts print it. The other
+# twelve wait for a Coptic teacher (nayrouz-studio-shop printables/family_calendar.py COPTIC_MONTHS has the drafts).
+COPTIC_LETTERS = {4: "Ⲭⲟⲓⲁⲕ"}
+# The page's colours, each defined in assets/studio.css as [data-dye="…"]; the first is the page's own, between seasons.
+DYES = ("indigo", "water", "lent", "weld", "green", "blue", "madder")
 # The same snippet as the hub's <head>: change the two together.
 BEACON = """<!-- Cloudflare Web Analytics: counts visits with no cookies and nothing that identifies a visitor. Its token is
      public (it only says which site a count belongs to). On the hub and the calendar only: the short links
@@ -96,43 +110,55 @@ class Day:
     coptic: tuple[int, int] | None = None   # (month, day): the date must convert to it
     pascha: int | None = None      # days from Pascha: the date must sit there
     note: str = ""
+    short: str = ""                # its name in the ring's countdown, or none
 
 
 MAJOR, MINOR, FEAST, FAST, HOLY, SEASON = "Major feast", "Minor feast", "Feast", "Fast", "Holy Week", "Season"
 
 DAYS = [
     Day("2027-01-06", "Paramoun of the Nativity", FAST, coptic=(4, 28), note="The last day of the Nativity Fast"),
-    Day("2027-01-07", "The Nativity of Christ", MAJOR, coptic=(4, 29)),
+    Day("2027-01-07", "The Nativity of Christ", MAJOR, coptic=(4, 29), short="the Nativity"),
     Day("2027-01-14", "The Circumcision", MINOR, coptic=(5, 6)),
     Day("2027-01-18", "Paramoun of Theophany", FAST, coptic=(5, 10)),
-    Day("2027-01-19", "Theophany", MAJOR, coptic=(5, 11), note="The Baptism of Christ in the Jordan"),
+    Day("2027-01-19", "Theophany", MAJOR, coptic=(5, 11), note="The Baptism of Christ in the Jordan",
+        short="Theophany"),
     Day("2027-01-21", "The Wedding at Cana", MINOR, coptic=(5, 13)),
     Day("2027-02-15", "The Entrance of the Lord into the Temple", MINOR, coptic=(6, 8)),
-    Day("2027-02-22", "Jonah's Fast begins", FAST, pascha=-69, note="Three days, to February 24"),
+    Day("2027-02-22", "Jonah's Fast begins", FAST, pascha=-69, note="Three days, to February 24", short="Jonah's Fast"),
     Day("2027-02-25", "Jonah's Pascha", FEAST, pascha=-66),
-    Day("2027-03-08", "Great Lent begins", FAST, pascha=-55, note="Fifty-five days, to May 1, with Holy Week"),
-    Day("2027-04-07", "The Annunciation", MAJOR, coptic=(7, 29)),
+    Day("2027-03-08", "Great Lent begins", FAST, pascha=-55, note="Fifty-five days, to May 1, with Holy Week",
+        short="Great Lent"),
+    Day("2027-04-07", "The Annunciation", MAJOR, coptic=(7, 29), short="the Annunciation"),
     Day("2027-04-24", "Lazarus Saturday", HOLY, pascha=-8),
-    Day("2027-04-25", "Palm Sunday", MAJOR, pascha=-7),
+    Day("2027-04-25", "Palm Sunday", MAJOR, pascha=-7, short="Palm Sunday"),
     Day("2027-04-29", "Covenant Thursday", MINOR, pascha=-3),
     Day("2027-04-30", "Good Friday", HOLY, pascha=-2),
     Day("2027-05-01", "Joyous Saturday", HOLY, pascha=-1),
     Day("2027-05-02", "Pascha, the Feast of the Resurrection", MAJOR, pascha=0,
-        note="The Holy Fifty Days begin: no fasting until Pentecost"),
+        note="The Holy Fifty Days begin: no fasting until Pentecost", short="Pascha"),
     Day("2027-05-09", "Thomas Sunday", MINOR, pascha=7),
     Day("2027-06-01", "The Entry of the Lord into Egypt", MINOR, coptic=(9, 24)),
-    Day("2027-06-10", "The Ascension", MAJOR, pascha=39),
-    Day("2027-06-20", "Pentecost", MAJOR, pascha=49),
-    Day("2027-06-21", "The Apostles' Fast begins", FAST, pascha=50, note="Twenty-one days, to July 11"),
-    Day("2027-07-12", "The Feast of the Apostles Peter and Paul", FEAST, coptic=(11, 5)),
-    Day("2027-08-07", "The Fast of the Virgin Mary begins", FAST, coptic=(12, 1), note="Fifteen days, to August 21"),
+    Day("2027-06-10", "The Ascension", MAJOR, pascha=39, short="the Ascension"),
+    Day("2027-06-20", "Pentecost", MAJOR, pascha=49, short="Pentecost"),
+    Day("2027-06-21", "The Apostles' Fast begins", FAST, pascha=50, note="Twenty-one days, to July 11",
+        short="the Apostles' Fast"),
+    Day("2027-07-12", "The Feast of the Apostles Peter and Paul", FEAST, coptic=(11, 5), short="the Feast of the Apostles"),
+    Day("2027-08-07", "The Fast of the Virgin Mary begins", FAST, coptic=(12, 1), note="Fifteen days, to August 21",
+        short="the Fast of the Virgin Mary"),
     Day("2027-08-19", "The Transfiguration", MINOR, coptic=(12, 13)),
-    Day("2027-08-22", "The Assumption of the Virgin Mary", FEAST, coptic=(12, 16)),
-    Day("2027-09-12", "Nayrouz, the Coptic New Year", FEAST, coptic=(1, 1), note="The year 1744 of the Martyrs begins"),
-    Day("2027-09-28", "The Feast of the Cross", FEAST, coptic=(1, 17)),
+    Day("2027-08-22", "The Assumption of the Virgin Mary", FEAST, coptic=(12, 16), short="the Feast of the Assumption"),
+    Day("2027-09-12", "Nayrouz, the Coptic New Year", FEAST, coptic=(1, 1), note="The year 1744 of the Martyrs begins",
+        short="Nayrouz"),
+    Day("2027-09-28", "The Feast of the Cross", FEAST, coptic=(1, 17), short="the Feast of the Cross"),
     Day("2027-11-26", "The Nativity Fast begins", FAST, coptic=(3, 16),
-        note="Forty-two days, to January 6; the Nativity is on January 7, 2028"),
+        note="Forty-two days, to January 6; the Nativity is on January 7, 2028", short="the Nativity Fast"),
     Day("2027-12-11", "The month of Kiahk begins", SEASON, coptic=(4, 1), note="The month of the midnight praises"),
+]
+
+# The last days of the year before that the ring can step back to: that year's Nativity Fast and Kiahk 1. Each is in EDGES.
+BEFORE = [
+    Day("2026-11-25", "The Nativity Fast begins", FAST, coptic=(3, 16), note="Forty-three days, to January 6"),
+    Day("2026-12-10", "The month of Kiahk begins", SEASON, coptic=(4, 1), note="The month of the midnight praises"),
 ]
 
 # Dates outside the page's year that a season or a line names, each checked against its Coptic date like DAYS.
@@ -163,6 +189,7 @@ class Season:
     name: str
     line: str
     shop: tuple[str, str] | None = None   # (label, address)
+    dye: str = DYES[0]                    # the home page's colour through it
 
     @property
     def when(self) -> str:
@@ -176,25 +203,25 @@ SEASONS = [
            "praises, runs from December 10.", ("Shop Kiahk and the Nativity", FEASTS_AND_FASTS)),
     Season("2027-01-07", "2027-01-21", "The Nativity and Theophany",
            "The Nativity on January 7, the Circumcision on January 14, Theophany on January 19 and the Wedding "
-           "at Cana on January 21.", ("Shop the feasts", FEASTS_AND_FASTS)),
+           "at Cana on January 21.", ("Shop the feasts", FEASTS_AND_FASTS), "water"),
     Season("2027-02-22", "2027-02-25", "Jonah's Fast",
            "Three days, to February 24, for the repentance of Nineveh; Jonah's Pascha follows on February 25. "
-           "Great Lent begins on March 8."),
+           "Great Lent begins on March 8.", dye="lent"),
     Season("2027-03-08", "2027-05-01", "Great Lent and Holy Week",
            "Fifty-five days, to May 1: the Holy Forty Days, then Palm Sunday on April 25 and Holy Week.",
-           ("Shop scripture and prayer", SCRIPTURE)),
+           ("Shop scripture and prayer", SCRIPTURE), "lent"),
     Season("2027-05-02", "2027-06-20", "The Holy Fifty Days",
            "Christ is risen! Pascha on May 2, the Ascension on June 10 and Pentecost on June 20.",
-           ("Shop the Coptic cross", COPTIC_CROSS)),
+           ("Shop the Coptic cross", COPTIC_CROSS), "weld"),
     Season("2027-06-21", "2027-07-12", "The Apostles' Fast",
            "Twenty-one days, to July 11, from the day after Pentecost; the Feast of the Apostles Peter and Paul "
-           "follows on July 12."),
+           "follows on July 12.", dye="green"),
     Season("2027-08-07", "2027-08-22", "The Fast of the Virgin Mary",
            "Fifteen days, to August 21; the Feast of the Assumption follows on August 22. The Transfiguration "
-           "falls on August 19."),
+           "falls on August 19.", dye="blue"),
     Season("2027-09-12", "2027-09-28", "Nayrouz",
            "The Coptic New Year: the year 1744 of the Martyrs begins on September 12, and the Feast of the "
-           "Cross follows on September 28.", ("Shop Coptic heritage", HERITAGE)),
+           "Cross follows on September 28.", ("Shop Coptic heritage", HERITAGE), "madder"),
     Season("2027-11-26", "2028-01-06", "The Nativity Fast",
            "Forty-two days, to January 6; the Nativity follows on January 7. Kiahk, the month of the midnight "
            "praises, runs from December 11.", ("Shop Kiahk and the Nativity", FEASTS_AND_FASTS)),
@@ -248,7 +275,7 @@ def problems() -> list[str]:
     out = []
     p = pascha(YEAR)
     last = None
-    for day in DAYS:
+    for day in [*BEFORE, *DAYS]:
         d = dt.date.fromisoformat(day.date)
         if last and d <= last:
             out.append(f"{day.date} {day.name}: out of order")
@@ -267,8 +294,17 @@ def problems() -> list[str]:
             out.append(f"EDGES {date}: that is {MONTHS[m - 1]} {dd}, not {MONTHS[coptic[0] - 1]} {coptic[1]}")
     dates = {day.date for day in DAYS} | set(EDGES)
     known = {(int(d[5:7]), int(d[8:10])) for d in dates}
-    for day in DAYS:
+    for day in BEFORE:
+        if day.date not in EDGES or day.date >= DAYS[0].date:
+            out.append(f"BEFORE {day.date} {day.name}: must be in EDGES and earlier than DAYS")
+    for day in [*BEFORE, *DAYS]:
         out += words_problems(f"{day.date} {day.name}", dt.date.fromisoformat(day.date), day.note, known)
+        if day.kind == FAST and day.name.endswith("begins") and not SPAN.search(day.note):
+            out.append(f"{day.date} {day.name}: its note must count its days ('N days, to Month D'), which the ring draws")
+    look = LOOK.read_text(encoding="utf-8")
+    for dye in DYES:
+        if f'[data-dye="{dye}"]' not in look:
+            out.append(f"assets/studio.css has no [data-dye=\"{dye}\"]")
     for s in SEASONS:
         if s.start > s.end:
             out.append(f"season {s.name}: ends before it starts")
@@ -279,6 +315,8 @@ def problems() -> list[str]:
         out += words_problems(f"season {s.name}", start, s.line, known)
         if s.shop and not s.shop[1].startswith(SHOP):
             out.append(f"season {s.name}: shop link must start with {SHOP}")
+        if s.dye not in DYES:
+            out.append(f"season {s.name}: {s.dye!r} is not one of DYES")
     names = {d.name for d in DAYS}
     for name in PAGES:
         if name not in names:
@@ -303,9 +341,10 @@ def coptic_label(day: Day) -> str:
 
 
 def css_version() -> str:
-    m = re.search(r'href="assets/site\.css\?v=(\d+)"', HUB.read_text(encoding="utf-8"))
+    """The number the calendar and feast pages ask for site.css with: the one written by hand in churches/index.html."""
+    m = re.search(r'href="\.\./assets/site\.css\?v=(\d+)"', CHURCHES.read_text(encoding="utf-8"))
     if not m:
-        raise SystemExit("index.html links no assets/site.css?v=N")
+        raise SystemExit("churches/index.html links no ../assets/site.css?v=N")
     return m.group(1)
 
 
@@ -325,29 +364,89 @@ def data_json() -> str:
     return json.dumps(data, ensure_ascii=False, indent=1) + "\n"
 
 
-def strip_html() -> str:
-    seasons = [{"start": s.start, "end": s.end, "name": s.name, "when": s.when, "line": s.line,
-                **({"shop": {"label": s.shop[0], "href": s.shop[1]}} if s.shop else {})} for s in SEASONS]
-    data = json.dumps({"lookahead": LOOKAHEAD, "seasons": seasons}, ensure_ascii=False, indent=1)
-    data = data.replace("</", "<\\/")
-    return f"""  <!-- church-year: written by scripts/church_year.py from its table; edit there and run it. The strip shows the
-       Church's season now, or the next one if it's near (the script at the foot of this page picks it). Without
-       script, or between seasons, it stays as written here: a link to the year's calendar. -->
-  <section id="season" class="season" aria-labelledby="season-title">
-    <div class="card">
-      <p class="kicker" id="season-kicker">The Church's year</p>
-      <h2 id="season-title">Coptic feasts and fasts {YEAR}</h2>
-      <p id="season-line">The major feasts and fasts of {YEAR}, with their Coptic dates.</p>
-      <div class="actions">
-        <a class="btn btn-gold" id="season-shop" href="{FEASTS_AND_FASTS}" hidden>Shop the season</a>
-        <a class="btn btn-line" href="coptic-calendar/">See the whole year</a>
-      </div>
-    </div>
-    <script type="application/json" id="seasons">
-{data}
-    </script>
-  </section>
-  <!-- /church-year -->"""
+def fast_to(day: Day) -> str | None:
+    """A fast's last day, from its note's own count; the day itself for a one-day fast; None for anything else."""
+    if day.kind != FAST:
+        return None
+    m = SPAN.search(day.note)
+    return next_on_or_after(dt.date.fromisoformat(day.date), m[2], int(m[3])).isoformat() if m else day.date
+
+
+def ring_data() -> dict:
+    """What the ring needs, and nothing it can work out: assets/church-year.js reads this shape."""
+    def compact(**fields: object) -> dict:
+        return {k: v for k, v in fields.items() if v}
+    return {
+        "lookahead": LOOKAHEAD,
+        "months": MONTHS,
+        "letters": {str(m): text for m, text in COPTIC_LETTERS.items()},
+        "days": [compact(date=d.date, name=d.name, kind=d.kind, note=d.note, short=d.short, to=fast_to(d))
+                 for d in [*BEFORE, *DAYS]],
+        "seasons": [compact(start=s.start, end=s.end, name=s.name, when=s.when, line=s.line, dye=s.dye,
+                            shop={"label": s.shop[0], "href": s.shop[1]} if s.shop else None) for s in SEASONS],
+    }
+
+
+def ring_months() -> str:
+    """The month names round the ring, each at the middle of its month (a 366-day year: half a degree at most is off)."""
+    out = []
+    for i, name in enumerate(MONTHS):
+        middle = 30 * i + (15 if i < 12 else 3)
+        small = ' class="little"' if i == 12 else ""
+        out.append(f'<text x="500" y="50" transform="rotate({middle / 366 * 360:.1f} 500 500)"{small}>{name}</text>')
+    return "".join(out)
+
+
+def ring_json() -> str:
+    """One day or season to a line, so a change to the table reads as itself in the page's diff."""
+    def line(v: object) -> str:
+        return json.dumps(v, ensure_ascii=False).replace("</", "<\\/")
+    data = ring_data()
+    head = ", ".join(f"{line(k)}: {line(data[k])}" for k in ("lookahead", "months", "letters"))
+    lists = (f' {line(k)}: [\n  ' + ",\n  ".join(line(v) for v in data[k]) + "\n ]" for k in ("days", "seasons"))
+    return "{" + head + ",\n" + ",\n".join(lists) + "}"
+
+
+def ring_html() -> str:
+    return f"""      <!-- church-year: written by scripts/church_year.py from its table; edit there and run it. assets/year.js weaves the
+           ring and turns it to today. Without script it stays as written here: the months, and a link to the calendar. -->
+      <section id="season" class="year" aria-labelledby="season-title">
+        <div class="ring">
+          <svg class="ring-cloth" viewBox="0 0 1000 1000" aria-hidden="true"><circle class="ring-ground" cx="500" cy="500" r="375"/><path class="ring-plain"/><path class="ring-fast"/><path class="ring-now"/><path class="ring-feast"/><g class="ring-months">{ring_months()}</g></svg>
+          <svg class="ring-pointer" viewBox="0 0 1000 1000" aria-hidden="true"><path d="M500 60V204"/><path d="M500 204l11 22-11 22-11-22z"/></svg>
+          <div class="ring-words">
+            <p class="ring-letters" lang="cop" hidden></p>
+            <p class="ring-date">{YEAR}</p>
+            <p class="ring-when" hidden></p>
+            <h2 class="ring-name" id="season-title">Coptic feasts and fasts</h2>
+            <p class="ring-line">The Church's year</p>
+          </div>
+        </div>
+        <div class="ring-steps" role="group" aria-label="Step through the Church's year">
+          <button type="button" class="step" data-step="-1" hidden>Previous</button>
+          <button type="button" class="step" data-step="0" hidden>Today</button>
+          <button type="button" class="step" data-step="1" aria-label="Next feast or fast" hidden>Next<span class="wide"> feast or fast</span></button>
+          <a href="coptic-calendar/">See the whole year</a>
+        </div>
+        <p class="year-about" id="season-line">The major feasts and fasts of {YEAR}, with their Coptic dates.</p>
+        <script type="application/json" id="seasons">
+{ring_json()}
+        </script>
+      </section>
+      <!-- /church-year -->"""
+
+
+def dye_html() -> str:
+    """The season's colour, set in the <head> so the page is never painted in the wrong one first (year.js does the rest)."""
+    dyes = json.dumps([[s.start, s.end, s.dye] for s in SEASONS])
+    return f"""<!-- church-dye: the season's colour, written by scripts/church_year.py -->
+<script>
+(function () {{
+  var d = new Date(), t = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  {dyes}.forEach(function (s) {{ if (s[0] <= t && t <= s[1]) document.documentElement.setAttribute("data-dye", s[2]); }});
+}})();
+</script>
+<!-- /church-dye -->"""
 
 
 def page() -> str:
@@ -458,7 +557,7 @@ def embed() -> str:
     """The card other churches put on their own websites in an iframe (churches/ gives the snippet).
 
     It shows today's Coptic date, the season now (or the next one within LOOKAHEAD days), or else the next day in
-    the table, all picked in the visitor's browser like the hub's strip. Without script it is a plain link to the
+    the table, all picked in the visitor's browser like the home page's ring. Without script it is a plain link to the
     calendar. Self-contained on purpose (its own styles, no site.css, no beacon): it lives inside someone else's
     page. The card is a div, and body and html have no background at all, so the corners outside its radius
     show the host page (a background on body would spread to the whole canvas). It sets no color-scheme: a
@@ -562,13 +661,15 @@ a {{ color: var(--gold); }}
 """
 
 
-STRIP = re.compile(r"  <!-- church-year:.*?<!-- /church-year -->", re.DOTALL)
+RING = re.compile(r"      <!-- church-year:.*?<!-- /church-year -->", re.DOTALL)
+DYE = re.compile(r"<!-- church-dye:.*?<!-- /church-dye -->", re.DOTALL)
 
 
 def hub(text: str) -> str:
-    if len(STRIP.findall(text)) != 1:
-        raise SystemExit("index.html needs exactly one <!-- church-year: … <!-- /church-year --> block")
-    return STRIP.sub(lambda _: strip_html(), text, count=1)
+    for block, name in ((RING, "church-year"), (DYE, "church-dye")):
+        if len(block.findall(text)) != 1:
+            raise SystemExit(f"index.html needs exactly one <!-- {name}: … <!-- /{name} --> block")
+    return DYE.sub(lambda _: dye_html(), RING.sub(lambda _: ring_html(), text, count=1), count=1)
 
 
 def main() -> int:

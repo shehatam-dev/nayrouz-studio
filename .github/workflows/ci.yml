@@ -25,3 +25,5 @@ jobs:
         with:
           node-version: 24
       - run: node scripts/names-parity.mjs
+      # The home page's ring of the year: its Coptic dates against church_year.py's, and what it shows on any day.
+      - run: node --test scripts/church-year.test.mjs
