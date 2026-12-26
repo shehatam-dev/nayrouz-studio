@@ -9,10 +9,10 @@
 - no plain-http links
 - the only nayrouzstudio.com hosts named anywhere are the public ones in PUBLIC_HOSTS (the studio has private
   hosts that are never linked or named from this public repo)
-- the short-link pages match scripts/links.py
+- the short-link pages match scripts/links.py, and the inner pages' bar and footer scripts/frame.py
 - the feasts-and-fasts page and the home page's ring of the year match scripts/church_year.py, whose dates all check out,
   and each feast's own page matches scripts/feast_pages.py (the ring's own date logic is scripts/church-year.test.mjs's)
-- every page that links assets/site.css asks for the same ?v=, so one bump reaches them all
+- every page that links assets/studio.css asks for the same ?v=, so one bump reaches them all
 - the gift finder's catalog has each listing once, with its picture, and nothing but printables for a child; every choice
   the finder offers is one the catalog uses, and every price written on the home page is the catalog's
 - a piece with data-until has one with data-from the next day to take its place, so the shop never shows a gap
@@ -275,6 +275,8 @@ def main() -> int:
 
     if subprocess.run([sys.executable, str(SITE / "scripts" / "links.py"), "--check"]).returncode:
         errors.append("short-link pages differ from scripts/links.py")
+    if subprocess.run([sys.executable, str(SITE / "scripts" / "frame.py"), "--check"]).returncode:
+        errors.append("a page's bar or footer differs from scripts/frame.py")
     if subprocess.run([sys.executable, str(SITE / "scripts" / "church_year.py"), "--check"]).returncode:
         errors.append("the church year is wrong or differs from scripts/church_year.py")
     if subprocess.run([sys.executable, str(SITE / "scripts" / "feast_pages.py"), "--check"]).returncode:
@@ -282,9 +284,9 @@ def main() -> int:
 
     errors += finder_problems() + home_problems() + privacy_problems()
 
-    versions = {page.relative_to(SITE): set(re.findall(r'site\.css\?v=(\d+)', page.read_text())) for page in html_files()}
+    versions = {page.relative_to(SITE): set(re.findall(r'studio\.css\?v=(\d+)', page.read_text())) for page in html_files()}
     if len(set().union(*versions.values())) > 1:
-        errors.append("pages ask for different site.css versions: " + ", ".join(
+        errors.append("pages ask for different studio.css versions: " + ", ".join(
             f"{rel} v{'/'.join(sorted(v))}" for rel, v in versions.items() if v))
 
     for e in errors:

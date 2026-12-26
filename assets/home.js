@@ -1,5 +1,6 @@
 // The home page's small behaviours. Each part of the page reads whole as written; this only adds to it.
 import { local } from './church-year.js';
+import './menu.js';
 
 const today = local(new Date());
 
@@ -13,16 +14,6 @@ const sale = document.getElementById('sale');
 if (sale && today <= sale.dataset.last) sale.hidden = false;
 document.querySelectorAll('[data-until]').forEach((el) => { el.hidden = today > el.dataset.until; });
 document.querySelectorAll('[data-from]').forEach((el) => { el.hidden = today < el.dataset.from; });
-
-// The menu closes behind a choice, on Escape, and on a tap anywhere else.
-const menu = document.querySelector('.menu');
-menu.addEventListener('click', (e) => { if (e.target.closest('a')) menu.open = false; });
-document.addEventListener('click', (e) => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
-document.addEventListener('keydown', (e) => {
-  if (e.key !== 'Escape' || !menu.open) return;
-  menu.open = false;
-  menu.querySelector('summary').focus();
-});
 
 // The transliterator's prayers: each button carries its own three lines.
 const leaf = document.querySelector('.leaf');

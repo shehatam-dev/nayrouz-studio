@@ -40,7 +40,7 @@ def page(target: str) -> str:
 <link rel="canonical" href="{t}">
 <meta http-equiv="refresh" content="0; url={t}">
 <script>location.replace({json.dumps(target).replace("</", "<\\/")});</script>
-<style>body{{margin:0;background:#151a2c;color:#f3eee2;font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;text-align:center;padding:64px 16px}}a{{color:#e3b65c}}</style>
+<style>body{{margin:0;background:#1a2350;color:#f8f7f2;font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;text-align:center;padding:64px 16px}}a{{color:#f0c868}}</style>
 </head>
 <body>
 <p>Taking you to <a href="{t}">{t}</a></p>

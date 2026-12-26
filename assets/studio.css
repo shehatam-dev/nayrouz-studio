@@ -1,11 +1,14 @@
-/* The studio's look since December 2026, on the home page first; the other pages keep assets/site.css until they are carried
-   over. Colours are the dyes of Coptic cloth (indigo, madder red, weld yellow) on plain linen, each section one flat field
+/* The studio's look since December 2026, on every page a visitor reads. Colours are the dyes of Coptic cloth (indigo, madder red, weld yellow) on plain linen, each section one flat field
    of one dye. Titles are El Messiri, which has Arabic letters too; everything else is NS Sans. The fonts and their
-   licences are scripts/fonts.py's. One theme, on purpose. Bump ?v= in index.html after a change (Pages lets browsers
-   cache this for ten minutes). */
+   licences are scripts/fonts.py's. One theme, on purpose. Bump ?v= in index.html after a change, then run
+   church_year.py and feast_pages.py, and change it in churches/ by hand (check.py says if one differs): Pages lets
+   browsers cache this for ten minutes. */
 @font-face { font-family: "El Messiri"; src: url("fonts/ElMessiri.woff2") format("woff2"); font-weight: 500 700; font-display: swap; }
 @font-face { font-family: "NS Sans"; src: url("fonts/StudioSans.woff2") format("woff2"); font-weight: 400 600; font-display: swap; }
+@font-face { font-family: "El Messiri"; src: url("fonts/ElMessiriArabic.woff2") format("woff2"); font-weight: 500 700; font-display: swap; unicode-range: U+0600-06FF; }
+@font-face { font-family: "NS Sans Arabic"; src: url("fonts/StudioSansArabic-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0600-06FF; }
 @font-face { font-family: "NS Sans Arabic"; src: url("fonts/StudioSansArabic.woff2") format("woff2"); font-weight: 500; font-display: swap; unicode-range: U+0600-06FF; }
+@font-face { font-family: "NS Sans Arabic"; src: url("fonts/StudioSansArabic-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+0600-06FF; }
 @font-face { font-family: "NS Coptic"; src: url("fonts/NotoSansCoptic.woff2") format("woff2"); font-display: swap; }
 /* The printed ornament's capitals, and the name card's faces (assets/name-card.js draws with these names). */
 @font-face { font-family: "NS Cinzel"; src: url("fonts/Cinzel.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
@@ -40,7 +43,12 @@
 [data-dye="green"] { --ground: #23462f; --plain: #76a084; --fast: #cbe3d1; }
 [data-dye="blue"] { --ground: #214a8f; --plain: #7fa2da; --fast: #d3e1f8; }
 [data-dye="madder"] { --ground: #8a1c30; --plain: #cf7e8b; --fast: #f3cbd0; }
+/* Said again for each, so a dyed link on a weld page doesn't take that page's dark letters. */
+:is([data-dye="water"], [data-dye="lent"], [data-dye="green"], [data-dye="blue"], [data-dye="madder"]) { --ink: #f8f7f2; }
 [data-dye="weld"] { --ground: #e5b44c; --ink: #1a2350; --weave: 0.1; --plain: #b27f1b; --fast: #7a5312; --now: #1a2350; --feast: #8f1f32; --button: #1a2350; --button-ink: #ffffff; --badge: #1a2350; }
+
+/* For Churches opens on plain linen: its dark thing is the screen. */
+[data-dye="linen"] { --ground: var(--linen); --ink: var(--indigo); --badge: var(--indigo); }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -57,7 +65,7 @@ button { cursor: pointer; }
 /* The focus ring sits outside its button, on whatever is behind it, so its colour goes with the field, never the button. */
 :root { --focus: var(--indigo); }
 .bar, .hero { --focus: var(--ink); }
-.dye-teal, .dye-night, .foot { --focus: #f0c868; }
+.dye-teal, .dye-night, .dye-indigo, .foot { --focus: #f0c868; }
 .menu nav, .leaf, .tool { --focus: var(--indigo); }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 h1, h2, h3 { font-family: var(--title); font-weight: 600; text-wrap: balance; }
@@ -67,7 +75,8 @@ section { scroll-margin-top: 0; }
 [lang="ar"] { font-family: "NS Sans Arabic", var(--sans); }
 
 .wrap { max-width: 1440px; margin: 0 auto; padding-inline: var(--edge); }
-/* Clipped where it is, never parked off to one side (site.css says why). */
+/* Clipped where it is, never parked off to one side: on a right-to-left page, a link parked far to the left becomes
+   10,000 px of sideways scroll. */
 .skip, .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip:focus { width: auto; height: auto; overflow: visible; clip-path: none; inset-inline-start: 16px; top: 16px; z-index: 10; background: var(--weld); color: var(--indigo); padding: 10px 16px; border-radius: 6px; }
 
@@ -86,10 +95,11 @@ section { scroll-margin-top: 0; }
 .brand span { font-family: var(--title); font-weight: 700; font-size: clamp(19px, 6.4vw, 25px); line-height: 1; white-space: nowrap; padding-top: 5px; }
 .links ul { display: flex; align-items: center; gap: clamp(18px, 2vw, 28px); font-weight: 500; white-space: nowrap; }
 .links a { display: block; padding: 12px 0; text-decoration: none; }
-.links a:hover, .foot-links a:hover { text-decoration: underline; }
+.links a:hover, .foot-links a:hover, .links [aria-current], .menu [aria-current] { text-decoration: underline; }
 .menu { display: none; }
 .menu summary { display: flex; align-items: center; min-height: 48px; padding: 0 16px; border: 1.5px solid currentColor; border-radius: 6px; font-weight: 600; cursor: pointer; list-style: none; }
 .menu summary::-webkit-details-marker { display: none; }
+.menu summary svg { display: block; width: 24px; height: 24px; }
 .menu nav { position: absolute; z-index: 5; inset: 84px var(--edge) auto; padding: 10px 22px; border-radius: 6px; background: var(--linen); color: var(--text); box-shadow: 0 18px 50px rgba(10, 14, 40, 0.35); }
 .menu a { display: block; padding: 13px 0; font-weight: 500; text-decoration: none; }
 @media (max-width: 1199px) { .links { display: none; } .menu { display: block; } }
@@ -218,6 +228,7 @@ h1 { font-size: clamp(2.7rem, 5.6vw, 5.1rem); line-height: 1.04; letter-spacing:
 .dye-weld { background: var(--weld); color: var(--indigo); }
 .dye-teal { background: var(--teal); color: var(--cream); }
 .dye-night { background: var(--night); color: var(--cream); }
+.dye-indigo { background: var(--indigo); color: var(--cream); }
 .gold { color: #f0c868; }
 
 .band { overflow: hidden; }
@@ -319,7 +330,123 @@ h1 { font-size: clamp(2.7rem, 5.6vw, 5.1rem); line-height: 1.04; letter-spacing:
 .foot-links ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0 28px; font-weight: 500; }
 .foot-links a { display: block; padding: 10px 0; text-decoration: none; }
 .foot-links li:last-child { grid-column: 1 / -1; }
-#privacy { max-width: 72em; padding-top: 24px; border-top: 1px solid #4a5486; color: #cdd1e4; font-size: 0.92rem; }
+#privacy, .fine { padding-block-start: 24px; padding-inline-end: max(0px, 100% - 72em); border-top: 1px solid #4a5486; color: #cdd1e4; font-size: 0.92rem; }
+
+/* ---- The inner pages ---- */
+h3 { font-size: clamp(1.5rem, 2.2vw, 1.9rem); line-height: 1.2; }
+.plain .wrap { padding-block: var(--room); }
+.plain + .plain .wrap { border-top: 1px solid var(--line); }
+.telling a:not(.btn), .promise a, .note a { font-weight: 500; }
+.quiet { color: var(--soft); }
+.tag + h1 { font-size: clamp(2.6rem, 4.9vw, 4.5rem); }
+.split, .twain { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px 72px; align-items: start; }
+@media (min-width: 900px) { .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); } .twain { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* The top of the calendar and of each feast, in its season's dye, finished with a border of the ring's own cloth. */
+.top { background: var(--ground); color: var(--ink); }
+.top .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; padding-block: clamp(26px, 4vw, 60px) clamp(34px, 4vw, 56px); }
+.top h1 { max-width: 14em; }
+.top .tagline { font: 500 clamp(1.3rem, 2.2vw, 1.9rem)/1.3 var(--title); }
+.top .lede { max-width: 40em; }
+.jump { display: flex; flex-wrap: wrap; gap: 4px 22px; font-weight: 500; }
+.jump a { display: block; padding: 10px 0; }
+.woven { height: 48px; background: var(--ground); }
+.woven::before { content: ""; display: block; height: 100%; background: var(--plain); -webkit-mask: url("img/weave.svg") repeat-x 50% 0 / auto 100%; mask: url("img/weave.svg") repeat-x 50% 0 / auto 100%; }
+
+/* Dates, a month to a table. On a phone each row stacks: the day's name, then its two dates. */
+.dates .wrap { padding-block: var(--room); display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(36px, 4vw, 56px); }
+.month { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px 72px; scroll-margin-top: 20px; }
+@media (min-width: 900px) { .month { grid-template-columns: minmax(0, 1fr) minmax(0, 3.2fr); } }
+.month h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+.days { width: 100%; border-collapse: collapse; }
+.days td, .days th { padding: 15px 18px 15px 0; border-top: 1px solid var(--line); vertical-align: baseline; text-align: start; font-weight: 400; }
+.days tbody tr:last-child > * { border-bottom: 1px solid var(--line); }
+.days .when { width: 9.5em; white-space: nowrap; }
+.days .coptic { width: 9.5em; padding-inline-end: 0; white-space: nowrap; color: var(--soft); }
+.days .day-name { margin-inline-end: 6px; font-weight: 600; font-size: 1.08rem; }
+.days .kind-major .day-name { color: var(--madder); font-size: 1.22rem; }
+.days .tag { display: inline; margin: 0; font-weight: 500; font-size: 0.92rem; color: var(--soft); }
+.days .day-note { display: block; color: var(--soft); }
+@media (max-width: 640px) {
+  .days, .days tbody { display: block; }
+  .days tr { display: grid; grid-template-columns: 1fr auto; gap: 2px 14px; padding: 13px 0; border-top: 1px solid var(--line); }
+  .days tbody tr:last-child { border-bottom: 1px solid var(--line); }
+  .days td, .days th, .days tbody tr:last-child > * { padding: 0; border: 0; }
+  .days .when, .days .coptic { width: auto; }
+  .days tbody th { grid-column: 1 / -1; order: -1; }
+}
+.prose { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; }
+.prose > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px 72px; }
+@media (min-width: 900px) { .prose > div { grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); } }
+.prose h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+.dates + .plain .wrap { padding-block-start: 0; }
+.prose p { max-width: 42em; font-size: 1.1rem; }
+.prose .note { font-size: 0.97rem; }
+.others { display: flex; flex-wrap: wrap; gap: 10px; }
+.others a { display: block; padding: 11px 18px; border-radius: 6px; color: var(--ink); background: var(--ground); font-weight: 600; text-decoration: none; }
+.others a:hover { text-decoration: underline; }
+
+/* For Churches. */
+.opening .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 44px 64px; align-items: center; padding-block: clamp(18px, 3vw, 52px) var(--room); }
+@media (min-width: 1000px) { .opening .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); } }
+.opening .tag { font-size: 1.15rem; color: var(--indigo); }
+.opening h1, .opening .tagline { color: var(--indigo); }
+.demo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px 22px; align-items: end; }
+@media (min-width: 720px) { .demo { grid-template-columns: minmax(0, 1fr) 248px; } }
+.demo figcaption { padding-top: 14px; font-weight: 600; text-align: center; }
+.demo .screen { min-height: 420px; padding: clamp(20px, 2.4vw, 34px); display: flex; flex-direction: column; justify-content: center; color: #fff; }
+.demo .screen > .label:first-child { margin: 0; padding: 0; border: 0; }
+.demo .screen .arabic { font-size: clamp(1.6rem, 2.7vw, 2.5rem); }
+.demo .screen .english { font-size: clamp(1.35rem, 2.1vw, 1.95rem); }
+.hand { width: 248px; justify-self: center; }
+.handset { height: 470px; padding: 18px 12px; border: 8px solid #2b3050; border-radius: 30px; background: var(--night); color: #fff; display: flex; flex-direction: column; justify-content: space-between; }
+.picks { display: flex; gap: 4px; }
+.picks button { flex: 1 1 auto; min-height: 44px; padding: 0 6px; border: 0; border-radius: 6px; background: #2b3050; color: #fff; font-size: 14px; font-weight: 600; line-height: 1.2; --focus: #f0c868; }
+.picks button[aria-pressed="true"] { background: var(--weld); color: var(--indigo); }
+.lines { margin-top: auto; padding: 0 4px 6px; display: grid; gap: 16px; font-size: 21px; line-height: 1.45; }
+.lines .english { color: #f0c868; }
+.hand[data-shows="en"] .lines .arabic, .hand[data-shows="ar"] .lines .english { display: none; }
+.steps { display: grid; gap: 32px 48px; margin-top: 18px; }
+@media (min-width: 800px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.steps li { border-top: 2px solid currentColor; padding-top: 18px; display: grid; gap: 8px; align-content: start; }
+.offers .wrap { display: grid; gap: 36px; }
+@media (min-width: 900px) { .offers .four { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.offers .about { display: block; }
+.offers .about > span { display: block; }
+.offers .pic { position: relative; }
+.offers .pic.qr { display: grid; place-items: center; }
+.offers .pic.qr img { width: 58%; height: auto; border-radius: 6px; }
+.offers .pic.ringed img { width: 84%; height: 84%; margin: 8%; object-fit: contain; }
+.offers .pic.ringed img + img { position: absolute; inset: 36%; width: 28%; height: 28%; margin: 0; }
+.leaf .btn-line { color: var(--indigo); }
+.share { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: center; }
+.share .qr { width: 132px; height: 132px; border-radius: 6px; }
+@media (max-width: 559px) { .share { grid-template-columns: minmax(0, 1fr); } }
+.copy-label { font-weight: 600; }
+.copybox { padding: 16px 18px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--text); font-size: 0.97rem; }
+.copybox pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88rem; }
+.copy { min-height: 44px; margin-top: 12px; padding: 0 18px; border: 1.5px solid var(--indigo); border-radius: 6px; background: transparent; color: var(--indigo); font-weight: 600; }
+.embed-preview { display: block; width: 100%; max-width: 480px; height: 290px; border: 0; }
+.order { display: grid; gap: 12px; padding: clamp(22px, 3vw, 40px); border-radius: 6px; background: var(--mist); }
+.parish-form { display: grid; gap: 18px; margin-top: 8px; }
+.parish-form label { display: block; font-weight: 600; }
+.parish-form .optional { font-weight: 400; color: #3f4566; }
+.parish-form input:not([type="radio"], [type="checkbox"]), .parish-form textarea { display: block; width: 100%; min-height: 52px; margin-top: 6px; padding: 10px 14px; border: 1.5px solid #5f6ca0; border-radius: 6px; background: #fff; font: inherit; font-weight: 400; color: inherit; }
+.field-row { display: grid; gap: 18px 16px; }
+@media (min-width: 560px) { .field-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.parish-form fieldset { min-width: 0; border: 0; padding: 0; }
+.parish-form legend { padding: 0; margin-bottom: 4px; font-weight: 600; }
+.parish-form .choice { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-inline-end: 20px; font-weight: 400; }
+.parish-form .choice input { width: 20px; height: 20px; margin: 0; accent-color: var(--indigo); }
+.parish-form .hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* clipped, never parked to one side (see .skip) */
+.parish-form .btn { justify-self: start; }
+.parish-status { min-height: 1.6em; }
+
+/* Arabic: letters that join keep their joins, and stand a little larger and further apart than Latin ones. */
+html[lang="ar"] body { font-family: "NS Sans Arabic", "NS Sans", sans-serif; font-size: 18px; line-height: 1.8; }
+html[lang="ar"] :is(h1, h2, h3) { letter-spacing: 0; line-height: 1.35; }
+html[lang="ar"] .why { line-height: 1.6; }
 
 /* A phone: shorter by what the next screen says anyway. */
 @media (max-width: 600px) {

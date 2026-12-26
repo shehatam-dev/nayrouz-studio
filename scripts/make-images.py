@@ -3,7 +3,7 @@
     uv run --with pillow --with numpy --with scipy python scripts/make-images.py          # writes assets/img/
     uv run --with pillow --with numpy --with scipy python scripts/make-images.py --shop   # the featured photos only
 
-- assets/img/shop/<slug>-<width>.jpg or .webp: the home page's featured listings, from nayrouz-studio-shop/photos
+- assets/img/shop/<slug>-<width>.jpg or .webp: the pictures of listings on the home page and churches/, from nayrouz-studio-shop/photos
   (Printify mockups of the real listings). A photo on the mockup's white is cut out (webp, see-through), because the page
   puts it on one of the studio's dye colours; one with a room behind it stays whole. Change FEATURED here and the .shop
   tiles in index.html together, and look at every new cutout on its colour: white left between an arm and a body, or a
@@ -46,6 +46,7 @@ FEATURED = {
     "coptic-cross-blanket": ("coptic-cross-blanket-sofa.jpg", "cut-soft", (720,)),
     "rabbena-mawgood": ("rabbena-mawgood-tee-worn.jpg", "cut", (700,)),
     "nativity-fast-countdown": ("dist/listing/Nativity-Fast-43-Days/01-hero.png", "whole", (700,)),
+    "sunday-school-servant": ("servant-personalized-tee-worn.jpg", "cut", (700,)),  # churches/; its tile shows the top alone
     "my-coptic-alphabet": ("dist/listing/My-Coptic-Alphabet/01-hero.png", "whole", (700,)),
 }
 

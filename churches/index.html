@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-dye="linen">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://nayrouzstudio.com/churches/">
 <link rel="alternate" hreflang="en" href="https://nayrouzstudio.com/churches/">
 <link rel="alternate" hreflang="ar" href="https://nayrouzstudio.com/churches/ar/">
-<meta name="theme-color" content="#151a2c">
+<meta name="theme-color" content="#f7f7f4">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nayrouz Studio">
 <meta property="og:title" content="For Churches · Nayrouz Studio">
@@ -21,8 +21,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="../assets/img/favicon.png">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
-<link rel="preload" href="../assets/fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=9">
+<link rel="preload" href="../assets/fonts/ElMessiri.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/StudioSans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/studio.css?v=2">
 <!-- Cloudflare Web Analytics: counts visits with no cookies and nothing that identifies a visitor. Its token is
      public (it only says which site a count belongs to). On the visitor pages only: the short links move on at
      once, and the Meta policy pages aren't for visitors. -->
@@ -30,124 +31,189 @@
 </head>
 <body>
 <a class="skip" href="#live-translation">Skip to the page</a>
-<main class="churches">
-  <header class="masthead">
-    <a href="../"><img class="cross" src="../assets/img/cross.svg" alt="Nayrouz Studio home" width="88" height="88"></a>
-    <h1 class="wordmark page-title">For Your Church</h1>
-    <p class="tagline">For parishes, servants and Sunday schools</p>
-    <hr class="rule">
-    <p class="lede">We're a Coptic Egyptian family in New Jersey, making tools for following the services and things for the Church's seasons. Here is what a parish can use: the app and the calendar card are free, the printables and shirts are in our Etsy shop, and live translation is in a pilot.</p>
-    <p class="other-lang"><a href="ar/" hreflang="ar" lang="ar" dir="rtl">هذه الصفحة بالعربية</a></p>
-    <nav aria-label="On this page">
-      <ul class="jump">
-        <li><a href="#live-translation">Live translation</a></li>
-        <li><a href="#transliterator">Coptic Transliterator</a></li>
-        <li><a href="#calendar">Calendar for your website</a></li>
-        <li><a href="#sunday-school">Sunday school</a></li>
+<!-- bar: scripts/frame.py writes this -->
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="../">
+      <img src="../assets/img/cross.svg" alt="" width="44" height="44">
+      <span lang="en" dir="ltr">Nayrouz Studio</span>
+    </a>
+    <nav class="links" aria-label="On this page">
+      <ul>
+        <li><a href="#live-translation">Live sermon translation</a></li>
+        <li><a href="#transliterator">The app</a></li>
+        <li><a href="#calendar">Calendar card</a></li>
+        <li><a href="#sunday-school">Printables</a></li>
         <li><a href="#servants">Servants' shirts</a></li>
+        <li><a href="ar/" hreflang="ar" lang="ar">العربية</a></li>
       </ul>
     </nav>
-  </header>
-
-  <section id="live-translation" aria-labelledby="live-translation-title">
-    <div class="card">
-      <span class="status">In a pilot</span>
-      <h2 id="live-translation-title">Live sermon translation</h2>
-      <p>The sermon, translated as it's preached: Egyptian Arabic into English, and English into Arabic, on the church's screens and on phones in the pews. It works out which language each sentence is in, so a sermon can move between the two. It is also given the day's Gospel, so when a sermon retells it, the English usually comes out in the Bible's own wording.</p>
-
-      <h3>What the congregation sees</h3>
-      <p>On the big screen, the Arabic above and the English below it. On their phones, each person scans the code on the screen and picks English, Arabic or both.</p>
-
-      <h3>What your church needs</h3>
-      <ul class="needs">
-        <li><strong>A device to send the sound:</strong> an iPad, phone or laptop with internet. It opens a web page; there's nothing to install.</li>
-        <li><strong>The sound:</strong> a feed from the sound desk, or a wireless clip-on microphone plugged into the iPad.</li>
-        <li><strong>A screen:</strong> any TV or projector that can show a web page, through AirPlay, a laptop's HDMI or a Chromecast. ProPresenter and similar programs can show it too.</li>
-        <li><strong>A livestream, if you have one:</strong> the captions can sit over the picture in OBS or vMix, so people watching from home can follow too.</li>
-        <li><strong>Someone to start it</strong> when the sermon begins, and stop it when it ends.</li>
+    <details class="menu">
+      <summary>Menu</summary>
+      <nav aria-label="On this page">
+      <ul>
+        <li><a href="#live-translation">Live sermon translation</a></li>
+        <li><a href="#transliterator">The app</a></li>
+        <li><a href="#calendar">Calendar card</a></li>
+        <li><a href="#sunday-school">Printables</a></li>
+        <li><a href="#servants">Servants' shirts</a></li>
+        <li><a href="ar/" hreflang="ar" lang="ar">العربية</a></li>
       </ul>
-
-      <h3>Where the sound goes</h3>
-      <p>Over the internet, encrypted, from your church's device to our own computer, which does the listening and the translating itself. No AI service in the cloud hears the sermon, and what goes out is the captions, to your screens and phones (and the day's date, to fetch its readings). The captions' text stays on our computer, where we read it to improve the translation. The microphone hears whatever is said near it while it sends, so stop it when the sermon ends.</p>
-
-      <h3>How good is it?</h3>
-      <p>It's machine translation: good enough to follow a sermon, but not a word-for-word record, and a name or a rare word sometimes comes out wrong. We keep improving it from the sermons it translates, and from a growing list of the Church's own words, like the Agpeya, the Resurrection procession and the Coptic months.</p>
-
-      <h3>Where it stands</h3>
-      <p>We're trying it at one parish in New Jersey now, and it isn't ready for other churches yet. Tell us about yours, and we'll write back.</p>
-      <div class="actions">
-        <a class="btn btn-gold" href="mailto:hello@nayrouzstudio.com?subject=Live%20translation%20for%20our%20church&amp;body=Church%20and%20city%3A%0ALanguages%20the%20sermons%20are%20in%3A%0AScreens%20and%20livestream%20%28TV%2C%20projector%2C%20YouTube%29%3A%0AYour%20name%20and%20role%3A%0A">Tell us about your church</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<!-- /bar -->
+<main>
+  <section id="live-translation" class="opening" aria-labelledby="live-translation-title">
+    <div class="wrap">
+      <div class="telling">
+        <p class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.2" y="3.8" width="19.6" height="12.8" rx="1.6"/><path d="M12 16.6v3.8M8 20.4h8M6.4 8.4h11.2M6.4 12.2h7"/></svg>For churches, in a pilot</p>
+        <h1 id="live-translation-title">Live sermon translation</h1>
+        <p class="promise">The sermon, translated as it's preached: Egyptian Arabic into English, and English into Arabic, on the church's screens and on phones in the pews. It works out which language each sentence is in, so a sermon can move between the two. It is also given the day's Gospel, so when a sermon retells it, the English usually comes out in the Bible's own wording.</p>
+        <div class="actions"><a class="btn btn-indigo" href="mailto:hello@nayrouzstudio.com?subject=Live%20translation%20for%20our%20church&amp;body=Church%20and%20city%3A%0ALanguages%20the%20sermons%20are%20in%3A%0AScreens%20and%20livestream%20%28TV%2C%20projector%2C%20YouTube%29%3A%0AYour%20name%20and%20role%3A%0A">Tell us about your church</a></div>
+        <p class="quiet">We're trying it at one parish in New Jersey now, and it isn't ready for other churches yet. Tell us about yours, and we'll write back.</p>
+      </div>
+      <div class="demo">
+        <figure>
+          <div class="screen">
+            <span class="label">The sermon, in Arabic</span>
+            <p class="arabic" lang="ar" dir="rtl"><span>ربنا موجود.</span> <span>كله للخير.</span> <span>مسيرها تنتهي.</span></p>
+            <span class="label">The same words, in English</span>
+            <p class="english" lang="en" dir="ltr"><span>God is with us.</span> <span>All things work for good.</span> <span>This too shall pass.</span></p>
+          </div>
+          <figcaption>On the church's screen</figcaption>
+        </figure>
+        <figure class="hand" data-shows="both">
+          <div class="handset">
+            <div class="picks" role="group" aria-label="On a phone in the pew" hidden>
+              <button type="button" aria-pressed="false" data-pick="en">English</button>
+              <button type="button" aria-pressed="false" data-pick="ar" lang="ar">العربية</button>
+              <button type="button" aria-pressed="true" data-pick="both">Both</button>
+            </div>
+            <div class="lines">
+              <p class="arabic" lang="ar" dir="rtl">ربنا موجود. كله للخير. مسيرها تنتهي.</p>
+              <p class="english" lang="en" dir="ltr">God is with us. All things work for good. This too shall pass.</p>
+            </div>
+          </div>
+          <figcaption>On a phone in the pew</figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
-  <section id="transliterator" aria-labelledby="transliterator-title">
-    <div class="card">
-      <span class="status">Free app</span>
-      <h2 id="transliterator-title">The Coptic Transliterator</h2>
-      <p>For everyone in your church who reads English more easily than Coptic: the reading of every Coptic word, in English letters, right under it, with the English translation verse by verse. Its Library holds the Sunday Midnight Praises, the Doxologies, the Raising of Incense and the Liturgy of St. Basil, and its calendar follows the Church's year. It's free, needs no account and works offline, so it's ready in the pew.</p>
-      <p>The readings are Greco-Bohairic, based on the pronunciation the Southern US Diocese's Sunday school curriculum teaches. It's an independent project, not an official church publication. If your church reads a word differently, <a href="mailto:hello@nayrouzstudio.com?subject=Coptic%20Transliterator">tell us</a>.</p>
+  <section class="band dye-weld" aria-labelledby="sees-title">
+    <div class="wrap telling">
+      <h2 id="sees-title">What happens on a Sunday</h2>
+      <ol class="steps">
+        <li><h3>1. Someone starts it</h3><p>When the sermon begins, they open a web page on an iPad, phone or laptop and start it, and they stop it when the sermon ends. There's nothing to install.</p></li>
+        <li><h3>2. The screen shows both</h3><p>The Arabic is above and the English below it. The sermon can move between the two languages.</p></li>
+        <li><h3>3. Phones follow along</h3><p>Each person scans the code on the screen and picks English, Arabic or both.</p></li>
+      </ol>
+    </div>
+  </section>
 
-      <h3>Share it with your congregation</h3>
-      <div class="share">
-        <img class="qr" src="coptic-transliterator-qr.svg" alt="QR code that opens nayrouzstudio.com/app" width="148" height="148">
-        <div>
-          <p>Print the handout, four cards to a page, or put the code in your bulletin or on a slide. It opens <strong>nayrouzstudio.com/app</strong>.</p>
-          <div class="actions">
-            <a class="btn btn-gold" href="handout/">Print the handout</a>
-            <a class="btn btn-line" href="coptic-transliterator-qr.png" download>Download the QR code</a>
-          </div>
-        </div>
+  <section class="plain" aria-labelledby="needs-title">
+    <div class="wrap split">
+      <h2 id="needs-title">What your church needs</h2>
+      <dl class="facts">
+        <div><dt>A device to send the sound</dt><dd>An iPad, phone or laptop with internet. It opens a web page; there's nothing to install.</dd></div>
+        <div><dt>The sound</dt><dd>A feed from the sound desk, or a wireless clip-on microphone plugged into the iPad.</dd></div>
+        <div><dt>A screen</dt><dd>Any TV or projector that can show a web page, through AirPlay, a laptop's HDMI or a Chromecast. ProPresenter and similar programs can show it too.</dd></div>
+        <div><dt>A livestream, if you have one</dt><dd>The captions can sit over the picture in OBS or vMix, so people watching from home can follow too.</dd></div>
+        <div><dt>Someone to start it</dt><dd>When the sermon begins, and stop it when it ends.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="sound" class="band dye-indigo" aria-labelledby="sound-title">
+    <div class="wrap twain">
+      <div class="telling"><h2 id="sound-title">Where the sound goes</h2><p>Over the internet, encrypted, from your church's device to our own computer, which does the listening and the translating itself. No AI service in the cloud hears the sermon, and what goes out is the captions, to your screens and phones (and the day's date, to fetch its readings). The captions' text stays on our computer, where we read it to improve the translation. The microphone hears whatever is said near it while it sends, so stop it when the sermon ends.</p></div>
+      <div class="telling"><h2>How good is it?</h2><p>It's machine translation: good enough to follow a sermon, but not a word-for-word record, and a name or a rare word sometimes comes out wrong. We keep improving it from the sermons it translates, and from a growing list of the Church's own words, like the Agpeya, the Resurrection procession and the Coptic months.</p></div>
+    </div>
+  </section>
+
+  <section class="plain offers" aria-labelledby="offers-title">
+    <div class="wrap">
+      <div class="telling">
+        <h2 id="offers-title">For your church</h2>
+        <p class="promise">We're a Coptic Egyptian family in New Jersey, making tools for following the services and things for the Church's seasons. Here is what a parish can use: the app and the calendar card are free, the printables and shirts are in our Etsy shop, and live translation is in a pilot.</p>
       </div>
+      <ul class="four">
+        <li><a class="piece" href="#transliterator" style="--pic: var(--teal)"><span class="pic qr"><img src="coptic-transliterator-qr.svg" alt="" width="148" height="148"></span><span class="about"><span class="name">The Coptic Transliterator</span> <span class="price">Free app</span></span></a></li>
+        <li><a class="piece" href="#calendar" style="--pic: var(--indigo)"><span class="pic ringed"><img src="../assets/img/ring.svg" alt="" width="1000" height="1000" loading="lazy"><img src="../assets/img/cross.svg" alt="" width="1000" height="1000" loading="lazy"></span><span class="about"><span class="name">The Church's year, on your website</span> <span class="price">Free</span></span></a></li>
+        <li><a class="piece" href="#sunday-school"><span class="pic"><img src="../assets/img/shop/my-coptic-alphabet-700.jpg" alt="" width="700" height="700" loading="lazy"></span><span class="about"><span class="name">Printables for Sunday school</span></span></a></li>
+        <li><a class="piece" href="#servants" style="--pic: #23462f"><span class="pic"><img src="../assets/img/shop/sunday-school-servant-700.webp" alt="" width="700" height="946" loading="lazy"></span><span class="about"><span class="name">Shirts for your servants</span></span></a></li>
+      </ul>
+    </div>
+  </section>
 
-      <p class="copy-label">For your bulletin, newsletter or WhatsApp group:</p>
-      <div class="copybox">
+  <section id="transliterator" class="band dye-teal" aria-labelledby="transliterator-title">
+    <div class="wrap twain">
+      <div class="telling">
+        <p class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.4" width="12" height="19.2" rx="2.6"/><path d="M10.6 18.4h2.8"/></svg>Free app</p>
+        <h2 id="transliterator-title">The Coptic Transliterator</h2>
+        <p class="promise">For everyone in your church who reads English more easily than Coptic: the reading of every Coptic word, in English letters, right under it, with the English translation verse by verse. Its Library holds the Sunday Midnight Praises, the Doxologies, the Raising of Incense and the Liturgy of St. Basil, and its calendar follows the Church's year. It's free, needs no account and works offline, so it's ready in the pew.</p>
+        <p>The readings are Greco-Bohairic, based on the pronunciation the Southern US Diocese's Sunday school curriculum teaches. It's an independent project, not an official church publication. If your church reads a word differently, <a href="mailto:hello@nayrouzstudio.com?subject=Coptic%20Transliterator">tell us</a>.</p>
+        <div class="actions"><a class="btn btn-weld" href="https://coptic.nayrouzstudio.com/">Open the app</a></div>
+      </div>
+      <div class="leaf telling">
+        <h3>Share it with your congregation</h3>
+        <div class="share">
+          <img class="qr" src="coptic-transliterator-qr.svg" alt="QR code that opens nayrouzstudio.com/app" width="148" height="148">
+          <p>Print the handout, four cards to a page, or put the code in your bulletin or on a slide. It opens <strong>nayrouzstudio.com/app</strong>.</p>
+        </div>
+        <div class="actions"><a class="btn btn-indigo" href="handout/">Print the handout</a> <a class="btn btn-line" href="coptic-transliterator-qr.png" download>Download the QR code</a></div>
+        <p class="copy-label">For your bulletin, newsletter or WhatsApp group:</p>
+        <div class="copybox">
         <p id="blurb-en">Follow the Coptic hymns in English letters. The free Coptic Transliterator app puts the reading of every Coptic word under it, with the English translation: the Midnight Praises, the Doxologies, the Raising of Incense and the Liturgy of St. Basil. It works offline, with no account. Open nayrouzstudio.com/app on your phone and add it to your Home Screen.</p>
         <button class="copy" type="button" data-copy="blurb-en" hidden>Copy</button>
       </div>
-      <div class="copybox" lang="ar" dir="rtl">
+        <div class="copybox" lang="ar" dir="rtl">
         <p id="blurb-ar">تابِع الألحان القبطية بالحروف الإنجليزية. تطبيق <bdi lang="en" dir="ltr">Coptic Transliterator</bdi> المجاني يكتب نطق كل كلمة قبطية تحتها بالحروف الإنجليزية، مع الترجمة الإنجليزية: تسبحة نصف الليل، والذكصولوجيات، ورفع بخور باكر، والقداس الباسيلي. يعمل دون إنترنت ودون حساب. افتح nayrouzstudio.com/app على هاتفك وأضِفه إلى الشاشة الرئيسية.</p>
         <button class="copy" type="button" data-copy="blurb-ar" data-done="تم النسخ" hidden>نسخ</button>
       </div>
-      <div class="actions">
-        <a class="btn btn-line" href="https://coptic.nayrouzstudio.com/">Open the app</a>
       </div>
     </div>
   </section>
 
-  <section id="calendar" aria-labelledby="calendar-title">
-    <div class="card">
-      <span class="status">Free</span>
-      <h2 id="calendar-title">The Church's year, on your website</h2>
-      <p>A small card for your church's website: the season the Church is in, today's date in the Coptic calendar, and what comes next. It changes by itself every day, and we add each new year's dates.</p>
-      <iframe class="embed-preview" src="../coptic-calendar/embed/" title="The Coptic Church's year, by Nayrouz Studio" width="480" height="290" loading="lazy"></iframe>
-      <p class="copy-label">Paste this wherever your website lets you add HTML or an embed:</p>
-      <div class="copybox">
+  <section id="calendar" class="plain" aria-labelledby="calendar-title">
+    <div class="wrap twain">
+      <div class="telling">
+        <p class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 2.6v4.6M16 2.6v4.6"/></svg>Free</p>
+        <h2 id="calendar-title">The Church's year, on your website</h2>
+        <p class="promise">A small card for your church's website: the season the Church is in, today's date in the Coptic calendar, and what comes next. It changes by itself every day, and we add each new year's dates.</p>
+        <p class="note">On a light page, a white card may sit better: change the address to end in <code>embed/?theme=light</code>. Every feast and fast date comes from our <a href="../coptic-calendar/">Coptic feasts and fasts</a> page, which says how each was checked.</p>
+      </div>
+      <div class="telling">
+        <iframe class="embed-preview" src="../coptic-calendar/embed/" title="The Coptic Church's year, by Nayrouz Studio" width="480" height="290" loading="lazy"></iframe>
+        <p class="copy-label">Paste this wherever your website lets you add HTML or an embed:</p>
+        <div class="copybox">
         <pre><code id="embed-code">&lt;iframe src="https://nayrouzstudio.com/coptic-calendar/embed/" title="The Coptic Church's year" width="100%" height="290" style="border:0;max-width:480px" loading="lazy"&gt;&lt;/iframe&gt;</code></pre>
         <button class="copy" type="button" data-copy="embed-code" hidden>Copy</button>
       </div>
-      <p class="note">On a light page, a white card may sit better: change the address to end in <code>embed/?theme=light</code>. Every feast and fast date comes from our <a href="../coptic-calendar/">Coptic feasts and fasts</a> page, which says how each was checked.</p>
-    </div>
-  </section>
-
-  <section id="sunday-school" aria-labelledby="sunday-school-title">
-    <div class="card">
-      <h2 id="sunday-school-title">Printables for Sunday school</h2>
-      <p>Our activity packs are printable PDFs for ages 2 to 8: Coptic alphabet cards, Egyptian Arabic picture cards, and packs for the Church's feasts and fasts. Each one may be printed for your family and one class you teach. Teaching more than one class, or the whole Sunday school? Write to us.</p>
-      <div class="actions">
-        <a class="btn btn-gold" href="https://nayrouzstudio.etsy.com/?section_id=61506301">See the printables</a>
-        <a class="btn btn-line" href="mailto:hello@nayrouzstudio.com?subject=Printables%20for%20our%20Sunday%20school">Write to us about more classes</a>
       </div>
     </div>
   </section>
 
-  <section id="servants" aria-labelledby="servants-title">
-    <div class="card">
-      <h2 id="servants-title">Shirts for your servants</h2>
-      <p>Sunday School Servant tees, crewnecks, long sleeves and hoodies in adult sizes, with your church's name printed on them: for a servants' retreat, a convention, or a thank-you at the end of the year. Each is printed to order by our print partner and shipped to you.</p>
-      <div class="actions">
-        <a class="btn btn-gold" href="https://nayrouzstudio.etsy.com/?section_id=61634295">See the servants' shirts</a>
+  <section id="sunday-school" class="band dye-weld" aria-labelledby="sunday-school-title">
+    <div class="wrap split">
+      <div class="telling"><p class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.6h8.4L19 7.4v14H6zM14 2.8v5h5M9 12.4h7M9 16.4h7"/></svg>PDF</p><h2 id="sunday-school-title">Printables for Sunday school</h2></div>
+      <div class="telling">
+        <p class="promise">Our activity packs are printable PDFs for ages 2 to 8: Coptic alphabet cards, Egyptian Arabic picture cards, and packs for the Church's feasts and fasts. Each one may be printed for your family and one class you teach. Teaching more than one class, or the whole Sunday school? Write to us.</p>
+        <div class="actions"><a class="btn btn-indigo" href="https://nayrouzstudio.etsy.com/?section_id=61506301">See the printables</a> <a class="btn btn-line" href="mailto:hello@nayrouzstudio.com?subject=Printables%20for%20our%20Sunday%20school">Write to us about more classes</a></div>
       </div>
+    </div>
+  </section>
+
+  <section id="servants" class="plain" aria-labelledby="servants-title">
+    <div class="wrap twain">
+      <div class="telling">
+        <h2 id="servants-title">Shirts for your servants</h2>
+        <p class="promise">Sunday School Servant tees, crewnecks, long sleeves and hoodies in adult sizes, with your church's name printed on them: for a servants' retreat, a convention, or a thank-you at the end of the year. Each is printed to order by our print partner and shipped to you.</p>
+        <div class="actions"><a class="btn btn-indigo" href="https://nayrouzstudio.etsy.com/?section_id=61634295">See the servants' shirts</a></div>
+      </div>
+      <div class="order">
       <!-- The order request: posts to the studio's Worker (nayrouz-studio-api /parish), which emails it to the studio's inbox
            with Reply-To set to the sender, and keeps only an anonymous count. Without script it is a plain form post, and
            the Worker answers with churches/sent/. assets/parish.js sends it in place and falls back to an email. Its
@@ -184,44 +250,37 @@
         <label>Anything else, like your church's name as it should be printed? <span class="optional">(optional)</span> <textarea name="notes" maxlength="1000" rows="3"></textarea></label>
         <label class="hp" aria-hidden="true">Leave this empty <input name="hp_note" tabindex="-1" autocomplete="off"></label>
         <p class="note">This goes only to our inbox, and we use it only to answer you.</p>
-        <button type="submit" class="btn btn-gold">Send the request</button>
+        <button type="submit" class="btn btn-indigo">Send the request</button>
         <p class="parish-status" role="status" tabindex="-1"></p>
       </form>
+      </div>
     </div>
   </section>
 </main>
-
-<footer>
-  <ul>
-    <li><a href="../">Nayrouz Studio</a></li>
-    <li><a href="https://nayrouzstudio.etsy.com/">Etsy shop</a></li>
-    <li><a href="https://www.instagram.com/nayrouzstudio/">Instagram</a></li>
-    <li><a href="https://www.facebook.com/people/Nayrouz-Studio/61596576921945/">Facebook</a></li>
-    <li><a href="https://coptic.nayrouzstudio.com/">Coptic Transliterator</a></li>
-    <li><a href="../coptic-calendar/">Coptic feasts and fasts</a></li>
-    <li><a href="mailto:hello@nayrouzstudio.com">hello@nayrouzstudio.com</a></li>
-  </ul>
-  <p>Why Nayrouz? It's the Coptic New Year, the feast in September that opens the Church's calendar.</p>
-  <p>We count visits with Cloudflare Web Analytics, which uses no cookies and nothing that identifies you. The shirt order form sends what you write to our inbox. For a year the site keeps one anonymous line per request: the design, the garments, a size range, the month it's needed and the country, never your name, church or email.</p>
+<!-- foot: scripts/frame.py writes this -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="why">Nayrouz is the Coptic New Year, the feast in September that opens the Church's calendar.</p>
+      <nav class="foot-links" aria-label="Footer">
+        <ul>
+          <li><a href="../">Nayrouz Studio</a></li>
+          <li><a href="https://nayrouzstudio.etsy.com/">Etsy shop</a></li>
+          <li><a href="https://coptic.nayrouzstudio.com/">Coptic Transliterator</a></li>
+          <li><a href="../coptic-calendar/">Coptic feasts and fasts</a></li>
+          <li><a href="../churches/">For churches</a></li>
+          <li><a href="https://www.instagram.com/nayrouzstudio/">Instagram</a></li>
+          <li><a href="https://www.facebook.com/people/Nayrouz-Studio/61596576921945/">Facebook</a></li>
+          <li><a href="mailto:hello@nayrouzstudio.com" dir="ltr">hello@nayrouzstudio.com</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="fine">We count visits with Cloudflare Web Analytics, which uses no cookies and nothing that identifies you. The shirt order form sends what you write to our inbox. For a year the site keeps one anonymous line per request: the design, the garments, a size range, the month it's needed and the country, never your name, church or email.</p>
+  </div>
 </footer>
+<script type="module" src="../assets/menu.js"></script>
+<!-- /foot -->
+<script type="module" src="../assets/churches.js"></script>
 <script type="module" src="../assets/parish.js"></script>
-<!-- Copy buttons: hidden as written, shown only where the clipboard can be written, so a button never does nothing. -->
-<script>
-(function () {
-  "use strict";
-  if (!navigator.clipboard || !window.isSecureContext) return;
-  document.querySelectorAll("button.copy").forEach(function (button) {
-    var label = button.textContent, done = button.getAttribute("data-done") || "Copied";
-    button.hidden = false;
-    button.addEventListener("click", function () {
-      var text = document.getElementById(button.getAttribute("data-copy")).textContent;
-      navigator.clipboard.writeText(text).then(function () {
-        button.textContent = done;
-        setTimeout(function () { button.textContent = label; }, 2000);
-      }, function () {});
-    });
-  });
-})();
-</script>
 </body>
 </html>

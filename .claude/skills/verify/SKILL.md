@@ -14,8 +14,11 @@ description: Serve the site locally and look at it at phone and desktop width to
    changing the date, the page's colour and the shop button together; the five shop tiles with no stretched photo or white
    edge round a cutout; the gift finder's results beside its sentence (under it on a phone); a long name (Philopateer)
    shrinking to fit, large and on the ornament; the prayers switching without the card changing height; "Play the example"
-   ending on all six sentences; no sideways scroll at 320, 390, 768 and 1000 px. On the older pages: the masthead's cross,
-   wordmark and gold rule, the status pills hugging their text, no background seam down the page.
+   ending on all six sentences; no sideways scroll at 320, 390, 768 and 1000 px.
+   On For Churches, in both languages: the phone's language buttons changing its words, the copy buttons, the Arabic page
+   mirrored with its menu button clear of the studio's name. On the calendar: each day's Coptic date in one column, and on a
+   phone in line under the day. In headless Chrome, take the Arabic page's picture at its full height with
+   `captureBeyondViewport` off: with it on, a right-to-left page comes out shifted sideways though the page is right.
    A visitor's picks are sent to the live Worker only from nayrouzstudio.com (it refuses other origins), so trying the
    finder and the name box locally records nothing.
 5. Open one short link (http://127.0.0.1:8765/app/) and confirm it moves on to its target.

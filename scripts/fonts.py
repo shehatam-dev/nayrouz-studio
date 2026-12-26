@@ -2,11 +2,11 @@
 
     uv run --with fonttools --with brotli python scripts/fonts.py      # needs the network
 
-- ElMessiri.woff2: titles. It has Arabic letters as well as Latin ones, which Cinzel never had; only the Latin is kept
-  here, so add the Arabic range (LATIN + "," + ARABIC below) when an Arabic page takes this look.
+- ElMessiri.woff2 and ElMessiriArabic.woff2: titles, the two scripts apart so a page loads only what it shows.
 - StudioSans.woff2: everything else, weights 400 to 600. IBM Plex Sans, renamed inside and out: its licence reserves the
   name "Plex" for IBM's own files, and a cut-down font is a changed one.
-- StudioSansArabic.woff2: the Arabic lines, weight 500. IBM Plex Sans Arabic, renamed the same way.
+- StudioSansArabic.woff2 (weight 500, the Arabic lines on English pages), -Regular and -SemiBold (the Arabic page): IBM
+  Plex Sans Arabic, renamed the same way.
 
 Each font's licence (SIL OFL 1.1) is copied beside it. NotoSansCoptic.woff2, Cinzel.woff2 and Cormorant-Italic.woff2 come
 from coptic-transliterator-app instead: the Coptic letters, and the faces of the printed ornament and the name card.
@@ -30,9 +30,14 @@ ARABIC = "U+060C,U+061B,U+061F,U+0621-063A,U+0640-0652,U+0660-0669,U+0670-0671"
 # file: (folder and file at Google Fonts, the axes to keep, the characters to keep, a new name if the licence needs one)
 FONTS = {
     "ElMessiri": ("elmessiri/ElMessiri%5Bwght%5D.ttf", {"wght": (500, 700)}, LATIN, None),
+    "ElMessiriArabic": ("elmessiri/ElMessiri%5Bwght%5D.ttf", {"wght": (500, 700)}, "U+0020," + ARABIC, None),
     "StudioSans": ("ibmplexsans/IBMPlexSans%5Bwdth,wght%5D.ttf", {"wdth": 100, "wght": (400, 600)}, LATIN, "NS Sans"),
     "StudioSansArabic": ("ibmplexsansarabic/IBMPlexSansArabic-Medium.ttf", None, "U+0020,U+002E," + ARABIC,
                          "NS Sans Arabic"),
+    "StudioSansArabic-Regular": ("ibmplexsansarabic/IBMPlexSansArabic-Regular.ttf", None, "U+0020,U+002E," + ARABIC,
+                                 "NS Sans Arabic"),
+    "StudioSansArabic-SemiBold": ("ibmplexsansarabic/IBMPlexSansArabic-SemiBold.ttf", None, "U+0020,U+002E," + ARABIC,
+                                  "NS Sans Arabic"),
 }
 
 
@@ -54,9 +59,9 @@ def main() -> None:
                     record.string = str(record).replace("IBMPlexSans", called.replace(" ", ""))
         font.flavor = "woff2"
         font.save(OUT / f"{name}.woff2")
-        folder = path.split("/")[0]
+        folder, name = path.split("/")[0], name.split("-")[0].replace("ElMessiriArabic", "ElMessiri")
         (OUT / f"OFL-{name}.txt").write_bytes(urlopen(f"{SOURCE}/{folder}/OFL.txt").read())
-        print(name, (OUT / f"{name}.woff2").stat().st_size, "bytes")
+        print(font["name"].getDebugName(1), "from", folder)
 
 
 if __name__ == "__main__":

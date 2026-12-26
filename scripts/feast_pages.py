@@ -31,6 +31,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import church_year as cy  # noqa: E402
+import frame  # noqa: E402
 
 SITE = cy.SITE
 OUT = SITE / "coptic-calendar"
@@ -73,6 +74,12 @@ class Feast:
     sections: tuple[tuple[str, str], ...]
     rows: tuple[Row, ...]
     shop: tuple[str, str] | None = None
+
+    @property
+    def dye(self) -> str:
+        """The page's colour: its feast's season's, as on the home page's ring."""
+        date = next(d.date for d in cy.DAYS if cy.PAGES.get(d.name) == self.slug)
+        return next((s.dye for s in cy.SEASONS if s.start <= date <= s.end), cy.DYES[0])
 
 
 def day(name: str) -> dt.date:
@@ -323,12 +330,13 @@ def render(f: Feast, pages: list[Feast]) -> str:
                     f'<th scope="row" role="rowheader"><span class="day-name">{name}</span> '  # a space, as in church_year.py
                     f'<span class="tag">{e(r.kind)}</span></th>'
                     f'<td role="cell" class="coptic">{e(coptic(d))}</td></tr>')
-    sections = "\n".join(f"""    <h2>{e(h)}</h2>
-    <p>{e(p)}</p>""" for h, p in f.sections)
-    others = "\n".join(f'      <li><a href="../{p.slug}/">{e(p.name)}</a></li>' for p in pages if p.slug != f.slug)
-    shop = (f'\n      <a class="btn btn-gold" href="{e(f.shop[1])}">{e(f.shop[0])} on Etsy</a>' if f.shop else "")
+    sections = "\n".join(f"""      <div><h2>{e(h)}</h2>
+      <p>{e(p)}</p></div>""" for h, p in f.sections)
+    others = "\n".join(f'        <li><a data-dye="{p.dye}" href="../{p.slug}/">{e(p.name)}</a></li>' for p in pages if p.slug != f.slug)
+    shop = (f'\n          <a class="btn btn-indigo" href="{e(f.shop[1])}">{e(f.shop[0])} on Etsy</a>' if f.shop else "")
+    ground = re.search(rf'\[data-dye="{f.dye}"\] {{ --ground: (#\w+)', cy.LOOK.read_text(encoding="utf-8"))[1]
     return f"""<!doctype html>
-<html lang="en">
+<html lang="en" data-dye="{f.dye}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -336,7 +344,7 @@ def render(f: Feast, pages: list[Feast]) -> str:
 <title>{e(title)} · Nayrouz Studio</title>
 <meta name="description" content="{e(f.description)}">
 <link rel="canonical" href="{url}">
-<meta name="theme-color" content="#151a2c">
+<meta name="theme-color" content="{ground}">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Nayrouz Studio">
 <meta property="og:title" content="{e(title)}">
@@ -349,58 +357,58 @@ def render(f: Feast, pages: list[Feast]) -> str:
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="../../assets/img/favicon.png">
 <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
-<link rel="preload" href="../../assets/fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v={cy.css_version()}">
+<link rel="preload" href="../../assets/fonts/ElMessiri.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/StudioSans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/studio.css?v={cy.css_version()}">
 {cy.BEACON}
 </head>
 <body>
 <a class="skip" href="#about">Skip to the page</a>
-<main class="calendar feast">
-  <header class="masthead">
-    <a href="../../"><img class="cross" src="../../assets/img/cross.svg" alt="Nayrouz Studio home" width="88" height="88"></a>
-    <h1 class="wordmark page-title">{e(title)}</h1>
-    <p class="tagline">{e(f.tagline)}</p>
-    <hr class="rule">
-    <p class="lede">{e(f.lede)}</p>
-  </header>
+{frame.bar("../../")}
+<main>
+  <div class="top">
+    <div class="wrap">
+      <h1>{e(title)}</h1>
+      <p class="tagline">{e(f.tagline)}</p>
+      <p class="lede">{e(f.lede)}</p>
+    </div>
+  </div>
+  <div class="woven"></div>
 
-  <section id="dates" aria-labelledby="dates-title">
-    <h2 id="dates-title">The dates</h2>
-    <table class="days" role="table" aria-labelledby="dates-title">
-      <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Date</th><th scope="col" role="columnheader">Feast or fast</th><th scope="col" role="columnheader">Coptic date</th></tr></thead>
+  <section id="dates" class="dates" aria-labelledby="dates-title">
+    <div class="wrap"><div class="month">
+      <h2 id="dates-title">The dates</h2>
+      <table class="days" role="table" aria-labelledby="dates-title">
+      <thead class="sr-only" role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Date</th><th scope="col" role="columnheader">Feast or fast</th><th scope="col" role="columnheader">Coptic date</th></tr></thead>
       <tbody role="rowgroup">
 {chr(10).join(rows)}
       </tbody>
-    </table>
+      </table>
+    </div></div>
   </section>
 
-  <section id="about" class="prose" aria-label="About {e(f.name)}">
+  <section id="about" class="plain" aria-label="About {e(f.name)}">
+    <div class="wrap prose">
 {sections}
-    <p class="note">Your parish's own schedule comes first, and your father of confession can tell you how to keep each fast. Every date here is from our <a href="../">Coptic feasts and fasts {YEAR}</a>: its major and minor feasts and its fasts are checked against the Coptic Orthodox Church Network's list, and the other days are worked out from the Coptic calendar. If one differs from your church's calendar, please <a href="mailto:hello@nayrouzstudio.com?subject={e(title.replace(' ', '%20').replace("'", '%27'))}">tell us</a>.</p>
-    <div class="actions">{shop}
-      <a class="btn btn-line" href="../">See the whole year</a>
+      <div><span></span><div class="telling">
+        <p class="note">Your parish's own schedule comes first, and your father of confession can tell you how to keep each fast. Every date here is from our <a href="../">Coptic feasts and fasts {YEAR}</a>: its major and minor feasts and its fasts are checked against the Coptic Orthodox Church Network's list, and the other days are worked out from the Coptic calendar. If one differs from your church's calendar, please <a href="mailto:hello@nayrouzstudio.com?subject={e(title.replace(' ', '%20').replace("'", '%27'))}">tell us</a>.</p>
+        <div class="actions">{shop}
+          <a class="btn btn-line" href="../">See the whole year</a>
+        </div>
+      </div></div>
     </div>
   </section>
 
-  <nav class="more" aria-labelledby="more-title">
-    <h2 id="more-title">More of the Church's year</h2>
-    <ul class="collections">
+  <nav class="plain" aria-labelledby="more-title">
+    <div class="wrap telling">
+      <h2 id="more-title">More of the Church's year</h2>
+      <ul class="others">
 {others}
-    </ul>
+      </ul>
+    </div>
   </nav>
 </main>
-
-<footer>
-  <ul>
-    <li><a href="../../">Nayrouz Studio</a></li>
-    <li><a href="{cy.SHOP}">Etsy shop</a></li>
-    <li><a href="https://www.instagram.com/nayrouzstudio/">Instagram</a></li>
-    <li><a href="https://coptic.nayrouzstudio.com/">Coptic Transliterator</a></li>
-    <li><a href="../../churches/">For churches</a></li>
-  </ul>
-  <p>Why Nayrouz? It's the Coptic New Year, the feast in September that opens the Church's calendar.</p>
-  <p>We count visits with Cloudflare Web Analytics, which uses no cookies and nothing that identifies you.</p>
-</footer>
+{frame.foot("../../")}
 </body>
 </html>
 """

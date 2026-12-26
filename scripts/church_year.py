@@ -48,12 +48,13 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
+import frame
+
 SITE = Path(__file__).resolve().parent.parent
 PAGE = SITE / "coptic-calendar" / "index.html"
 DATA = SITE / "coptic-calendar" / "church-year.json"
 EMBED = SITE / "coptic-calendar" / "embed" / "index.html"
 HUB = SITE / "index.html"
-CHURCHES = SITE / "churches" / "index.html"
 LOOK = SITE / "assets" / "studio.css"
 YEAR = 2027
 LOOKAHEAD = 30
@@ -341,10 +342,10 @@ def coptic_label(day: Day) -> str:
 
 
 def css_version() -> str:
-    """The number the calendar and feast pages ask for site.css with: the one written by hand in churches/index.html."""
-    m = re.search(r'href="\.\./assets/site\.css\?v=(\d+)"', CHURCHES.read_text(encoding="utf-8"))
+    """The number the calendar and feast pages ask for studio.css with: the one written by hand in index.html."""
+    m = re.search(r'href="assets/studio\.css\?v=(\d+)"', HUB.read_text(encoding="utf-8"))
     if not m:
-        raise SystemExit("churches/index.html links no ../assets/site.css?v=N")
+        raise SystemExit("index.html links no assets/studio.css?v=N")
     return m.group(1)
 
 
@@ -457,12 +458,12 @@ def page() -> str:
         d = dt.date.fromisoformat(day.date)
         if d.month != month:
             if month is not None:
-                rows.append("      </tbody>\n    </table>")
+                rows.append("      </tbody>\n    </table></div>")
             month = d.month
             # Explicit roles: the phone layout turns rows into grids, and Safari drops a table's semantics then.
-            rows.append(f'    <h2 id="{d.strftime("%B").lower()}">{d.strftime("%B")}</h2>\n'
+            rows.append(f'    <div class="month"><h2 id="{d.strftime("%B").lower()}">{d.strftime("%B")}</h2>\n'
                         f'    <table class="days" role="table" aria-labelledby="{d.strftime("%B").lower()}">\n'
-                        '      <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Date</th>'
+                        '      <thead class="sr-only" role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Date</th>'
                         '<th scope="col" role="columnheader">Feast or fast</th>'
                         '<th scope="col" role="columnheader">Coptic date</th></tr></thead>\n'
                         '      <tbody role="rowgroup">')
@@ -475,8 +476,10 @@ def page() -> str:
                     f'<th scope="row" role="rowheader"><span class="day-name">{name}</span> '
                     f'<span class="tag">{e(day.kind)}</span>{note}</th>'
                     f'<td role="cell" class="coptic">{e(coptic_label(day))}</td></tr>')
-    rows.append("      </tbody>\n    </table>")
+    rows.append("      </tbody>\n    </table></div>")
     body = "\n".join(rows)
+    months = "".join(f'<li><a href="#{m.lower()}">{m}</a></li>' for m in
+                     dict.fromkeys(dt.date.fromisoformat(d.date).strftime("%B") for d in DAYS))
     p = pascha(YEAR)
     cy = YEAR - 284
     new_year = nayrouz(cy + 1)
@@ -494,7 +497,7 @@ def page() -> str:
 <title>Coptic Feasts and Fasts {YEAR} · Nayrouz Studio</title>
 <meta name="description" content="{e(description)}">
 <link rel="canonical" href="https://nayrouzstudio.com/coptic-calendar/">
-<meta name="theme-color" content="#151a2c">
+<meta name="theme-color" content="#1a2350">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Nayrouz Studio">
 <meta property="og:title" content="Coptic Feasts and Fasts {YEAR}">
@@ -507,47 +510,45 @@ def page() -> str:
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="../assets/img/favicon.png">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
-<link rel="preload" href="../assets/fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v={css_version()}">
+<link rel="preload" href="../assets/fonts/ElMessiri.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/StudioSans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/studio.css?v={css_version()}">
+{dye_html()}
 {BEACON}
 </head>
 <body>
 <a class="skip" href="#days">Skip to the dates</a>
-<main class="calendar">
-  <header class="masthead">
-    <a href="../"><img class="cross" src="../assets/img/cross.svg" alt="Nayrouz Studio home" width="88" height="88"></a>
-    <h1 class="wordmark page-title">Coptic Feasts and Fasts {YEAR}</h1>
-    <p class="tagline">The Church's year, with its Coptic dates</p>
-    <hr class="rule">
-    <p class="lede">The Nativity Fast began on {md(fast_began)}, {fast_began.year}, and the year opens with the Nativity on {md(nativity)}. Pascha falls on {md(p)}, {YEAR}. Dates before {md(new_year)} are in the Coptic year {cy} of the Martyrs, and the rest are in {cy + 1}.</p>
-  </header>
+{frame.bar("../", here="coptic-calendar/")}
+<main>
+  <div class="top">
+    <div class="wrap">
+      <h1>Coptic Feasts and Fasts {YEAR}</h1>
+      <p class="tagline">The Church's year, with its Coptic dates</p>
+      <p class="lede">The Nativity Fast began on {md(fast_began)}, {fast_began.year}, and the year opens with the Nativity on {md(nativity)}. Pascha falls on {md(p)}, {YEAR}. Dates before {md(new_year)} are in the Coptic year {cy} of the Martyrs, and the rest are in {cy + 1}.</p>
+      <nav aria-label="Months"><ul class="jump">{months}</ul></nav>
+    </div>
+  </div>
+  <div class="woven"></div>
 
-  <section id="days" aria-label="Dates by month">
+  <section id="days" class="dates" aria-label="Dates by month">
+    <div class="wrap">
 {body}
+    </div>
   </section>
 
-  <section id="weekly" aria-labelledby="weekly-title">
-    <h2 id="weekly-title">Through the year</h2>
-    <p>Wednesdays and Fridays are fast days all year, except in the Holy Fifty Days from Pascha to Pentecost and when the Nativity or Theophany falls on one. Your parish's own schedule comes first, and your father of confession can tell you how to keep each fast.</p>
-    <p class="note">Fixed feasts follow the Coptic calendar; Pascha and the days that hang on it follow the Church's reckoning of Pascha. We checked the major and minor feasts and the fasts against the <a href="https://www.copticchurch.net/calendar/feasts/{YEAR}">Coptic Orthodox Church Network's {YEAR} list</a>; the other days, like the Paramoun and Nayrouz, are worked out from the Coptic calendar. If you find one that differs from your church's calendar, please <a href="mailto:hello@nayrouzstudio.com?subject=Coptic%20calendar%20{YEAR}">tell us</a>.</p>
-    <p class="note">For your church's website: a <a href="../churches/#calendar">small calendar card</a> that shows the season and today's Coptic date, and changes by itself every day.</p>
-    <div class="actions">
-      <a class="btn btn-gold" href="{FEASTS_AND_FASTS}">Shop feasts and fasts on Etsy</a>
-      <a class="btn btn-line" href="../">Nayrouz Studio home</a>
+  <section id="weekly" class="band dye-weld" aria-labelledby="weekly-title">
+    <div class="wrap split">
+      <h2 id="weekly-title">Through the year</h2>
+      <div class="telling">
+        <p class="promise">Wednesdays and Fridays are fast days all year, except in the Holy Fifty Days from Pascha to Pentecost and when the Nativity or Theophany falls on one. Your parish's own schedule comes first, and your father of confession can tell you how to keep each fast.</p>
+        <p>Fixed feasts follow the Coptic calendar; Pascha and the days that hang on it follow the Church's reckoning of Pascha. We checked the major and minor feasts and the fasts against the <a href="https://www.copticchurch.net/calendar/feasts/{YEAR}">Coptic Orthodox Church Network's {YEAR} list</a>; the other days, like the Paramoun and Nayrouz, are worked out from the Coptic calendar. If you find one that differs from your church's calendar, please <a href="mailto:hello@nayrouzstudio.com?subject=Coptic%20calendar%20{YEAR}">tell us</a>.</p>
+        <p>For your church's website: a <a href="../churches/#calendar">small calendar card</a> that shows the season and today's Coptic date, and changes by itself every day.</p>
+        <div class="actions"><a class="btn btn-indigo" href="{FEASTS_AND_FASTS}">Shop feasts and fasts on Etsy</a></div>
+      </div>
     </div>
   </section>
 </main>
-
-<footer>
-  <ul>
-    <li><a href="../">Nayrouz Studio</a></li>
-    <li><a href="{SHOP}">Etsy shop</a></li>
-    <li><a href="https://www.instagram.com/nayrouzstudio/">Instagram</a></li>
-    <li><a href="https://coptic.nayrouzstudio.com/">Coptic Transliterator</a></li>
-  </ul>
-  <p>Why Nayrouz? It's the Coptic New Year, the feast in September that opens the Church's calendar.</p>
-  <p>We count visits with Cloudflare Web Analytics, which uses no cookies and nothing that identifies you.</p>
-</footer>
+{frame.foot("../")}
 </body>
 </html>
 """
@@ -558,7 +559,7 @@ def embed() -> str:
 
     It shows today's Coptic date, the season now (or the next one within LOOKAHEAD days), or else the next day in
     the table, all picked in the visitor's browser like the home page's ring. Without script it is a plain link to the
-    calendar. Self-contained on purpose (its own styles, no site.css, no beacon): it lives inside someone else's
+    calendar. Self-contained on purpose (its own styles, no studio.css, no beacon): it lives inside someone else's
     page. The card is a div, and body and html have no background at all, so the corners outside its radius
     show the host page (a background on body would spread to the whole canvas). It sets no color-scheme: a
     host page that declares `color-scheme: dark` can still make Chromium paint a few light pixels at the
@@ -580,18 +581,18 @@ def embed() -> str:
 <title>The Coptic Church's year · Nayrouz Studio</title>
 <script>if (/[?&]theme=light(&|$)/.test(location.search)) document.documentElement.className = "light";</script>
 <style>
-@font-face {{ font-family: "NS Cinzel"; src: url("../../assets/fonts/Cinzel.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }}
-@font-face {{ font-family: "NS Cormorant"; src: url("../../assets/fonts/Cormorant-Italic.woff2") format("woff2"); font-weight: 300 700; font-style: italic; font-display: swap; }}
-:root {{ --bg: #151a2c; --text: #f3eee2; --mid: #c4c6d2; --gold: #e3b65c; --line: rgba(227, 182, 92, 0.45); }}
-:root.light {{ --bg: #ffffff; --text: #151a2c; --mid: #3f4459; --gold: #7d5a12; --line: rgba(125, 90, 18, 0.45); }}
+@font-face {{ font-family: "El Messiri"; src: url("../../assets/fonts/ElMessiri.woff2") format("woff2"); font-weight: 500 700; font-display: swap; }}
+@font-face {{ font-family: "NS Sans"; src: url("../../assets/fonts/StudioSans.woff2") format("woff2"); font-weight: 400 600; font-display: swap; }}
+:root {{ --bg: #1a2350; --text: #f8f7f2; --mid: #d5daf0; --gold: #f0c868; --line: #1a2350; }}
+:root.light {{ --bg: #ffffff; --text: #1a2350; --mid: #474b66; --gold: #8a1c30; --line: #c9cbd6; }}
 html, body {{ margin: 0; height: 100%; background: none; }}
-body {{ font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", sans-serif; -webkit-text-size-adjust: 100%; }}
+body {{ font: 15px/1.45 "NS Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", sans-serif; -webkit-text-size-adjust: 100%; }}
 .card {{ box-sizing: border-box; min-height: 100%; display: flex; flex-direction: column; gap: 4px; padding: 14px 18px;
-  background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 14px; }}
+  background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 6px; }}
 p, h1 {{ margin: 0; }}
-.kicker {{ font-family: "NS Cormorant", Georgia, serif; font-style: italic; color: var(--gold); font-size: 1.15rem; }}
+.kicker {{ color: var(--gold); font-weight: 600; }}
 .today {{ color: var(--mid); font-size: 0.9rem; }}
-h1 {{ font-family: "NS Cinzel", Georgia, serif; font-weight: 700; font-size: 1.25rem; letter-spacing: 0.03em; line-height: 1.25; margin-top: 2px; }}
+h1 {{ font-family: "El Messiri", Georgia, serif; font-weight: 600; font-size: 1.5rem; line-height: 1.15; margin-top: 4px; }}
 .line {{ color: var(--mid); font-size: 0.92rem; }}
 .foot {{ margin-top: auto; padding-top: 8px; font-size: 0.85rem; color: var(--mid); }}
 a {{ color: var(--gold); }}

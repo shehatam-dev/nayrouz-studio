@@ -4,8 +4,8 @@ Nayrouz Studio's public site, served by GitHub Pages from `main` (every push dep
 https://nayrouzstudio.com (since Dec 2, 2026; the old https://shehatam-dev.github.io/nayrouz-studio/ URLs redirect there).
 
 - `index.html`: the home page. A ring of the Church's year turned to today (`assets/year.js`), the shop, and the studio's
-  three tools: a name in Coptic, the Coptic Transliterator app and live sermon translation. Its look is
-  `assets/studio.css` (Dec 2026); the other pages still use `assets/site.css`.
+  three tools: a name in Coptic, the Coptic Transliterator app and live sermon translation. Its look,
+  `assets/studio.css` (Dec 2026), is every page's; the inner pages' bar and footer come from `scripts/frame.py`.
 - On it, the **gift finder** (`assets/finder.js`, its catalog from `scripts/catalog.py`) and the **name preview**
   (`assets/name-preview.js`, the Coptic Transliterator app's own spelling engine copied by `scripts/names.py`).
 - `churches/`: For Churches, in English and Arabic (`churches/ar/`): the captions pilot, the app's printable

@@ -14,7 +14,7 @@ const SITE_LABEL = 'NAYROUZSTUDIO.COM';
 
 let ready = null;
 
-// The fonts are the site's own (assets/site.css declares them under these names); the cross is assets/img/cross.svg.
+// The fonts are the site's own (assets/studio.css declares them under these names); the cross is assets/img/cross.svg.
 // Loaded as soon as a name is typed, because Safari lets the share sheet open only shortly after the tap.
 export function prepareCard() {
   if (!ready) {
