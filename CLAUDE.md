@@ -118,10 +118,11 @@ the domain root and under `/nayrouz-studio/` on github.io. The 404 page is the e
   docstring says what goes wrong). The shelf links use the shop's section ids (nayrouz-studio-shop `sections.toml` / its
   Etsy backup).
 - **The live translation section and `churches/` describe a pilot.** Don't link the live captions page from here, and don't
-  name the parish: it is one parish's service, and the pages only invite churches to write in. Never link or name
-  the studio's private hosts. What they say about where the sound goes must stay true to church-live-captions'
-  README (Privacy): the sound reaches the studio's own computer, no cloud AI service hears it, and the captions go
-  out. They make no promise about price or dates; those are the owner's to set.
+  name the parish: it is one parish's service, and the pages only invite churches to write in (since Jan 1 2027: "we're inviting a few more churches to try it"). Never link or name
+  the studio's private hosts. What they say about where the sound goes must stay true for both: an invited
+  church's goes to a server rented for its service, where the studio's own programs work, no AI service gets it and
+  nothing said is kept (the last captions go after an hour); the first parish's goes to the studio's own computer,
+  where the captions' text is kept (church-live-captions' README, Privacy). They make no promise about price or dates; those are the owner's to set.
 - **Contact is hello@nayrouzstudio.com** (Dec 3 2026): Cloudflare Email Routing forwards it to the owner's inbox, so
   no personal address is published here. Never put the inbox it forwards to in this repo.
 - **The legal entity's name appears nowhere in this repo**, policies included. The owner keeps it out of
